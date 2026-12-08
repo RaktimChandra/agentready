@@ -5,8 +5,9 @@ from collections.abc import Callable
 from pathlib import Path
 
 from agentready.context import build_context
-from agentready.models import PatchContext
-from agentready.providers import DirectoryProvider
+from agentready.gates import GATES
+from agentready.models import GateResult, PatchContext, Policy
+from agentready.providers import DirectoryProvider, PreImageProvider
 
 FIXTURES = Path(__file__).parent / "fixtures"
 PROJECT = FIXTURES / "project"
@@ -42,3 +43,21 @@ def context(name: str, reference: str | None = None) -> PatchContext:
         gate_diff(reference) if reference else None,
         meta={"case": name},
     )
+
+
+def run_gate(
+    gate_id: str, case: str, reference: str | None = None, policy: str = "default"
+) -> GateResult:
+    """Evaluate one gate on a fixture diff."""
+    gate = next(gate for gate in GATES if gate.id == gate_id)
+    return gate.evaluate(context(case, reference), Policy.load(policy))
+
+
+class MemoryProvider(PreImageProvider):
+    """Pre-images held in a dict, for tests that need content the fixture project lacks."""
+
+    def __init__(self, files: dict[str, bytes]) -> None:
+        self.files = files
+
+    def read(self, path: str, blob: str | None = None) -> bytes | None:
+        return self.files.get(path)

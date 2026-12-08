@@ -1,8 +1,8 @@
 import pytest
 
 from agentready.context import build_context, is_test_path
-from agentready.providers import DirectoryProvider, GitTreeProvider, PreImageProvider
-from tests.support import PROJECT, GitRepo, context, gate_diff, project_files
+from agentready.providers import DirectoryProvider, GitTreeProvider
+from tests.support import PROJECT, GitRepo, MemoryProvider, context, gate_diff, project_files
 
 
 @pytest.mark.parametrize(
@@ -85,14 +85,9 @@ def test_binary_changes() -> None:
     assert change.is_binary and change.apply_issues == []
 
 
-class BinaryProvider(PreImageProvider):
-    def read(self, path: str, blob: str | None = None) -> bytes | None:
-        return b"\x00\x01"
-
-
 def test_binary_pre_image() -> None:
     text = "--- a/blob.py\n+++ b/blob.py\n@@ -1 +1 @@\n-a\n+b\n"
-    (change,) = build_context(text, BinaryProvider()).files
+    (change,) = build_context(text, MemoryProvider({"blob.py": b"\x00\x01"})).files
     assert change.is_binary
     assert [issue.message for issue in change.apply_issues] == ["pre-image is binary"]
 
