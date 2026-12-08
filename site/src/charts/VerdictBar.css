@@ -1,0 +1,74 @@
+.vbar__track {
+  display: flex;
+  gap: 2px;
+  height: 22px;
+}
+
+.vbar--compact .vbar__track {
+  height: 8px;
+  gap: 1px;
+}
+
+.vbar__seg {
+  flex-basis: 0;
+  min-width: 1px;
+  transition: flex-grow 500ms var(--ease);
+}
+
+.vbar__seg--ready {
+  background: var(--ready);
+}
+
+.vbar__seg--review {
+  background: var(--review);
+}
+
+.vbar__seg--block {
+  background: var(--block);
+}
+
+.vbar__labels {
+  display: flex;
+  gap: 2px;
+  margin-top: var(--space-2);
+}
+
+.vbar__label {
+  flex-basis: 0;
+  display: grid;
+  align-content: start;
+  padding-top: var(--space-2);
+  padding-right: var(--space-3);
+  border-left: 1px solid var(--rule);
+  padding-left: var(--space-2);
+}
+
+.vbar__pct {
+  font-family: var(--font-serif);
+  font-size: var(--step-3);
+  line-height: 1;
+  font-variation-settings: 'opsz' 48;
+}
+
+.vbar__name {
+  margin-top: var(--space-1);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.vbar__label--ready .vbar__name {
+  color: var(--ready-ink);
+}
+
+.vbar__label--review .vbar__name {
+  color: var(--review-ink);
+}
+
+.vbar__label--block .vbar__name {
+  color: var(--block-ink);
+}
+
+.vbar__note {
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
