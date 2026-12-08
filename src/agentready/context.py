@@ -31,13 +31,20 @@ def build_context(
     provider: PreImageProvider,
     reference_text: str | None = None,
     *,
+    reference_provider: PreImageProvider | None = None,
     meta: Mapping[str, str] | None = None,
     max_fuzz: int = 3,
 ) -> PatchContext:
-    """Materialise pre- and post-images for every file of the patch (and of the reference)."""
+    """Materialise pre- and post-images for every file of the patch (and of the reference).
+
+    The reference may be relative to a different commit than the patch (in the study the gold
+    patch applies to the upstream merge base, the agent patch to the benchmark's base commit), so
+    it can have its own `reference_provider`; by default it shares `provider`.
+    """
     reference = None
     if reference_text is not None:
-        reference = PatchContext(files=build_files(reference_text, provider, max_fuzz))
+        source = reference_provider or provider
+        reference = PatchContext(files=build_files(reference_text, source, max_fuzz))
     files = build_files(patch_text, provider, max_fuzz)
     return PatchContext(files=files, reference=reference, meta=dict(meta or {}))
 

@@ -20,10 +20,23 @@ def check(
     reference_text: str | None = None,
     policy: Policy | None = None,
     meta: Mapping[str, str] | None = None,
+    *,
+    reference_provider: PreImageProvider | None = None,
 ) -> Report:
-    """Run every gate on one patch and score it."""
+    """Run every gate on one patch and score it.
+
+    `reference_provider` supplies the reference patch's pre-images when they come from a
+    different commit than the patch's; it defaults to `provider`.
+    """
     policy = policy or Policy.load()
-    ctx = build_context(patch_text, provider, reference_text, meta=meta, max_fuzz=policy.max_fuzz)
+    ctx = build_context(
+        patch_text,
+        provider,
+        reference_text,
+        reference_provider=reference_provider,
+        meta=meta,
+        max_fuzz=policy.max_fuzz,
+    )
     return evaluate(ctx, policy)
 
 
@@ -62,6 +75,7 @@ class Job:
     provider: PreImageProvider
     reference: str | None = None
     meta: Mapping[str, str] = field(default_factory=dict)
+    reference_provider: PreImageProvider | None = None
 
 
 def check_many(
@@ -82,5 +96,5 @@ def check_many(
         files = build_files(job.patch, job.provider, policy.max_fuzz)
         reference = None
         if job.reference is not None:
-            reference = reference_context(job.reference, job.provider)
+            reference = reference_context(job.reference, job.reference_provider or job.provider)
         yield evaluate(PatchContext(files=files, reference=reference, meta=dict(job.meta)), policy)
