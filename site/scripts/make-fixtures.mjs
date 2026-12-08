@@ -13,9 +13,11 @@
  *
  * Output is byte-for-byte deterministic for a given seed.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { buildExplorer } from './fixtures/explorer.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -956,8 +958,12 @@ writeJson('leaderboard.json', {
 writeJson('gates.json', { schema_version: '1.0', policy: 'default', gates });
 writeJson('repos.json', { schema_version: '1.0', repos });
 
+// Explorer detail files are regenerated from scratch so stale instances never linger.
+rmSync(join(OUT, 'explorer'), { recursive: true, force: true });
+const nExplorer = buildExplorer({ leaderboard, rand, randn, writeJson });
+
 console.log(
-  `fixtures: ${S} submissions, ${N} instances; pooled resolved ${summary.headline.resolved_rate.value}, ` +
+  `fixtures: ${S} submissions, ${N} instances, ${nExplorer} explorer instances; pooled resolved ${summary.headline.resolved_rate.value}, ` +
     `MRR ${summary.headline.mrr.value}, P(ready|resolved) ${summary.headline.ready_given_resolved.value}, ` +
     `tau ${summary.headline.kendall_tau.value}`,
 );
