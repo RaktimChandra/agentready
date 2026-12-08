@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Data: raw inputs are reproducible from public sources (see docs/DATA.md)
+data/raw/
+data/work/
+data/repos/
+
+# Site
+site/node_modules/
+site/dist/
+site/.astro/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
