@@ -20,6 +20,8 @@ export function formatPercent(
   const pct = fraction * 100;
   const digits = opts.digits ?? (Math.abs(pct) < 10 && pct !== 0 ? 1 : 0);
   let text = pct.toFixed(digits);
+  // Automatic precision never shows a redundant ".0" ("5%", not "5.0%").
+  if (opts.digits === undefined) text = text.replace(/\.0$/, '');
   if (/^-0(\.0+)?$/.test(text)) text = text.slice(1);
   const plus = opts.sign && pct > 0 ? '+' : '';
   return `${plus}${signed(text)}%`;

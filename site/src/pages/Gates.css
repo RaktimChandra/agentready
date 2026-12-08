@@ -1,0 +1,147 @@
+.heat-controls {
+  margin-bottom: var(--space-5);
+}
+
+.catalogue {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 var(--space-6);
+}
+
+.gate {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) 0 var(--space-6);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.gate__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.gate__id {
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.gate__kind {
+  font-size: var(--step--2);
+  color: var(--ink-2);
+}
+
+.gate__kind--hard {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gate__title {
+  margin: var(--space-2) 0 var(--space-2);
+  font-size: var(--step-2);
+}
+
+.gate__summary {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  line-height: 1.4;
+  margin-bottom: var(--space-3);
+  font-variation-settings: 'opsz' 16;
+}
+
+.gate__dl {
+  margin: 0 0 var(--space-4);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.gate__dl dt {
+  font-size: var(--step--2);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.gate__dl dd {
+  margin: 0 0 var(--space-2);
+}
+
+.gate__bars {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: auto;
+}
+
+.gate__bar {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr 3.25rem;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--step--1);
+}
+
+.gate__bar-label {
+  color: var(--ink-2);
+}
+
+.gate__bar-val {
+  text-align: right;
+}
+
+.gate__track {
+  position: relative;
+  height: 10px;
+  background: var(--paper-sunken);
+}
+
+.gate__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  transition: width 500ms var(--ease);
+}
+
+.gate__fill--agent {
+  background: var(--ink);
+}
+
+.gate__fill--gold {
+  background: var(--ink-3);
+}
+
+.gate__ci {
+  position: absolute;
+  top: 4px;
+  height: 2px;
+  background: var(--ink);
+}
+
+.gate__threshold {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 0;
+  border-left: 1px dashed var(--block);
+}
+
+.gate__flag {
+  margin: var(--space-3) 0 0;
+  padding-left: var(--space-2);
+  border-left: 2px solid var(--block);
+  font-size: var(--step--2);
+  color: var(--block-ink);
+}
+
+@media (max-width: 1080px) {
+  .catalogue {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .catalogue {
+    grid-template-columns: 1fr;
+  }
+}

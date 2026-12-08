@@ -21,6 +21,8 @@ describe('formatPercent', () => {
   it('keeps one decimal below 10 %', () => {
     expect(formatPercent(0.024)).toBe('2.4%');
     expect(formatPercent(0)).toBe('0%');
+    expect(formatPercent(0.05)).toBe('5%');
+    expect(formatPercent(0.05, { digits: 1 })).toBe('5.0%');
   });
 
   it('uses a true minus sign and optional plus', () => {
