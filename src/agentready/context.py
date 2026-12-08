@@ -37,9 +37,14 @@ def build_context(
     """Materialise pre- and post-images for every file of the patch (and of the reference)."""
     reference = None
     if reference_text is not None:
-        reference = build_context(reference_text, provider, max_fuzz=max_fuzz)
-    files = [_materialise(patch, provider, max_fuzz) for patch in parse_patch(patch_text)]
+        reference = PatchContext(files=build_files(reference_text, provider, max_fuzz))
+    files = build_files(patch_text, provider, max_fuzz)
     return PatchContext(files=files, reference=reference, meta=dict(meta or {}))
+
+
+def build_files(patch_text: str, provider: PreImageProvider, max_fuzz: int = 3) -> list[FileChange]:
+    """One `FileChange` per file diff in the patch, with both images materialised."""
+    return [_materialise(patch, provider, max_fuzz) for patch in parse_patch(patch_text)]
 
 
 def _decode(raw: bytes) -> str | None:

@@ -72,9 +72,14 @@ class ComplexityGate(Gate):
 
 
 def function_deltas(ctx: PatchContext | None) -> list[FunctionDelta]:
-    """Complexity before and after for every function an added line falls in."""
+    """Complexity before and after for every function an added line falls in (memoised, as
+    a shared reference context is measured once per batch rather than once per patch)."""
     if ctx is None:
         return []
+    return ctx.memo("function_deltas", lambda: _function_deltas(ctx))
+
+
+def _function_deltas(ctx: PatchContext) -> list[FunctionDelta]:
     deltas: list[FunctionDelta] = []
     for change in _sources(ctx):
         post_tree = parse_module(change.post or "")

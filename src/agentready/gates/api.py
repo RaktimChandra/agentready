@@ -72,8 +72,13 @@ class ApiGate(Gate):
 
 
 def api_breaks(ctx: PatchContext | None) -> list[ApiBreak]:
+    """Breaking public-API changes in the patch (memoised, like the complexity deltas)."""
     if ctx is None:
         return []
+    return ctx.memo("api_breaks", lambda: _api_breaks(ctx))
+
+
+def _api_breaks(ctx: PatchContext) -> list[ApiBreak]:
     breaks: list[ApiBreak] = []
     for change in ctx.files:
         if not _is_public_module(change) or change.pre is None:
