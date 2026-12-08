@@ -1,0 +1,255 @@
+{
+ "schema_version": "1.0",
+ "instances": [
+  {
+   "instance_id": "astropy__astropy-99111",
+   "repo": "astropy/astropy",
+   "title": "format_epoch() raises AttributeError when the value is None",
+   "n_submissions": 9,
+   "n_resolved": 6,
+   "n_ready_resolved": 2,
+   "gold_files": 1,
+   "gold_changed_lines": 2
+  },
+  {
+   "instance_id": "astropy__astropy-99777",
+   "repo": "astropy/astropy",
+   "title": "Errors raised inside a backend are reported as \"not available\"",
+   "n_submissions": 12,
+   "n_resolved": 8,
+   "n_ready_resolved": 0,
+   "gold_files": 1,
+   "gold_changed_lines": 4
+  },
+  {
+   "instance_id": "django__django-99037",
+   "repo": "django/django",
+   "title": "format_date() raises AttributeError when the value is None",
+   "n_submissions": 9,
+   "n_resolved": 6,
+   "n_ready_resolved": 0,
+   "gold_files": 1,
+   "gold_changed_lines": 2
+  },
+  {
+   "instance_id": "django__django-99148",
+   "repo": "django/django",
+   "title": "truncate_chars() returns one character more than the limit",
+   "n_submissions": 12,
+   "n_resolved": 4,
+   "n_ready_resolved": 1,
+   "gold_files": 1,
+   "gold_changed_lines": 2
+  },
+  {
+   "instance_id": "django__django-99592",
+   "repo": "django/django",
+   "title": "Ordering fails with TypeError when some modified values are None",
+   "n_submissions": 10,
+   "n_resolved": 8,
+   "n_ready_resolved": 3,
+   "gold_files": 1,
+   "gold_changed_lines": 7
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-99444",
+   "repo": "matplotlib/matplotlib",
+   "title": "is_evenly_spaced() rejects evenly spaced floats because of rounding error",
+   "n_submissions": 11,
+   "n_resolved": 11,
+   "n_ready_resolved": 4,
+   "gold_files": 1,
+   "gold_changed_lines": 2
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-99703",
+   "repo": "matplotlib/matplotlib",
+   "title": "Errors raised inside a backend are reported as \"not available\"",
+   "n_submissions": 11,
+   "n_resolved": 11,
+   "n_ready_resolved": 6,
+   "gold_files": 1,
+   "gold_changed_lines": 4
+  },
+  {
+   "instance_id": "mwaskom__seaborn-99555",
+   "repo": "mwaskom/seaborn",
+   "title": "has_uniform_step() rejects evenly spaced floats because of rounding error",
+   "n_submissions": 13,
+   "n_resolved": 9,
+   "n_ready_resolved": 2,
+   "gold_files": 1,
+   "gold_changed_lines": 2
+  },
+  {
+   "instance_id": "pallets__flask-99814",
+   "repo": "pallets/flask",
+   "title": "Errors raised inside a backend are reported as \"not available\"",
+   "n_submissions": 13,
+   "n_resolved": 10,
+   "n_ready_resolved": 4,
+   "gold_files": 1,
+   "gold_changed_lines": 4
+  },
+  {
+   "instance_id": "psf__requests-99259",
+   "repo": "psf/requests",
+   "title": "RetryingAdapter.send_with_retry() ignores per-call keyword arguments",
+   "n_submissions": 10,
+   "n_resolved": 4,
+   "n_ready_resolved": 2,
+   "gold_files": 1,
+   "gold_changed_lines": 2
+  },
+  {
+   "instance_id": "pydata__xarray-99481",
+   "repo": "pydata/xarray",
+   "title": "is_regular() rejects evenly spaced floats because of rounding error",
+   "n_submissions": 10,
+   "n_resolved": 6,
+   "n_ready_resolved": 2,
+   "gold_files": 1,
+   "gold_changed_lines": 2
+  },
+  {
+   "instance_id": "pydata__xarray-99740",
+   "repo": "pydata/xarray",
+   "title": "Errors raised inside a backend are reported as \"not available\"",
+   "n_submissions": 10,
+   "n_resolved": 2,
+   "n_ready_resolved": 2,
+   "gold_files": 1,
+   "gold_changed_lines": 4
+  },
+  {
+   "instance_id": "pylint-dev__pylint-99222",
+   "repo": "pylint-dev/pylint",
+   "title": "clip_message() returns one character more than the limit",
+   "n_submissions": 13,
+   "n_resolved": 4,
+   "n_ready_resolved": 2,
+   "gold_files": 1,
+   "gold_changed_lines": 2
+  },
+  {
+   "instance_id": "pylint-dev__pylint-99370",
+   "repo": "pylint-dev/pylint",
+   "title": "Patterns containing regex metacharacters match the wrong names",
+   "n_submissions": 11,
+   "n_resolved": 8,
+   "n_ready_resolved": 2,
+   "gold_files": 1,
+   "gold_changed_lines": 2
+  },
+  {
+   "instance_id": "pylint-dev__pylint-99666",
+   "repo": "pylint-dev/pylint",
+   "title": "Ordering fails with TypeError when some line values are None",
+   "n_submissions": 13,
+   "n_resolved": 6,
+   "n_ready_resolved": 3,
+   "gold_files": 1,
+   "gold_changed_lines": 7
+  },
+  {
+   "instance_id": "pytest-dev__pytest-99333",
+   "repo": "pytest-dev/pytest",
+   "title": "Patterns containing regex metacharacters match the wrong names",
+   "n_submissions": 10,
+   "n_resolved": 7,
+   "n_ready_resolved": 2,
+   "gold_files": 1,
+   "gold_changed_lines": 2
+  },
+  {
+   "instance_id": "pytest-dev__pytest-99925",
+   "repo": "pytest-dev/pytest",
+   "title": "Options leak between ReportOptions instances",
+   "n_submissions": 13,
+   "n_resolved": 8,
+   "n_ready_resolved": 2,
+   "gold_files": 1,
+   "gold_changed_lines": 7
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-99518",
+   "repo": "scikit-learn/scikit-learn",
+   "title": "check_uniform_grid() rejects evenly spaced floats because of rounding error",
+   "n_submissions": 12,
+   "n_resolved": 2,
+   "n_ready_resolved": 2,
+   "gold_files": 1,
+   "gold_changed_lines": 2
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-99888",
+   "repo": "scikit-learn/scikit-learn",
+   "title": "Options leak between ConfigBundle instances",
+   "n_submissions": 12,
+   "n_resolved": 5,
+   "n_ready_resolved": 3,
+   "gold_files": 1,
+   "gold_changed_lines": 7
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-99074",
+   "repo": "sphinx-doc/sphinx",
+   "title": "render_today() raises AttributeError when the value is None",
+   "n_submissions": 9,
+   "n_resolved": 1,
+   "n_ready_resolved": 1,
+   "gold_files": 1,
+   "gold_changed_lines": 2
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-99185",
+   "repo": "sphinx-doc/sphinx",
+   "title": "shorten() returns one character more than the limit",
+   "n_submissions": 10,
+   "n_resolved": 3,
+   "n_ready_resolved": 1,
+   "gold_files": 1,
+   "gold_changed_lines": 2
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-99296",
+   "repo": "sphinx-doc/sphinx",
+   "title": "RetrySession.fetch() ignores per-call keyword arguments",
+   "n_submissions": 12,
+   "n_resolved": 3,
+   "n_ready_resolved": 1,
+   "gold_files": 1,
+   "gold_changed_lines": 2
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-99407",
+   "repo": "sphinx-doc/sphinx",
+   "title": "Patterns containing regex metacharacters match the wrong names",
+   "n_submissions": 9,
+   "n_resolved": 9,
+   "n_ready_resolved": 4,
+   "gold_files": 1,
+   "gold_changed_lines": 2
+  },
+  {
+   "instance_id": "sympy__sympy-99629",
+   "repo": "sympy/sympy",
+   "title": "Ordering fails with TypeError when some degree values are None",
+   "n_submissions": 10,
+   "n_resolved": 4,
+   "n_ready_resolved": 4,
+   "gold_files": 1,
+   "gold_changed_lines": 7
+  },
+  {
+   "instance_id": "sympy__sympy-99851",
+   "repo": "sympy/sympy",
+   "title": "Options leak between PrinterOptions instances",
+   "n_submissions": 9,
+   "n_resolved": 4,
+   "n_ready_resolved": 1,
+   "gold_files": 1,
+   "gold_changed_lines": 7
+  }
+ ]
+}

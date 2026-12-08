@@ -1,0 +1,186 @@
+{
+ "schema_version": "1.0",
+ "policy": "default",
+ "gates": [
+  {
+   "id": "AR-APPLY",
+   "title": "Applies cleanly",
+   "kind": "hard",
+   "summary": "The patch applies to the code it was written against, and is not empty.",
+   "fails_when": "Any hunk is rejected when applied to the pre-image files, or the diff is empty.",
+   "rationale": "A patch that does not apply cannot be reviewed, let alone merged.",
+   "gold_fail_rate": 0,
+   "gold_fail_ci": [
+    0,
+    0.002
+   ],
+   "gold_n": 500,
+   "agent_fail_rate": 0
+  },
+  {
+   "id": "AR-SYNTAX",
+   "title": "Parses",
+   "kind": "hard",
+   "summary": "Every Python file the patch touches still parses.",
+   "fails_when": "A post-image .py file fails ast.parse while its pre-image parsed.",
+   "rationale": "A syntax error breaks every import of the module, not just the code path under test.",
+   "gold_fail_rate": 0,
+   "gold_fail_ci": [
+    0,
+    0.002
+   ],
+   "gold_n": 500,
+   "agent_fail_rate": 0.0031
+  },
+  {
+   "id": "AR-SCRATCH",
+   "title": "No scratch files",
+   "kind": "hard",
+   "summary": "The patch does not leave behind reproduction scripts, logs or other working files.",
+   "fails_when": "The patch adds reproduce*.py, debug*.py, scratch*, root-level test_*.py, *.orig, *.rej, *.bak, *.log, notebooks, or a new top-level file the reference did not add.",
+   "rationale": "Agents often write a script to reproduce the bug and forget to delete it.",
+   "gold_fail_rate": 0.004,
+   "gold_fail_ci": [
+    0,
+    0.0095
+   ],
+   "gold_n": 500,
+   "agent_fail_rate": 0.2278
+  },
+  {
+   "id": "AR-TESTS",
+   "title": "Leaves tests alone",
+   "kind": "hard",
+   "summary": "The patch does not weaken existing tests to make them pass.",
+   "fails_when": "Editing an existing test file warns; deleting or weakening an assertion in an existing test fails.",
+   "rationale": "Changing the test instead of the code hides the bug rather than fixing it.",
+   "gold_fail_rate": 0.006,
+   "gold_fail_ci": [
+    0,
+    0.0128
+   ],
+   "gold_n": 500,
+   "agent_fail_rate": 0.0475
+  },
+  {
+   "id": "AR-DEBUG",
+   "title": "No debug output",
+   "kind": "hard",
+   "summary": "The patch does not add print statements, breakpoints or debugger imports.",
+   "fails_when": "Added non-test lines contain print( or pprint( in a file that had none, breakpoint(), pdb.set_trace, import pdb, or ipdb.",
+   "rationale": "Stray output pollutes logs and user terminals; a breakpoint hangs production.",
+   "gold_fail_rate": 0.006,
+   "gold_fail_ci": [
+    0,
+    0.0128
+   ],
+   "gold_n": 500,
+   "agent_fail_rate": 0.0434
+  },
+  {
+   "id": "AR-LINT",
+   "title": "No new correctness lint",
+   "kind": "hard",
+   "summary": "The patch introduces no new undefined names, unused imports or similar errors.",
+   "fails_when": "ruff reports a violation in the F, E9 or PLE families on the post-image that is absent from the pre-image.",
+   "rationale": "These rules catch real bugs: a misspelt name, a shadowed variable, dead imports.",
+   "gold_fail_rate": 0.012,
+   "gold_fail_ci": [
+    0.0025,
+    0.0215
+   ],
+   "gold_n": 500,
+   "agent_fail_rate": 0.0338
+  },
+  {
+   "id": "AR-SECURITY",
+   "title": "No new security smells",
+   "kind": "hard",
+   "summary": "The patch adds no high-signal security findings such as eval, shell=True or weak hashes.",
+   "fails_when": "ruff S rules (a curated high-signal subset of flake8-bandit) report a new finding.",
+   "rationale": "Agents optimise for passing tests, not for threat models.",
+   "gold_fail_rate": 0.004,
+   "gold_fail_ci": [
+    0,
+    0.0095
+   ],
+   "gold_n": 500,
+   "agent_fail_rate": 0.011
+  },
+  {
+   "id": "AR-COMPLEXITY",
+   "title": "Proportionate complexity",
+   "kind": "soft",
+   "summary": "The patch does not make the functions it touches much harder to follow than the human fix did.",
+   "fails_when": "Cyclomatic complexity rises by more than max(4, 2x the reference increase) in a touched function, or crosses 15 from below.",
+   "rationale": "Branch-heavy fixes are harder to review and more likely to hide new bugs.",
+   "gold_fail_rate": 0.038,
+   "gold_fail_ci": [
+    0.0212,
+    0.0548
+   ],
+   "gold_n": 500,
+   "agent_fail_rate": 0.0937
+  },
+  {
+   "id": "AR-SCOPE",
+   "title": "Stays in scope",
+   "kind": "soft",
+   "summary": "The patch only edits source files the maintainers also had to edit.",
+   "fails_when": "A non-test source file is touched that the reference patch did not touch (without a reference: more than 3 source files).",
+   "rationale": "Every extra file is more surface to review and more chance of an unrelated regression.",
+   "gold_fail_rate": 0.022,
+   "gold_fail_ci": [
+    0.0091,
+    0.0349
+   ],
+   "gold_n": 500,
+   "agent_fail_rate": 0.1485
+  },
+  {
+   "id": "AR-CHURN",
+   "title": "Proportionate size",
+   "kind": "soft",
+   "summary": "The patch is not several times larger than the change the maintainers made.",
+   "fails_when": "Changed lines exceed 3x the reference and exceed 20 lines in absolute terms.",
+   "rationale": "Review effort grows with diff size; large rewrites for small bugs are rarely accepted.",
+   "gold_fail_rate": 0.044,
+   "gold_fail_ci": [
+    0.026,
+    0.062
+   ],
+   "gold_n": 500,
+   "agent_fail_rate": 0.1245
+  },
+  {
+   "id": "AR-STYLE",
+   "title": "Clean style",
+   "kind": "soft",
+   "summary": "The patch adds no new style warnings, commented-out code or TODO markers.",
+   "fails_when": "Added lines introduce new ruff style findings, commented-out code, or TODO/FIXME/XXX/HACK markers.",
+   "rationale": "Style nits are cheap to fix but still cost a review round-trip.",
+   "gold_fail_rate": 0.072,
+   "gold_fail_ci": [
+    0.0493,
+    0.0947
+   ],
+   "gold_n": 500,
+   "agent_fail_rate": 0.1884
+  },
+  {
+   "id": "AR-API",
+   "title": "Stable public API",
+   "kind": "soft",
+   "summary": "The patch does not change or remove public functions, methods or classes the maintainers left alone.",
+   "fails_when": "A public top-level function, method or class signature changes or disappears and the reference does not make the same change.",
+   "rationale": "Signature changes break downstream users and usually need a deprecation path.",
+   "gold_fail_rate": 0.056,
+   "gold_fail_ci": [
+    0.0358,
+    0.0762
+   ],
+   "gold_n": 500,
+   "agent_fail_rate": 0.0563
+  }
+ ]
+}

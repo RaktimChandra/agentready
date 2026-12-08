@@ -1,0 +1,1926 @@
+{
+ "schema_version": "1.0",
+ "policy": "default",
+ "submissions": [
+  {
+   "id": "20231101_retrieval_baseline_bm25_13k_vela_13b",
+   "name": "Retrieval baseline (BM25 13k) + Vela-13B",
+   "org": "Fixture Lab",
+   "date": "2023-11-01",
+   "kind": "rag",
+   "open_weights": true,
+   "n_instances": 500,
+   "n_resolved": 6,
+   "n_ready_resolved": 3,
+   "resolved": 0.012,
+   "resolved_ci": [
+    0.004,
+    0.022
+   ],
+   "mrr": 0.006,
+   "mrr_ci": [
+    0,
+    0.014
+   ],
+   "ready_given_resolved": 0.5,
+   "ready_given_resolved_ci": [
+    0,
+    1
+   ],
+   "rank_resolved": 40,
+   "rank_mrr": 39,
+   "verdicts_resolved": {
+    "ready": 0.5,
+    "review": 0.5,
+    "block": 0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0,
+    "AR-TESTS": 0,
+    "AR-DEBUG": 0,
+    "AR-LINT": 0,
+    "AR-SECURITY": 0,
+    "AR-COMPLEXITY": 0.1667,
+    "AR-SCOPE": 0.1667,
+    "AR-CHURN": 0,
+    "AR-STYLE": 0,
+    "AR-API": 0.1667
+   },
+   "median_score": 94
+  },
+  {
+   "id": "20231130_retrieval_baseline_bm25_40k_corvus_1",
+   "name": "Retrieval baseline (BM25 40k) + Corvus 1",
+   "org": "Fixture Lab",
+   "date": "2023-11-30",
+   "kind": "rag",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 17,
+   "n_ready_resolved": 9,
+   "resolved": 0.034,
+   "resolved_ci": [
+    0.018,
+    0.052
+   ],
+   "mrr": 0.018,
+   "mrr_ci": [
+    0.008,
+    0.03
+   ],
+   "ready_given_resolved": 0.5294,
+   "ready_given_resolved_ci": [
+    0.2857,
+    0.7647
+   ],
+   "rank_resolved": 38,
+   "rank_mrr": 38,
+   "verdicts_resolved": {
+    "ready": 0.5294,
+    "review": 0.4118,
+    "block": 0.0588
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0,
+    "AR-TESTS": 0.0588,
+    "AR-DEBUG": 0,
+    "AR-LINT": 0,
+    "AR-SECURITY": 0,
+    "AR-COMPLEXITY": 0.1765,
+    "AR-SCOPE": 0.0588,
+    "AR-CHURN": 0.1176,
+    "AR-STYLE": 0.1765,
+    "AR-API": 0
+   },
+   "median_score": 100
+  },
+  {
+   "id": "20231216_retrieval_baseline_bm25_40k_vela_34b",
+   "name": "Retrieval baseline (BM25 40k) + Vela-34B",
+   "org": "Fixture Lab",
+   "date": "2023-12-16",
+   "kind": "rag",
+   "open_weights": true,
+   "n_instances": 500,
+   "n_resolved": 9,
+   "n_ready_resolved": 3,
+   "resolved": 0.018,
+   "resolved_ci": [
+    0.008,
+    0.03
+   ],
+   "mrr": 0.006,
+   "mrr_ci": [
+    0,
+    0.014
+   ],
+   "ready_given_resolved": 0.3333,
+   "ready_given_resolved_ci": [
+    0,
+    0.6667
+   ],
+   "rank_resolved": 39,
+   "rank_mrr": 39,
+   "verdicts_resolved": {
+    "ready": 0.3333,
+    "review": 0.6667,
+    "block": 0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0,
+    "AR-TESTS": 0,
+    "AR-DEBUG": 0,
+    "AR-LINT": 0,
+    "AR-SECURITY": 0,
+    "AR-COMPLEXITY": 0.3333,
+    "AR-SCOPE": 0,
+    "AR-CHURN": 0,
+    "AR-STYLE": 0.3333,
+    "AR-API": 0
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20240218_kestrel_1_3_atlas_2",
+   "name": "Kestrel 1.3 + Atlas 2",
+   "org": "Kestrel Labs",
+   "date": "2024-02-18",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 155,
+   "n_ready_resolved": 52,
+   "resolved": 0.31,
+   "resolved_ci": [
+    0.268,
+    0.352
+   ],
+   "mrr": 0.104,
+   "mrr_ci": [
+    0.078,
+    0.132
+   ],
+   "ready_given_resolved": 0.3355,
+   "ready_given_resolved_ci": [
+    0.2647,
+    0.4091
+   ],
+   "rank_resolved": 32,
+   "rank_mrr": 30,
+   "verdicts_resolved": {
+    "ready": 0.3355,
+    "review": 0.2645,
+    "block": 0.4
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.3032,
+    "AR-TESTS": 0.0387,
+    "AR-DEBUG": 0.0516,
+    "AR-LINT": 0.0516,
+    "AR-SECURITY": 0.0065,
+    "AR-COMPLEXITY": 0.0452,
+    "AR-SCOPE": 0.1419,
+    "AR-CHURN": 0.0903,
+    "AR-STYLE": 0.2258,
+    "AR-API": 0.0452
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20240221_retrieval_baseline_bm25_13k_atlas_2",
+   "name": "Retrieval baseline (BM25 13k) + Atlas 2",
+   "org": "Fixture Lab",
+   "date": "2024-02-21",
+   "kind": "rag",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 22,
+   "n_ready_resolved": 13,
+   "resolved": 0.044,
+   "resolved_ci": [
+    0.026,
+    0.062
+   ],
+   "mrr": 0.026,
+   "mrr_ci": [
+    0.012,
+    0.04
+   ],
+   "ready_given_resolved": 0.5909,
+   "ready_given_resolved_ci": [
+    0.3808,
+    0.8002
+   ],
+   "rank_resolved": 37,
+   "rank_mrr": 37,
+   "verdicts_resolved": {
+    "ready": 0.5909,
+    "review": 0.2727,
+    "block": 0.1364
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0,
+    "AR-TESTS": 0.0455,
+    "AR-DEBUG": 0.0455,
+    "AR-LINT": 0.0909,
+    "AR-SECURITY": 0,
+    "AR-COMPLEXITY": 0.1364,
+    "AR-SCOPE": 0,
+    "AR-CHURN": 0.0455,
+    "AR-STYLE": 0.0455,
+    "AR-API": 0.0455
+   },
+   "median_score": 100
+  },
+  {
+   "id": "20240224_retrieval_baseline_bm25_27k_atlas_2",
+   "name": "Retrieval baseline (BM25 27k) + Atlas 2",
+   "org": "Fixture Lab",
+   "date": "2024-02-24",
+   "kind": "rag",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 24,
+   "n_ready_resolved": 15,
+   "resolved": 0.048,
+   "resolved_ci": [
+    0.028,
+    0.068
+   ],
+   "mrr": 0.03,
+   "mrr_ci": [
+    0.016,
+    0.046
+   ],
+   "ready_given_resolved": 0.625,
+   "ready_given_resolved_ci": [
+    0.4346,
+    0.8236
+   ],
+   "rank_resolved": 36,
+   "rank_mrr": 36,
+   "verdicts_resolved": {
+    "ready": 0.625,
+    "review": 0.2917,
+    "block": 0.0833
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0,
+    "AR-TESTS": 0.0417,
+    "AR-DEBUG": 0.0417,
+    "AR-LINT": 0,
+    "AR-SECURITY": 0,
+    "AR-COMPLEXITY": 0.0833,
+    "AR-SCOPE": 0.0417,
+    "AR-CHURN": 0.125,
+    "AR-STYLE": 0.0417,
+    "AR-API": 0
+   },
+   "median_score": 100
+  },
+  {
+   "id": "20240413_kestrel_1_1_corvus_2",
+   "name": "Kestrel 1.1 + Corvus 2",
+   "org": "Kestrel Labs",
+   "date": "2024-04-13",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 159,
+   "n_ready_resolved": 34,
+   "resolved": 0.318,
+   "resolved_ci": [
+    0.276,
+    0.36
+   ],
+   "mrr": 0.068,
+   "mrr_ci": [
+    0.046,
+    0.09
+   ],
+   "ready_given_resolved": 0.2138,
+   "ready_given_resolved_ci": [
+    0.1529,
+    0.2775
+   ],
+   "rank_resolved": 31,
+   "rank_mrr": 35,
+   "verdicts_resolved": {
+    "ready": 0.2138,
+    "review": 0.2516,
+    "block": 0.5346
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.4277,
+    "AR-TESTS": 0.0566,
+    "AR-DEBUG": 0.0566,
+    "AR-LINT": 0.0629,
+    "AR-SECURITY": 0.0063,
+    "AR-COMPLEXITY": 0.044,
+    "AR-SCOPE": 0.2516,
+    "AR-CHURN": 0.1321,
+    "AR-STYLE": 0.1635,
+    "AR-API": 0.0629
+   },
+   "median_score": 60
+  },
+  {
+   "id": "20240429_basalt_1_2_corvus_2",
+   "name": "Basalt 1.2 + Corvus 2",
+   "org": "Basalt AI",
+   "date": "2024-04-29",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 172,
+   "n_ready_resolved": 66,
+   "resolved": 0.344,
+   "resolved_ci": [
+    0.306,
+    0.382
+   ],
+   "mrr": 0.132,
+   "mrr_ci": [
+    0.104,
+    0.162
+   ],
+   "ready_given_resolved": 0.3837,
+   "ready_given_resolved_ci": [
+    0.3158,
+    0.459
+   ],
+   "rank_resolved": 30,
+   "rank_mrr": 25,
+   "verdicts_resolved": {
+    "ready": 0.3837,
+    "review": 0.2791,
+    "block": 0.3372
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.2209,
+    "AR-TESTS": 0.0407,
+    "AR-DEBUG": 0.0756,
+    "AR-LINT": 0.0291,
+    "AR-SECURITY": 0.0058,
+    "AR-COMPLEXITY": 0.0988,
+    "AR-SCOPE": 0.1395,
+    "AR-CHURN": 0.0523,
+    "AR-STYLE": 0.1337,
+    "AR-API": 0.064
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20240624_quill_2_3_atlas_3",
+   "name": "Quill 2.3 + Atlas 3",
+   "org": "Quillworks",
+   "date": "2024-06-24",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 238,
+   "n_ready_resolved": 94,
+   "resolved": 0.476,
+   "resolved_ci": [
+    0.43,
+    0.522
+   ],
+   "mrr": 0.188,
+   "mrr_ci": [
+    0.156,
+    0.222
+   ],
+   "ready_given_resolved": 0.395,
+   "ready_given_resolved_ci": [
+    0.3347,
+    0.4565
+   ],
+   "rank_resolved": 20,
+   "rank_mrr": 15,
+   "verdicts_resolved": {
+    "ready": 0.395,
+    "review": 0.3613,
+    "block": 0.2437
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.1807,
+    "AR-TESTS": 0.0378,
+    "AR-DEBUG": 0.021,
+    "AR-LINT": 0.0168,
+    "AR-SECURITY": 0.0084,
+    "AR-COMPLEXITY": 0.063,
+    "AR-SCOPE": 0.1218,
+    "AR-CHURN": 0.1092,
+    "AR-STYLE": 0.2143,
+    "AR-API": 0.0672
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20240627_wren_2_2_atlas_3",
+   "name": "Wren 2.2 + Atlas 3",
+   "org": "Fernhill University",
+   "date": "2024-06-27",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 227,
+   "n_ready_resolved": 91,
+   "resolved": 0.454,
+   "resolved_ci": [
+    0.412,
+    0.496
+   ],
+   "mrr": 0.182,
+   "mrr_ci": [
+    0.15,
+    0.218
+   ],
+   "ready_given_resolved": 0.4009,
+   "ready_given_resolved_ci": [
+    0.3348,
+    0.4643
+   ],
+   "rank_resolved": 22,
+   "rank_mrr": 18,
+   "verdicts_resolved": {
+    "ready": 0.4009,
+    "review": 0.326,
+    "block": 0.2731
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.1189,
+    "AR-TESTS": 0.1101,
+    "AR-DEBUG": 0.0352,
+    "AR-LINT": 0.0308,
+    "AR-SECURITY": 0,
+    "AR-COMPLEXITY": 0.0793,
+    "AR-SCOPE": 0.1498,
+    "AR-CHURN": 0.0705,
+    "AR-STYLE": 0.1718,
+    "AR-API": 0.0617
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20240707_tern_2_1_vela_70b",
+   "name": "Tern 2.1 + Vela-70B",
+   "org": "Tern Systems",
+   "date": "2024-07-07",
+   "kind": "agent",
+   "open_weights": true,
+   "n_instances": 500,
+   "n_resolved": 184,
+   "n_ready_resolved": 41,
+   "resolved": 0.368,
+   "resolved_ci": [
+    0.328,
+    0.41
+   ],
+   "mrr": 0.082,
+   "mrr_ci": [
+    0.058,
+    0.106
+   ],
+   "ready_given_resolved": 0.2228,
+   "ready_given_resolved_ci": [
+    0.1628,
+    0.2842
+   ],
+   "rank_resolved": 28,
+   "rank_mrr": 34,
+   "verdicts_resolved": {
+    "ready": 0.2228,
+    "review": 0.2989,
+    "block": 0.4783
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0109,
+    "AR-SCRATCH": 0.3261,
+    "AR-TESTS": 0.0543,
+    "AR-DEBUG": 0.1087,
+    "AR-LINT": 0.0652,
+    "AR-SECURITY": 0.0109,
+    "AR-COMPLEXITY": 0.0652,
+    "AR-SCOPE": 0.2174,
+    "AR-CHURN": 0.0924,
+    "AR-STYLE": 0.2609,
+    "AR-API": 0.0761
+   },
+   "median_score": 76
+  },
+  {
+   "id": "20240719_marlin_2_2_vela_70b",
+   "name": "Marlin 2.2 + Vela-70B",
+   "org": "Marlin & Co",
+   "date": "2024-07-19",
+   "kind": "agent",
+   "open_weights": true,
+   "n_instances": 500,
+   "n_resolved": 127,
+   "n_ready_resolved": 44,
+   "resolved": 0.254,
+   "resolved_ci": [
+    0.216,
+    0.29
+   ],
+   "mrr": 0.088,
+   "mrr_ci": [
+    0.064,
+    0.114
+   ],
+   "ready_given_resolved": 0.3465,
+   "ready_given_resolved_ci": [
+    0.2652,
+    0.4297
+   ],
+   "rank_resolved": 35,
+   "rank_mrr": 33,
+   "verdicts_resolved": {
+    "ready": 0.3465,
+    "review": 0.2126,
+    "block": 0.4409
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0079,
+    "AR-SCRATCH": 0.315,
+    "AR-TESTS": 0.0945,
+    "AR-DEBUG": 0.0079,
+    "AR-LINT": 0.0236,
+    "AR-SECURITY": 0.0236,
+    "AR-COMPLEXITY": 0.0866,
+    "AR-SCOPE": 0.0787,
+    "AR-CHURN": 0.0709,
+    "AR-STYLE": 0.2283,
+    "AR-API": 0.0394
+   },
+   "median_score": 76
+  },
+  {
+   "id": "20240720_marlin_2_1_vela_70b",
+   "name": "Marlin 2.1 + Vela-70B",
+   "org": "Marlin & Co",
+   "date": "2024-07-20",
+   "kind": "agent",
+   "open_weights": true,
+   "n_instances": 500,
+   "n_resolved": 227,
+   "n_ready_resolved": 74,
+   "resolved": 0.454,
+   "resolved_ci": [
+    0.414,
+    0.5
+   ],
+   "mrr": 0.148,
+   "mrr_ci": [
+    0.118,
+    0.18
+   ],
+   "ready_given_resolved": 0.326,
+   "ready_given_resolved_ci": [
+    0.2697,
+    0.3889
+   ],
+   "rank_resolved": 22,
+   "rank_mrr": 23,
+   "verdicts_resolved": {
+    "ready": 0.326,
+    "review": 0.2996,
+    "block": 0.3744
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0044,
+    "AR-SCRATCH": 0.2996,
+    "AR-TESTS": 0.0264,
+    "AR-DEBUG": 0.0352,
+    "AR-LINT": 0.0529,
+    "AR-SECURITY": 0.0132,
+    "AR-COMPLEXITY": 0.0969,
+    "AR-SCOPE": 0.1454,
+    "AR-CHURN": 0.1145,
+    "AR-STYLE": 0.1278,
+    "AR-API": 0.0749
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20240725_basalt_2_1_vela_70b",
+   "name": "Basalt 2.1 + Vela-70B",
+   "org": "Basalt AI",
+   "date": "2024-07-25",
+   "kind": "agent",
+   "open_weights": true,
+   "n_instances": 500,
+   "n_resolved": 152,
+   "n_ready_resolved": 51,
+   "resolved": 0.304,
+   "resolved_ci": [
+    0.264,
+    0.346
+   ],
+   "mrr": 0.102,
+   "mrr_ci": [
+    0.076,
+    0.128
+   ],
+   "ready_given_resolved": 0.3355,
+   "ready_given_resolved_ci": [
+    0.2628,
+    0.4085
+   ],
+   "rank_resolved": 33,
+   "rank_mrr": 31,
+   "verdicts_resolved": {
+    "ready": 0.3355,
+    "review": 0.3158,
+    "block": 0.3487
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0066,
+    "AR-SCRATCH": 0.2368,
+    "AR-TESTS": 0.0329,
+    "AR-DEBUG": 0.0461,
+    "AR-LINT": 0.0461,
+    "AR-SECURITY": 0.0197,
+    "AR-COMPLEXITY": 0.0461,
+    "AR-SCOPE": 0.1513,
+    "AR-CHURN": 0.1447,
+    "AR-STYLE": 0.2434,
+    "AR-API": 0.0197
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20240804_wren_2_3_vela_70b",
+   "name": "Wren 2.3 + Vela-70B",
+   "org": "Fernhill University",
+   "date": "2024-08-04",
+   "kind": "agent",
+   "open_weights": true,
+   "n_instances": 500,
+   "n_resolved": 146,
+   "n_ready_resolved": 59,
+   "resolved": 0.292,
+   "resolved_ci": [
+    0.252,
+    0.33
+   ],
+   "mrr": 0.118,
+   "mrr_ci": [
+    0.09,
+    0.146
+   ],
+   "ready_given_resolved": 0.4041,
+   "ready_given_resolved_ci": [
+    0.3289,
+    0.4828
+   ],
+   "rank_resolved": 34,
+   "rank_mrr": 28,
+   "verdicts_resolved": {
+    "ready": 0.4041,
+    "review": 0.363,
+    "block": 0.2329
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0068,
+    "AR-SCRATCH": 0.1575,
+    "AR-TESTS": 0.0274,
+    "AR-DEBUG": 0.0274,
+    "AR-LINT": 0.0274,
+    "AR-SECURITY": 0,
+    "AR-COMPLEXITY": 0.0616,
+    "AR-SCOPE": 0.1507,
+    "AR-CHURN": 0.1164,
+    "AR-STYLE": 0.2397,
+    "AR-API": 0.0479
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20240903_wren_2_0_vela_70b",
+   "name": "Wren 2.0 + Vela-70B",
+   "org": "Fernhill University",
+   "date": "2024-09-03",
+   "kind": "agent",
+   "open_weights": true,
+   "n_instances": 500,
+   "n_resolved": 184,
+   "n_ready_resolved": 80,
+   "resolved": 0.368,
+   "resolved_ci": [
+    0.33,
+    0.408
+   ],
+   "mrr": 0.16,
+   "mrr_ci": [
+    0.128,
+    0.192
+   ],
+   "ready_given_resolved": 0.4348,
+   "ready_given_resolved_ci": [
+    0.3626,
+    0.5028
+   ],
+   "rank_resolved": 28,
+   "rank_mrr": 21,
+   "verdicts_resolved": {
+    "ready": 0.4348,
+    "review": 0.3207,
+    "block": 0.2446
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0054,
+    "AR-SCRATCH": 0.1467,
+    "AR-TESTS": 0.0543,
+    "AR-DEBUG": 0.0054,
+    "AR-LINT": 0.038,
+    "AR-SECURITY": 0.0054,
+    "AR-COMPLEXITY": 0.0707,
+    "AR-SCOPE": 0.1793,
+    "AR-CHURN": 0.1522,
+    "AR-STYLE": 0.1196,
+    "AR-API": 0.0163
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20240929_quill_2_0_lyra_1_5",
+   "name": "Quill 2.0 + Lyra 1.5",
+   "org": "Quillworks",
+   "date": "2024-09-29",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 275,
+   "n_ready_resolved": 149,
+   "resolved": 0.55,
+   "resolved_ci": [
+    0.506,
+    0.594
+   ],
+   "mrr": 0.298,
+   "mrr_ci": [
+    0.26,
+    0.338
+   ],
+   "ready_given_resolved": 0.5418,
+   "ready_given_resolved_ci": [
+    0.4801,
+    0.6037
+   ],
+   "rank_resolved": 14,
+   "rank_mrr": 3,
+   "verdicts_resolved": {
+    "ready": 0.5418,
+    "review": 0.2218,
+    "block": 0.2364
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0073,
+    "AR-SCRATCH": 0.1273,
+    "AR-TESTS": 0.0436,
+    "AR-DEBUG": 0.0145,
+    "AR-LINT": 0.04,
+    "AR-SECURITY": 0.0145,
+    "AR-COMPLEXITY": 0.0291,
+    "AR-SCOPE": 0.1273,
+    "AR-CHURN": 0.0727,
+    "AR-STYLE": 0.0691,
+    "AR-API": 0.0291
+   },
+   "median_score": 100
+  },
+  {
+   "id": "20241001_wren_2_0_lyra_1_5",
+   "name": "Wren 2.0 + Lyra 1.5",
+   "org": "Fernhill University",
+   "date": "2024-10-01",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 220,
+   "n_ready_resolved": 106,
+   "resolved": 0.44,
+   "resolved_ci": [
+    0.398,
+    0.484
+   ],
+   "mrr": 0.212,
+   "mrr_ci": [
+    0.178,
+    0.248
+   ],
+   "ready_given_resolved": 0.4818,
+   "ready_given_resolved_ci": [
+    0.4131,
+    0.5478
+   ],
+   "rank_resolved": 24,
+   "rank_mrr": 11,
+   "verdicts_resolved": {
+    "ready": 0.4818,
+    "review": 0.2227,
+    "block": 0.2955
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0045,
+    "AR-SCRATCH": 0.2,
+    "AR-TESTS": 0.0409,
+    "AR-DEBUG": 0.0455,
+    "AR-LINT": 0.0091,
+    "AR-SECURITY": 0.0136,
+    "AR-COMPLEXITY": 0.0636,
+    "AR-SCOPE": 0.1045,
+    "AR-CHURN": 0.0682,
+    "AR-STYLE": 0.1045,
+    "AR-API": 0.0409
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20241018_lattice_2_2_lyra_1_5",
+   "name": "Lattice 2.2 + Lyra 1.5",
+   "org": "Lattice Group",
+   "date": "2024-10-18",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 245,
+   "n_ready_resolved": 66,
+   "resolved": 0.49,
+   "resolved_ci": [
+    0.448,
+    0.534
+   ],
+   "mrr": 0.132,
+   "mrr_ci": [
+    0.104,
+    0.164
+   ],
+   "ready_given_resolved": 0.2694,
+   "ready_given_resolved_ci": [
+    0.2158,
+    0.3262
+   ],
+   "rank_resolved": 18,
+   "rank_mrr": 25,
+   "verdicts_resolved": {
+    "ready": 0.2694,
+    "review": 0.3592,
+    "block": 0.3714
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0122,
+    "AR-SCRATCH": 0.2694,
+    "AR-TESTS": 0.0286,
+    "AR-DEBUG": 0.0449,
+    "AR-LINT": 0.049,
+    "AR-SECURITY": 0.0041,
+    "AR-COMPLEXITY": 0.1224,
+    "AR-SCOPE": 0.1551,
+    "AR-CHURN": 0.1388,
+    "AR-STYLE": 0.2857,
+    "AR-API": 0.0571
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20241103_wren_2_1_lyra_1_5",
+   "name": "Wren 2.1 + Lyra 1.5",
+   "org": "Fernhill University",
+   "date": "2024-11-03",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 243,
+   "n_ready_resolved": 106,
+   "resolved": 0.486,
+   "resolved_ci": [
+    0.44,
+    0.532
+   ],
+   "mrr": 0.212,
+   "mrr_ci": [
+    0.176,
+    0.248
+   ],
+   "ready_given_resolved": 0.4362,
+   "ready_given_resolved_ci": [
+    0.374,
+    0.5
+   ],
+   "rank_resolved": 19,
+   "rank_mrr": 11,
+   "verdicts_resolved": {
+    "ready": 0.4362,
+    "review": 0.3621,
+    "block": 0.2016
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.0905,
+    "AR-TESTS": 0.0741,
+    "AR-DEBUG": 0.0165,
+    "AR-LINT": 0.0329,
+    "AR-SECURITY": 0.0082,
+    "AR-COMPLEXITY": 0.1029,
+    "AR-SCOPE": 0.0905,
+    "AR-CHURN": 0.1276,
+    "AR-STYLE": 0.144,
+    "AR-API": 0.0988
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20241127_quill_3_3_corvus_3",
+   "name": "Quill 3.3 + Corvus 3",
+   "org": "Quillworks",
+   "date": "2024-11-27",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 322,
+   "n_ready_resolved": 164,
+   "resolved": 0.644,
+   "resolved_ci": [
+    0.604,
+    0.684
+   ],
+   "mrr": 0.328,
+   "mrr_ci": [
+    0.288,
+    0.368
+   ],
+   "ready_given_resolved": 0.5093,
+   "ready_given_resolved_ci": [
+    0.4532,
+    0.5643
+   ],
+   "rank_resolved": 10,
+   "rank_mrr": 1,
+   "verdicts_resolved": {
+    "ready": 0.5093,
+    "review": 0.3012,
+    "block": 0.1894
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0031,
+    "AR-SCRATCH": 0.1273,
+    "AR-TESTS": 0.028,
+    "AR-DEBUG": 0.0342,
+    "AR-LINT": 0.0124,
+    "AR-SECURITY": 0.0093,
+    "AR-COMPLEXITY": 0.1211,
+    "AR-SCOPE": 0.0839,
+    "AR-CHURN": 0.0652,
+    "AR-STYLE": 0.1211,
+    "AR-API": 0.0155
+   },
+   "median_score": 100
+  },
+  {
+   "id": "20250126_lattice_3_2_corvus_3",
+   "name": "Lattice 3.2 + Corvus 3",
+   "org": "Lattice Group",
+   "date": "2025-01-26",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 275,
+   "n_ready_resolved": 83,
+   "resolved": 0.55,
+   "resolved_ci": [
+    0.504,
+    0.594
+   ],
+   "mrr": 0.166,
+   "mrr_ci": [
+    0.132,
+    0.198
+   ],
+   "ready_given_resolved": 0.3018,
+   "ready_given_resolved_ci": [
+    0.2447,
+    0.3529
+   ],
+   "rank_resolved": 14,
+   "rank_mrr": 20,
+   "verdicts_resolved": {
+    "ready": 0.3018,
+    "review": 0.3709,
+    "block": 0.3273
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0036,
+    "AR-SCRATCH": 0.2182,
+    "AR-TESTS": 0.0727,
+    "AR-DEBUG": 0.0509,
+    "AR-LINT": 0.0182,
+    "AR-SECURITY": 0.0109,
+    "AR-COMPLEXITY": 0.1018,
+    "AR-SCOPE": 0.1636,
+    "AR-CHURN": 0.1491,
+    "AR-STYLE": 0.2109,
+    "AR-API": 0.1055
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20250211_basalt_3_2_atlas_4",
+   "name": "Basalt 3.2 + Atlas 4",
+   "org": "Basalt AI",
+   "date": "2025-02-11",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 349,
+   "n_ready_resolved": 111,
+   "resolved": 0.698,
+   "resolved_ci": [
+    0.658,
+    0.738
+   ],
+   "mrr": 0.222,
+   "mrr_ci": [
+    0.188,
+    0.258
+   ],
+   "ready_given_resolved": 0.3181,
+   "ready_given_resolved_ci": [
+    0.2748,
+    0.3681
+   ],
+   "rank_resolved": 7,
+   "rank_mrr": 9,
+   "verdicts_resolved": {
+    "ready": 0.3181,
+    "review": 0.3238,
+    "block": 0.3582
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.2378,
+    "AR-TESTS": 0.0659,
+    "AR-DEBUG": 0.0487,
+    "AR-LINT": 0.043,
+    "AR-SECURITY": 0.0086,
+    "AR-COMPLEXITY": 0.0974,
+    "AR-SCOPE": 0.1433,
+    "AR-CHURN": 0.1576,
+    "AR-STYLE": 0.1605,
+    "AR-API": 0.0774
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20250216_osprey_3_2_atlas_4",
+   "name": "Osprey 3.2 + Atlas 4",
+   "org": "Osprey Dev",
+   "date": "2025-02-16",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 328,
+   "n_ready_resolved": 58,
+   "resolved": 0.656,
+   "resolved_ci": [
+    0.612,
+    0.698
+   ],
+   "mrr": 0.116,
+   "mrr_ci": [
+    0.088,
+    0.146
+   ],
+   "ready_given_resolved": 0.1768,
+   "ready_given_resolved_ci": [
+    0.1361,
+    0.2205
+   ],
+   "rank_resolved": 9,
+   "rank_mrr": 29,
+   "verdicts_resolved": {
+    "ready": 0.1768,
+    "review": 0.2104,
+    "block": 0.6128
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0061,
+    "AR-SCRATCH": 0.5549,
+    "AR-TESTS": 0.0457,
+    "AR-DEBUG": 0.0427,
+    "AR-LINT": 0.0305,
+    "AR-SECURITY": 0.003,
+    "AR-COMPLEXITY": 0.1006,
+    "AR-SCOPE": 0.186,
+    "AR-CHURN": 0.1341,
+    "AR-STYLE": 0.3079,
+    "AR-API": 0.0884
+   },
+   "median_score": 60
+  },
+  {
+   "id": "20250227_halyard_3_1_atlas_4",
+   "name": "Halyard 3.1 + Atlas 4",
+   "org": "Halyard Research",
+   "date": "2025-02-27",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 310,
+   "n_ready_resolved": 122,
+   "resolved": 0.62,
+   "resolved_ci": [
+    0.58,
+    0.666
+   ],
+   "mrr": 0.244,
+   "mrr_ci": [
+    0.206,
+    0.284
+   ],
+   "ready_given_resolved": 0.3935,
+   "ready_given_resolved_ci": [
+    0.3394,
+    0.4466
+   ],
+   "rank_resolved": 13,
+   "rank_mrr": 8,
+   "verdicts_resolved": {
+    "ready": 0.3935,
+    "review": 0.3452,
+    "block": 0.2613
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.1645,
+    "AR-TESTS": 0.0387,
+    "AR-DEBUG": 0.0258,
+    "AR-LINT": 0.0355,
+    "AR-SECURITY": 0.0097,
+    "AR-COMPLEXITY": 0.1032,
+    "AR-SCOPE": 0.1129,
+    "AR-CHURN": 0.1161,
+    "AR-STYLE": 0.2355,
+    "AR-API": 0.0581
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20250303_halyard_3_1_vela_405b",
+   "name": "Halyard 3.1 + Vela-405B",
+   "org": "Halyard Research",
+   "date": "2025-03-03",
+   "kind": "agent",
+   "open_weights": true,
+   "n_instances": 500,
+   "n_resolved": 250,
+   "n_ready_resolved": 105,
+   "resolved": 0.5,
+   "resolved_ci": [
+    0.454,
+    0.542
+   ],
+   "mrr": 0.21,
+   "mrr_ci": [
+    0.174,
+    0.246
+   ],
+   "ready_given_resolved": 0.42,
+   "ready_given_resolved_ci": [
+    0.3615,
+    0.4798
+   ],
+   "rank_resolved": 17,
+   "rank_mrr": 13,
+   "verdicts_resolved": {
+    "ready": 0.42,
+    "review": 0.308,
+    "block": 0.272
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.004,
+    "AR-SCRATCH": 0.152,
+    "AR-TESTS": 0.068,
+    "AR-DEBUG": 0.04,
+    "AR-LINT": 0.008,
+    "AR-SECURITY": 0.032,
+    "AR-COMPLEXITY": 0.064,
+    "AR-SCOPE": 0.092,
+    "AR-CHURN": 0.176,
+    "AR-STYLE": 0.144,
+    "AR-API": 0.04
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20250303_lattice_3_1_atlas_4",
+   "name": "Lattice 3.1 + Atlas 4",
+   "org": "Lattice Group",
+   "date": "2025-03-03",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 350,
+   "n_ready_resolved": 124,
+   "resolved": 0.7,
+   "resolved_ci": [
+    0.66,
+    0.74
+   ],
+   "mrr": 0.248,
+   "mrr_ci": [
+    0.212,
+    0.286
+   ],
+   "ready_given_resolved": 0.3543,
+   "ready_given_resolved_ci": [
+    0.3079,
+    0.4066
+   ],
+   "rank_resolved": 6,
+   "rank_mrr": 7,
+   "verdicts_resolved": {
+    "ready": 0.3543,
+    "review": 0.3114,
+    "block": 0.3343
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.2514,
+    "AR-TESTS": 0.0514,
+    "AR-DEBUG": 0.0371,
+    "AR-LINT": 0.0371,
+    "AR-SECURITY": 0.0171,
+    "AR-COMPLEXITY": 0.0771,
+    "AR-SCOPE": 0.1657,
+    "AR-CHURN": 0.1057,
+    "AR-STYLE": 0.1771,
+    "AR-API": 0.0514
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20250303_quill_3_3_vela_405b",
+   "name": "Quill 3.3 + Vela-405B",
+   "org": "Quillworks",
+   "date": "2025-03-03",
+   "kind": "agent",
+   "open_weights": true,
+   "n_instances": 500,
+   "n_resolved": 199,
+   "n_ready_resolved": 100,
+   "resolved": 0.398,
+   "resolved_ci": [
+    0.352,
+    0.44
+   ],
+   "mrr": 0.2,
+   "mrr_ci": [
+    0.164,
+    0.234
+   ],
+   "ready_given_resolved": 0.5025,
+   "ready_given_resolved_ci": [
+    0.4315,
+    0.5714
+   ],
+   "rank_resolved": 26,
+   "rank_mrr": 14,
+   "verdicts_resolved": {
+    "ready": 0.5025,
+    "review": 0.3116,
+    "block": 0.1859
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.1457,
+    "AR-TESTS": 0.0101,
+    "AR-DEBUG": 0,
+    "AR-LINT": 0.0251,
+    "AR-SECURITY": 0.005,
+    "AR-COMPLEXITY": 0.0553,
+    "AR-SCOPE": 0.0704,
+    "AR-CHURN": 0.1055,
+    "AR-STYLE": 0.1457,
+    "AR-API": 0.0653
+   },
+   "median_score": 100
+  },
+  {
+   "id": "20250307_lattice_3_2_atlas_4",
+   "name": "Lattice 3.2 + Atlas 4",
+   "org": "Lattice Group",
+   "date": "2025-03-07",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 314,
+   "n_ready_resolved": 94,
+   "resolved": 0.628,
+   "resolved_ci": [
+    0.586,
+    0.67
+   ],
+   "mrr": 0.188,
+   "mrr_ci": [
+    0.154,
+    0.222
+   ],
+   "ready_given_resolved": 0.2994,
+   "ready_given_resolved_ci": [
+    0.2483,
+    0.351
+   ],
+   "rank_resolved": 11,
+   "rank_mrr": 15,
+   "verdicts_resolved": {
+    "ready": 0.2994,
+    "review": 0.3758,
+    "block": 0.3248
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0064,
+    "AR-SCRATCH": 0.2197,
+    "AR-TESTS": 0.035,
+    "AR-DEBUG": 0.0478,
+    "AR-LINT": 0.0446,
+    "AR-SECURITY": 0.0064,
+    "AR-COMPLEXITY": 0.0892,
+    "AR-SCOPE": 0.2197,
+    "AR-CHURN": 0.1529,
+    "AR-STYLE": 0.2197,
+    "AR-API": 0.0446
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20250325_tern_3_1_vela_405b",
+   "name": "Tern 3.1 + Vela-405B",
+   "org": "Tern Systems",
+   "date": "2025-03-25",
+   "kind": "agent",
+   "open_weights": true,
+   "n_instances": 500,
+   "n_resolved": 233,
+   "n_ready_resolved": 62,
+   "resolved": 0.466,
+   "resolved_ci": [
+    0.42,
+    0.512
+   ],
+   "mrr": 0.124,
+   "mrr_ci": [
+    0.098,
+    0.152
+   ],
+   "ready_given_resolved": 0.2661,
+   "ready_given_resolved_ci": [
+    0.213,
+    0.3228
+   ],
+   "rank_resolved": 21,
+   "rank_mrr": 27,
+   "verdicts_resolved": {
+    "ready": 0.2661,
+    "review": 0.3863,
+    "block": 0.3476
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.2403,
+    "AR-TESTS": 0.0472,
+    "AR-DEBUG": 0.0515,
+    "AR-LINT": 0.03,
+    "AR-SECURITY": 0.0086,
+    "AR-COMPLEXITY": 0.0687,
+    "AR-SCOPE": 0.2189,
+    "AR-CHURN": 0.2833,
+    "AR-STYLE": 0.206,
+    "AR-API": 0.0343
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20250327_tern_3_3_vela_405b",
+   "name": "Tern 3.3 + Vela-405B",
+   "org": "Tern Systems",
+   "date": "2025-03-27",
+   "kind": "agent",
+   "open_weights": true,
+   "n_instances": 500,
+   "n_resolved": 205,
+   "n_ready_resolved": 49,
+   "resolved": 0.41,
+   "resolved_ci": [
+    0.368,
+    0.45
+   ],
+   "mrr": 0.098,
+   "mrr_ci": [
+    0.072,
+    0.124
+   ],
+   "ready_given_resolved": 0.239,
+   "ready_given_resolved_ci": [
+    0.1836,
+    0.2958
+   ],
+   "rank_resolved": 25,
+   "rank_mrr": 32,
+   "verdicts_resolved": {
+    "ready": 0.239,
+    "review": 0.3463,
+    "block": 0.4146
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0098,
+    "AR-SCRATCH": 0.3171,
+    "AR-TESTS": 0.039,
+    "AR-DEBUG": 0.0439,
+    "AR-LINT": 0.0439,
+    "AR-SECURITY": 0.0146,
+    "AR-COMPLEXITY": 0.1463,
+    "AR-SCOPE": 0.2244,
+    "AR-CHURN": 0.2146,
+    "AR-STYLE": 0.2098,
+    "AR-API": 0.1171
+   },
+   "median_score": 76
+  },
+  {
+   "id": "20250330_halyard_3_2_vela_405b",
+   "name": "Halyard 3.2 + Vela-405B",
+   "org": "Halyard Research",
+   "date": "2025-03-30",
+   "kind": "agent",
+   "open_weights": true,
+   "n_instances": 500,
+   "n_resolved": 185,
+   "n_ready_resolved": 73,
+   "resolved": 0.37,
+   "resolved_ci": [
+    0.33,
+    0.412
+   ],
+   "mrr": 0.146,
+   "mrr_ci": [
+    0.118,
+    0.178
+   ],
+   "ready_given_resolved": 0.3946,
+   "ready_given_resolved_ci": [
+    0.325,
+    0.4641
+   ],
+   "rank_resolved": 27,
+   "rank_mrr": 24,
+   "verdicts_resolved": {
+    "ready": 0.3946,
+    "review": 0.2703,
+    "block": 0.3351
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0054,
+    "AR-SCRATCH": 0.2649,
+    "AR-TESTS": 0.0324,
+    "AR-DEBUG": 0.0378,
+    "AR-LINT": 0.0108,
+    "AR-SECURITY": 0,
+    "AR-COMPLEXITY": 0.1459,
+    "AR-SCOPE": 0.1459,
+    "AR-CHURN": 0.1189,
+    "AR-STYLE": 0.1081,
+    "AR-API": 0.0216
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20250412_marlin_3_0_vela_405b",
+   "name": "Marlin 3.0 + Vela-405B",
+   "org": "Marlin & Co",
+   "date": "2025-04-12",
+   "kind": "agent",
+   "open_weights": true,
+   "n_instances": 500,
+   "n_resolved": 260,
+   "n_ready_resolved": 94,
+   "resolved": 0.52,
+   "resolved_ci": [
+    0.478,
+    0.564
+   ],
+   "mrr": 0.188,
+   "mrr_ci": [
+    0.156,
+    0.224
+   ],
+   "ready_given_resolved": 0.3615,
+   "ready_given_resolved_ci": [
+    0.3035,
+    0.4209
+   ],
+   "rank_resolved": 16,
+   "rank_mrr": 15,
+   "verdicts_resolved": {
+    "ready": 0.3615,
+    "review": 0.3385,
+    "block": 0.3
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0038,
+    "AR-SCRATCH": 0.2231,
+    "AR-TESTS": 0.0308,
+    "AR-DEBUG": 0.0308,
+    "AR-LINT": 0.0231,
+    "AR-SECURITY": 0.0077,
+    "AR-COMPLEXITY": 0.0731,
+    "AR-SCOPE": 0.2115,
+    "AR-CHURN": 0.1462,
+    "AR-STYLE": 0.1577,
+    "AR-API": 0.0731
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20250417_halyard_3_3_lyra_2",
+   "name": "Halyard 3.3 + Lyra 2",
+   "org": "Halyard Research",
+   "date": "2025-04-17",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 375,
+   "n_ready_resolved": 139,
+   "resolved": 0.75,
+   "resolved_ci": [
+    0.712,
+    0.788
+   ],
+   "mrr": 0.278,
+   "mrr_ci": [
+    0.24,
+    0.32
+   ],
+   "ready_given_resolved": 0.3707,
+   "ready_given_resolved_ci": [
+    0.3238,
+    0.423
+   ],
+   "rank_resolved": 3,
+   "rank_mrr": 4,
+   "verdicts_resolved": {
+    "ready": 0.3707,
+    "review": 0.2907,
+    "block": 0.3387
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.2587,
+    "AR-TESTS": 0.0267,
+    "AR-DEBUG": 0.0507,
+    "AR-LINT": 0.0347,
+    "AR-SECURITY": 0.0133,
+    "AR-COMPLEXITY": 0.096,
+    "AR-SCOPE": 0.1387,
+    "AR-CHURN": 0.104,
+    "AR-STYLE": 0.1653,
+    "AR-API": 0.056
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20250424_marlin_3_1_lyra_2",
+   "name": "Marlin 3.1 + Lyra 2",
+   "org": "Marlin & Co",
+   "date": "2025-04-24",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 352,
+   "n_ready_resolved": 131,
+   "resolved": 0.704,
+   "resolved_ci": [
+    0.664,
+    0.744
+   ],
+   "mrr": 0.262,
+   "mrr_ci": [
+    0.226,
+    0.298
+   ],
+   "ready_given_resolved": 0.3722,
+   "ready_given_resolved_ci": [
+    0.3232,
+    0.4253
+   ],
+   "rank_resolved": 4,
+   "rank_mrr": 5,
+   "verdicts_resolved": {
+    "ready": 0.3722,
+    "review": 0.3381,
+    "block": 0.2898
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.1818,
+    "AR-TESTS": 0.0597,
+    "AR-DEBUG": 0.0369,
+    "AR-LINT": 0.0256,
+    "AR-SECURITY": 0.0114,
+    "AR-COMPLEXITY": 0.1278,
+    "AR-SCOPE": 0.0938,
+    "AR-CHURN": 0.1989,
+    "AR-STYLE": 0.1222,
+    "AR-API": 0.0511
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20250425_halyard_3_2_lyra_2",
+   "name": "Halyard 3.2 + Lyra 2",
+   "org": "Halyard Research",
+   "date": "2025-04-25",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 388,
+   "n_ready_resolved": 126,
+   "resolved": 0.776,
+   "resolved_ci": [
+    0.74,
+    0.814
+   ],
+   "mrr": 0.252,
+   "mrr_ci": [
+    0.214,
+    0.29
+   ],
+   "ready_given_resolved": 0.3247,
+   "ready_given_resolved_ci": [
+    0.2794,
+    0.369
+   ],
+   "rank_resolved": 1,
+   "rank_mrr": 6,
+   "verdicts_resolved": {
+    "ready": 0.3247,
+    "review": 0.2758,
+    "block": 0.3995
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.2938,
+    "AR-TESTS": 0.0361,
+    "AR-DEBUG": 0.067,
+    "AR-LINT": 0.0335,
+    "AR-SECURITY": 0.0129,
+    "AR-COMPLEXITY": 0.0773,
+    "AR-SCOPE": 0.1134,
+    "AR-CHURN": 0.0799,
+    "AR-STYLE": 0.1959,
+    "AR-API": 0.0515
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20250427_lattice_3_2_lyra_2",
+   "name": "Lattice 3.2 + Lyra 2",
+   "org": "Lattice Group",
+   "date": "2025-04-27",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 352,
+   "n_ready_resolved": 84,
+   "resolved": 0.704,
+   "resolved_ci": [
+    0.664,
+    0.742
+   ],
+   "mrr": 0.168,
+   "mrr_ci": [
+    0.136,
+    0.202
+   ],
+   "ready_given_resolved": 0.2386,
+   "ready_given_resolved_ci": [
+    0.1959,
+    0.2853
+   ],
+   "rank_resolved": 4,
+   "rank_mrr": 19,
+   "verdicts_resolved": {
+    "ready": 0.2386,
+    "review": 0.358,
+    "block": 0.4034
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.2955,
+    "AR-TESTS": 0.0511,
+    "AR-DEBUG": 0.054,
+    "AR-LINT": 0.0341,
+    "AR-SECURITY": 0.0199,
+    "AR-COMPLEXITY": 0.1676,
+    "AR-SCOPE": 0.2102,
+    "AR-CHURN": 0.1193,
+    "AR-STYLE": 0.2443,
+    "AR-API": 0.0455
+   },
+   "median_score": 82
+  },
+  {
+   "id": "20250508_tern_3_1_lyra_2",
+   "name": "Tern 3.1 + Lyra 2",
+   "org": "Tern Systems",
+   "date": "2025-05-08",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 376,
+   "n_ready_resolved": 109,
+   "resolved": 0.752,
+   "resolved_ci": [
+    0.716,
+    0.79
+   ],
+   "mrr": 0.218,
+   "mrr_ci": [
+    0.184,
+    0.256
+   ],
+   "ready_given_resolved": 0.2899,
+   "ready_given_resolved_ci": [
+    0.2474,
+    0.3388
+   ],
+   "rank_resolved": 2,
+   "rank_mrr": 10,
+   "verdicts_resolved": {
+    "ready": 0.2899,
+    "review": 0.3697,
+    "block": 0.3404
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.008,
+    "AR-SCRATCH": 0.2101,
+    "AR-TESTS": 0.0559,
+    "AR-DEBUG": 0.0691,
+    "AR-LINT": 0.0479,
+    "AR-SECURITY": 0.0239,
+    "AR-COMPLEXITY": 0.1649,
+    "AR-SCOPE": 0.1543,
+    "AR-CHURN": 0.1144,
+    "AR-STYLE": 0.2899,
+    "AR-API": 0.0399
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20250512_quill_3_3_lyra_2",
+   "name": "Quill 3.3 + Lyra 2",
+   "org": "Quillworks",
+   "date": "2025-05-12",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 314,
+   "n_ready_resolved": 155,
+   "resolved": 0.628,
+   "resolved_ci": [
+    0.584,
+    0.67
+   ],
+   "mrr": 0.31,
+   "mrr_ci": [
+    0.27,
+    0.352
+   ],
+   "ready_given_resolved": 0.4936,
+   "ready_given_resolved_ci": [
+    0.4373,
+    0.5463
+   ],
+   "rank_resolved": 11,
+   "rank_mrr": 2,
+   "verdicts_resolved": {
+    "ready": 0.4936,
+    "review": 0.2834,
+    "block": 0.2229
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.086,
+    "AR-TESTS": 0.0637,
+    "AR-DEBUG": 0.0414,
+    "AR-LINT": 0.0318,
+    "AR-SECURITY": 0.0064,
+    "AR-COMPLEXITY": 0.0669,
+    "AR-SCOPE": 0.086,
+    "AR-CHURN": 0.0955,
+    "AR-STYLE": 0.1338,
+    "AR-API": 0.0318
+   },
+   "median_score": 88
+  },
+  {
+   "id": "20250512_tern_3_3_lyra_2",
+   "name": "Tern 3.3 + Lyra 2",
+   "org": "Tern Systems",
+   "date": "2025-05-12",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 500,
+   "n_resolved": 331,
+   "n_ready_resolved": 78,
+   "resolved": 0.662,
+   "resolved_ci": [
+    0.622,
+    0.702
+   ],
+   "mrr": 0.156,
+   "mrr_ci": [
+    0.124,
+    0.188
+   ],
+   "ready_given_resolved": 0.2356,
+   "ready_given_resolved_ci": [
+    0.1888,
+    0.2806
+   ],
+   "rank_resolved": 8,
+   "rank_mrr": 22,
+   "verdicts_resolved": {
+    "ready": 0.2356,
+    "review": 0.4139,
+    "block": 0.3505
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.003,
+    "AR-SCRATCH": 0.2266,
+    "AR-TESTS": 0.0483,
+    "AR-DEBUG": 0.0785,
+    "AR-LINT": 0.0483,
+    "AR-SECURITY": 0.0121,
+    "AR-COMPLEXITY": 0.0997,
+    "AR-SCOPE": 0.2145,
+    "AR-CHURN": 0.1511,
+    "AR-STYLE": 0.2779,
+    "AR-API": 0.0906
+   },
+   "median_score": 88
+  }
+ ]
+}
