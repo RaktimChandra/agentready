@@ -24,3 +24,7 @@ def make_repo(tmp_path: Path) -> GitRepo:
         return repo
 
     return create
+
+
+# The fixture project contains its own tests/ directory; it is patch input, not part of our suite.
+collect_ignore = ["fixtures"]

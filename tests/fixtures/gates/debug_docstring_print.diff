@@ -1,0 +1,16 @@
+diff --git a/pkg/core.py b/pkg/core.py
+index 8ad6c1e..f417ca4 100644
+--- a/pkg/core.py
++++ b/pkg/core.py
+@@ -4,6 +4,11 @@ import os
+ 
+ 
+ def add(a, b):
++    """Add two numbers.
++
++    >>> print(add(1, 2))
++    3
++    """
+     return a + b
+ 
+ 

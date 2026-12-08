@@ -1,0 +1,8 @@
+diff --git a/pkg/core.py b/pkg/core.py
+--- a/pkg/core.py
++++ b/pkg/core.py
+@@ -6,3 +6,3 @@
+ def add(x, y):
+-    return x + y
++    return y + x
+ 

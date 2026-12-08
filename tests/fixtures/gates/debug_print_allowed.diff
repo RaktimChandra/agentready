@@ -1,0 +1,10 @@
+diff --git a/pkg/cli.py b/pkg/cli.py
+index 877d478..c073ec5 100644
+--- a/pkg/cli.py
++++ b/pkg/cli.py
+@@ -8,4 +8,5 @@ from pkg.core import add
+ def main(argv=None):
+     args = argv or sys.argv[1:]
+     print(add(int(args[0]), int(args[1])))
++    print("done")
+     return 0

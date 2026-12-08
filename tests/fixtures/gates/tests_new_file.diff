@@ -1,0 +1,11 @@
+diff --git a/tests/test_util.py b/tests/test_util.py
+new file mode 100644
+index 0000000..2fffeb2
+--- /dev/null
++++ b/tests/test_util.py
+@@ -0,0 +1,5 @@
++from pkg.util import slug
++
++
++def test_slug():
++    assert slug(" A b ") == "a-b"

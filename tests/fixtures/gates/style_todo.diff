@@ -1,0 +1,12 @@
+diff --git a/pkg/core.py b/pkg/core.py
+index 8ad6c1e..0711498 100644
+--- a/pkg/core.py
++++ b/pkg/core.py
+@@ -4,6 +4,7 @@ import os
+ 
+ 
+ def add(a, b):
++    # TODO: handle overflow
+     return a + b
+ 
+ 

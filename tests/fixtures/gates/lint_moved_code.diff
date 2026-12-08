@@ -1,0 +1,18 @@
+diff --git a/pkg/util.py b/pkg/util.py
+index d46cfdd..07b7de1 100644
+--- a/pkg/util.py
++++ b/pkg/util.py
+@@ -4,9 +4,9 @@ import re
+ import subprocess
+ 
+ 
+-def slug(text):
+-    return text.strip().lower().replace(" ", "-")
+-
+-
+ def run(command):
+     return subprocess.run(command, check=True)
++
++
++def slug(text):
++    return text.strip().lower().replace(" ", "-")

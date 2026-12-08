@@ -1,0 +1,7 @@
+diff --git a/pkg/missing.py b/pkg/missing.py
+--- a/pkg/missing.py
++++ b/pkg/missing.py
+@@ -1,2 +1,2 @@
+ import os
+-x = 1
++x = 2
