@@ -1,0 +1,43 @@
+# A lenient reading: generous thresholds, new top-level files allowed, light penalties.
+name = "lenient"
+description = "Generous thresholds and light penalties; new top-level files are not scratch."
+
+max_fuzz = 3
+flag_new_toplevel = false
+
+ruff_target_version = "py39"
+lint_correctness = ["F", "E9", "PLE"]
+lint_style = ["E", "W", "I", "UP"]
+lint_style_ignore = ["E501"]
+security_rules = [
+  "S102", "S103", "S104", "S105", "S106", "S107", "S108", "S113", "S301", "S307",
+  "S310", "S324", "S501", "S506", "S602", "S604", "S605", "S608", "S701",
+]
+
+cc_abs = 8
+cc_ceiling = 20
+cc_reference_factor = 3.0
+
+max_files = 10
+
+churn_ratio = 5.0
+churn_min = 40
+churn_max = 600
+
+style_max_new = 3
+style_max_commented = 2
+style_max_todo = 1
+
+[penalties]
+AR-APPLY = { fail = 100 }
+AR-SYNTAX = { fail = 50 }
+AR-SCRATCH = { fail = 20 }
+AR-TESTS = { warn = 5, fail = 30 }
+AR-DEBUG = { fail = 15 }
+AR-LINT = { fail = 20 }
+AR-SECURITY = { fail = 30 }
+AR-COMPLEXITY = { warn = 5 }
+AR-SCOPE = { warn = 5 }
+AR-CHURN = { warn = 5 }
+AR-STYLE = { warn = 2 }
+AR-API = { warn = 5 }

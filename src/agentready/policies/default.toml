@@ -1,0 +1,53 @@
+# The default policy: what a careful maintainer of a mature Python project would accept.
+name = "default"
+description = "Thresholds a careful maintainer of a mature Python project would apply."
+
+# AR-APPLY: context lines a hunk may ignore at each edge (like `patch --fuzz`).
+max_fuzz = 3
+
+# AR-SCRATCH: treat any new file at the repository root that the reference did not add as scratch.
+flag_new_toplevel = true
+
+# AR-LINT / AR-SECURITY / AR-STYLE: ruff rule families. Ruff runs with --isolated, so project line
+# lengths are unknown; E501 would only measure distance from ruff's default of 88 columns.
+ruff_target_version = "py39"
+lint_correctness = ["F", "E9", "PLE"]
+lint_style = ["E", "W", "I", "UP"]
+lint_style_ignore = ["E501"]
+security_rules = [
+  "S102", "S103", "S104", "S105", "S106", "S107", "S108", "S113", "S301", "S307",
+  "S310", "S324", "S501", "S506", "S602", "S604", "S605", "S608", "S701",
+]
+
+# AR-COMPLEXITY: warn when a touched function gains more than max(cc_abs, factor x reference delta)
+# decision points, or crosses cc_ceiling.
+cc_abs = 5
+cc_ceiling = 15
+cc_reference_factor = 2.0
+
+# AR-SCOPE: non-test files a patch may touch when there is no reference patch.
+max_files = 5
+
+# AR-CHURN: changed non-test lines, relative to the reference (ratio, with a floor) or absolute.
+churn_ratio = 3.0
+churn_min = 20
+churn_max = 300
+
+# AR-STYLE: new style findings, commented-out code lines and TODO-style markers tolerated.
+style_max_new = 0
+style_max_commented = 0
+style_max_todo = 0
+
+[penalties]
+AR-APPLY = { fail = 100 }
+AR-SYNTAX = { fail = 60 }
+AR-SCRATCH = { fail = 30 }
+AR-TESTS = { warn = 10, fail = 40 }
+AR-DEBUG = { fail = 25 }
+AR-LINT = { fail = 30 }
+AR-SECURITY = { fail = 40 }
+AR-COMPLEXITY = { warn = 10 }
+AR-SCOPE = { warn = 10 }
+AR-CHURN = { warn = 10 }
+AR-STYLE = { warn = 5 }
+AR-API = { warn = 10 }
