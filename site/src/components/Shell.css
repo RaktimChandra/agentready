@@ -186,6 +186,8 @@ main:focus {
 
   .nav ul {
     gap: var(--space-4);
+    padding-right: var(--space-6);
+    mask-image: linear-gradient(to right, #000 85%, transparent);
   }
 
   .ribbon__inner {
