@@ -1,0 +1,121 @@
+"""Build a `PatchContext`: parse the patch, fetch pre-images and apply each file diff."""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from pathlib import PurePosixPath
+
+from agentready.diff import FilePatch, apply_file, claimed_lines, parse_patch
+from agentready.models import ApplyIssue, FileChange, PatchContext
+from agentready.providers import PreImageProvider
+
+_TEST_DIRS = frozenset({"tests", "testing"})
+
+
+def is_test_path(path: str) -> bool:
+    """The architecture's test-file rule: `tests/` or `testing/` dirs, `test_*.py`, `*_test.py`,
+    `conftest.py`."""
+    parts = PurePosixPath(path).parts
+    if not parts:
+        return False
+    name = parts[-1]
+    return (
+        not _TEST_DIRS.isdisjoint(parts[:-1])
+        or name == "conftest.py"
+        or (name.endswith(".py") and (name.startswith("test_") or name.endswith("_test.py")))
+    )
+
+
+def build_context(
+    patch_text: str,
+    provider: PreImageProvider,
+    reference_text: str | None = None,
+    *,
+    meta: Mapping[str, str] | None = None,
+    max_fuzz: int = 3,
+) -> PatchContext:
+    """Materialise pre- and post-images for every file of the patch (and of the reference)."""
+    reference = None
+    if reference_text is not None:
+        reference = build_context(reference_text, provider, max_fuzz=max_fuzz)
+    files = [_materialise(patch, provider, max_fuzz) for patch in parse_patch(patch_text)]
+    return PatchContext(files=files, reference=reference, meta=dict(meta or {}))
+
+
+def _decode(raw: bytes) -> str | None:
+    """Text of a file, or `None` if it is binary. Undecodable bytes survive via surrogateescape."""
+    if b"\x00" in raw:
+        return None
+    return raw.decode("utf-8", "surrogateescape")
+
+
+def _materialise(patch: FilePatch, provider: PreImageProvider, max_fuzz: int) -> FileChange:
+    change = FileChange(
+        path=patch.path,
+        old_path=patch.old_path if patch.old_path != patch.path else None,
+        status=patch.status,
+        added=patch.added,
+        removed=patch.removed,
+        is_python=patch.path.endswith(".py"),
+        is_test=is_test_path(patch.path),
+        hunks=len(patch.hunks),
+    )
+    if patch.error:
+        return _unapplied(change, patch, patch.error)
+    if patch.is_binary:
+        if patch.binary_payload:
+            return change.model_copy(update={"is_binary": True})
+        reason = "binary change without content cannot be applied"
+        return _unapplied(change, patch, reason, is_binary=True)
+    issues: list[ApplyIssue] = []
+    if patch.status == "added":
+        pre = ""
+        if provider.read(patch.path) is not None:
+            issues.append(ApplyIssue(message="file already exists in the pre-image"))
+    else:
+        raw = provider.read(patch.old_path or patch.path, patch.old_blob)
+        if raw is None:
+            return _unapplied(change, patch, "pre-image not found")
+        decoded = _decode(raw)
+        if decoded is None:
+            return _unapplied(change, patch, "pre-image is binary", is_binary=True)
+        pre = decoded
+    applied = apply_file(pre, patch, max_fuzz)
+    issues += [
+        ApplyIssue(message=f"hunk {r.hunk} rejected: {r.reason}", line=r.line)
+        for r in applied.rejections
+    ]
+    if patch.status == "deleted" and applied.text and not applied.rejections:
+        issues.append(ApplyIssue(message="deletion does not remove the whole file"))
+    return change.model_copy(
+        update={
+            "pre": None if patch.status == "added" else pre,
+            "post": None if patch.status == "deleted" else applied.text,
+            "added_lines": applied.added_lines,
+            "removed_lines": applied.removed_lines,
+            "rejected_hunks": len(applied.rejections),
+            "apply_issues": issues,
+        }
+    )
+
+
+def _unapplied(
+    change: FileChange, patch: FilePatch, reason: str, *, is_binary: bool = False
+) -> FileChange:
+    """A file whose diff could not be applied at all: every hunk counts as rejected, and its lines
+    keep the numbers the hunk headers claim so line-based gates still see them."""
+    added: list[tuple[int, str]] = []
+    removed: list[tuple[int, str]] = []
+    for hunk in patch.hunks:
+        hunk_added, hunk_removed = claimed_lines(hunk)
+        added += hunk_added
+        removed += hunk_removed
+    return change.model_copy(
+        update={
+            "is_binary": is_binary,
+            "added_lines": added,
+            "removed_lines": removed,
+            "rejected_hunks": len(patch.hunks),
+            "apply_issues": [ApplyIssue(message=reason)],
+        }
+    )

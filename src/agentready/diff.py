@@ -247,7 +247,9 @@ def apply_file(pre: str, patch: FilePatch, max_fuzz: int = 3) -> Applied:
         placement = finder.locate(hunk, cursor, offset)
         if placement is None:
             rejections.append(Rejection(number, hunk.target_start, _rejection_reason(hunk, keys)))
-            _record_claimed_lines(hunk, added, removed)
+            claimed_added, claimed_removed = claimed_lines(hunk)
+            added.extend(claimed_added)
+            removed.extend(claimed_removed)
             continue
         out.extend(pre_lines[cursor : placement.start])
         body = hunk.lines[placement.head_trim : len(hunk.lines) - placement.tail_trim]
@@ -293,9 +295,10 @@ def _expected_start(hunk: Hunk, offset: int) -> int:
     return max(base + offset, 0)
 
 
-def _record_claimed_lines(
-    hunk: Hunk, added: list[tuple[int, str]], removed: list[tuple[int, str]]
-) -> None:
+def claimed_lines(hunk: Hunk) -> tuple[list[tuple[int, str]], list[tuple[int, str]]]:
+    """Added and removed lines numbered as the hunk header claims, for hunks that did not apply."""
+    added: list[tuple[int, str]] = []
+    removed: list[tuple[int, str]] = []
     source_line, target_line = hunk.source_start, hunk.target_start
     for kind, text in hunk.lines:
         if kind == "+":
@@ -307,6 +310,7 @@ def _record_claimed_lines(
         else:
             source_line += 1
             target_line += 1
+    return added, removed
 
 
 def _rejection_reason(hunk: Hunk, keys: list[str]) -> str:
