@@ -1,0 +1,231 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4) var(--space-6);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.controls__count {
+  margin: 0 0 0 auto;
+}
+
+.lb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-2) 0 var(--space-3);
+  border-top: 1px solid var(--rule-soft);
+  font-size: var(--step--2);
+}
+
+.lb-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.lb-legend__sw {
+  display: inline-block;
+  width: 16px;
+  height: 8px;
+}
+
+.lb-legend__sw--context {
+  background: var(--rule);
+}
+
+.lb-legend__sw--value {
+  background: var(--ready);
+}
+
+.lb-legend__sw--ci {
+  height: 7px;
+  border: 1.5px solid var(--ink);
+  border-top: 0;
+  border-bottom: 0;
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 1.5px no-repeat;
+}
+
+.lb-scroll {
+  position: relative; /* contain absolutely positioned screen-reader text */
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lb {
+  min-width: 920px;
+}
+
+.lb thead th {
+  white-space: nowrap;
+  padding-top: 0.2rem;
+}
+
+.lb tbody tr {
+  transition: background var(--dur) var(--ease);
+}
+
+.lb tbody tr:hover {
+  background: var(--paper-sunken);
+}
+
+.lb td,
+.lb tbody th {
+  padding-block: 0.55rem;
+  vertical-align: middle;
+}
+
+.sorter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25em;
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+}
+
+.sorter:hover,
+.sorter.is-active {
+  color: var(--ink);
+}
+
+.sorter__mark {
+  display: inline-block;
+  width: 0.7em;
+  text-align: left;
+}
+
+.r .sorter {
+  flex-direction: row-reverse;
+}
+
+.lb__rank {
+  width: 2.75rem;
+  color: var(--ink-3);
+  padding-right: 0.9rem !important;
+}
+
+.lb__name {
+  min-width: 15rem;
+  font-weight: 400;
+}
+
+.lb__sub {
+  display: block;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.lb__org {
+  display: block;
+  font-size: var(--step--2);
+  color: var(--ink-2);
+}
+
+.lb__date {
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.lb__mrr {
+  font-weight: 600;
+  color: var(--ready-ink);
+}
+
+.lb__chart {
+  width: 148px;
+  padding-left: 0.4rem !important;
+}
+
+.lb__rgr {
+  min-width: 7.5rem;
+}
+
+.lb__rgr .vbar {
+  margin-top: 0.3rem;
+  margin-left: auto;
+  width: 88px;
+}
+
+.lb__empty {
+  padding: var(--space-6) 0 !important;
+  text-align: center;
+  color: var(--ink-2);
+}
+
+.cibar__context {
+  fill: var(--rule);
+}
+
+.cibar__value {
+  fill: var(--ready);
+}
+
+.cibar__ci {
+  stroke: var(--ink);
+  stroke-width: 1.25;
+}
+
+.lb-notes {
+  max-width: var(--measure);
+  margin-top: var(--space-5);
+}
+
+.lb-notes p {
+  margin-bottom: var(--space-3);
+}
+
+.lb__narrow {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .lb {
+    min-width: 640px;
+  }
+
+  .lb__wide {
+    display: none;
+  }
+
+  .lb__narrow {
+    display: block !important;
+  }
+}
+
+/* Sticky identity columns while the numbers scroll sideways on small screens. */
+@media (max-width: 960px) {
+  .lb__rank,
+  .lb__name {
+    position: sticky;
+    background: var(--paper);
+    z-index: 1;
+  }
+
+  .lb__rank {
+    left: 0;
+  }
+
+  .lb__name {
+    left: 2.75rem;
+    min-width: 11rem;
+    max-width: 11rem;
+    box-shadow: 1px 0 0 var(--rule);
+  }
+
+  .lb tbody tr:hover .lb__rank,
+  .lb tbody tr:hover .lb__name {
+    background: var(--paper-sunken);
+  }
+
+  .controls__count {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+}
