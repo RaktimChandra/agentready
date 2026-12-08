@@ -7,6 +7,12 @@ from agentready.gates.scratch import ScratchGate
 from agentready.gates.syntax import SyntaxGate
 from agentready.gates.tests import TestsGate
 
-GATES: tuple[Gate, ...] = (ApplyGate(), SyntaxGate(), ScratchGate(), TestsGate(), DebugGate())
+GATES: tuple[Gate, ...] = (
+    ApplyGate(),
+    SyntaxGate(),
+    ScratchGate(),
+    TestsGate(),
+    DebugGate(),
+)
 
 __all__ = ["GATES", "Gate"]
