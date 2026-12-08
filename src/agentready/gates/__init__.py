@@ -2,10 +2,11 @@
 
 from agentready.gates.apply import ApplyGate
 from agentready.gates.base import Gate
+from agentready.gates.debug import DebugGate
 from agentready.gates.scratch import ScratchGate
 from agentready.gates.syntax import SyntaxGate
 from agentready.gates.tests import TestsGate
 
-GATES: tuple[Gate, ...] = (ApplyGate(), SyntaxGate(), ScratchGate(), TestsGate())
+GATES: tuple[Gate, ...] = (ApplyGate(), SyntaxGate(), ScratchGate(), TestsGate(), DebugGate())
 
 __all__ = ["GATES", "Gate"]
