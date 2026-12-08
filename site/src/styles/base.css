@@ -394,6 +394,7 @@ details.fallback > summary:hover {
 }
 
 .scroll-x {
+  position: relative;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -406,5 +407,57 @@ details.fallback > summary:hover {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------- page heads */
+
+.page-head {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-6);
+}
+
+.page-head h1 {
+  font-size: var(--step-4);
+  max-width: 20ch;
+  margin-bottom: var(--space-4);
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 0 0.35em;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  font-size: var(--step--2);
+  line-height: 1.5;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.shift {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3em;
+  min-width: 3em;
+  font-variant-numeric: tabular-nums;
+}
+
+.shift--up {
+  color: var(--ready-ink);
+}
+
+.shift--down {
+  color: var(--block-ink);
+}
+
+.shift--flat {
+  color: var(--ink-3);
+}
+
+@media (max-width: 560px) {
+  .page-head {
+    padding-top: var(--space-6);
   }
 }
