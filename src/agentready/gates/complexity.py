@@ -1,25 +1,30 @@
 """AR-COMPLEXITY: touched functions should not become much harder to follow.
 
-Radon measures cyclomatic complexity; the AST supplies qualified names and line spans, so a
-function is "touched" when an added line falls inside it, and is compared with the function of the
-same qualified name in the pre-image. A new function starts from a baseline of 1, the complexity
-of straight-line code, so its delta counts the decision points the patch introduced.
+Radon measures cyclomatic complexity and the maintainability index; the AST supplies qualified
+names and line spans, so a function is "touched" when an added line falls inside it, and is
+compared with the function of the same qualified name in the pre-image. A new function starts from
+a baseline of 1, the complexity of straight-line code, so its delta counts the decision points the
+patch introduced. Radon only ever sees touched functions: measuring whole modules costs up to a
+second on files such as sympy's `numbers.py`, and the study runs this on 38,000 patches.
 """
 
 from __future__ import annotations
 
 import ast
+import textwrap
+import warnings
 from collections.abc import Iterator
 from dataclasses import dataclass
 from statistics import fmean
 
 from radon.complexity import cc_visit_ast
 from radon.metrics import mi_visit
-from radon.visitors import Class
 
 from agentready.gates.base import Gate
 from agentready.models import FileChange, Finding, GateResult, PatchContext, Policy
 from agentready.pysource import parse_module
+
+FunctionNode = ast.FunctionDef | ast.AsyncFunctionDef
 
 
 @dataclass(frozen=True, slots=True)
@@ -29,6 +34,7 @@ class FunctionDelta:
     line: int
     before: int
     after: int
+    mi_change: float | None
 
     @property
     def delta(self) -> int:
@@ -66,7 +72,7 @@ class ComplexityGate(Gate):
         metrics = {
             "cc_delta_max": float(largest),
             "cc_delta_sum": float(sum(d.delta for d in deltas)),
-            "mi_delta": _maintainability_delta(ctx),
+            "mi_delta": _mean_mi_change(deltas),
         }
         return self.result(findings, metrics)
 
@@ -86,11 +92,23 @@ def _function_deltas(ctx: PatchContext) -> list[FunctionDelta]:
         if post_tree is None:
             continue
         pre_tree = parse_module(change.pre) if change.pre is not None else None
-        before = {name: cc for name, _, _, cc in _functions(pre_tree)} if pre_tree else {}
-        added = sorted(line for line, _ in change.added_lines)
-        for name, start, end, cc in _functions(post_tree):
-            if any(start <= line <= end for line in added):
-                deltas.append(FunctionDelta(change.path, name, start, before.get(name, 1), cc))
+        previous = dict(_named_functions(pre_tree.body, "")) if pre_tree else {}
+        added = [line for line, _ in change.added_lines]
+        for name, node in _named_functions(post_tree.body, ""):
+            end = node.end_lineno or node.lineno
+            if not any(node.lineno <= line <= end for line in added):
+                continue
+            old = previous.get(name)
+            mi_change = None
+            if old is not None and change.pre is not None and change.post is not None:
+                mi_after = _maintainability(change.post, node)
+                mi_before = _maintainability(change.pre, old)
+                if mi_after is not None and mi_before is not None:
+                    mi_change = mi_after - mi_before
+            before = _complexity(old) if old is not None else 1
+            deltas.append(
+                FunctionDelta(change.path, name, node.lineno, before, _complexity(node), mi_change)
+            )
     return deltas
 
 
@@ -98,20 +116,7 @@ def _sources(ctx: PatchContext) -> Iterator[FileChange]:
     return (c for c in ctx.files if c.is_python and not c.is_test and c.post is not None)
 
 
-def _functions(tree: ast.Module) -> list[tuple[str, int, int, int]]:
-    """(qualified name, first line, last line, complexity) of every function, nested or not."""
-    complexity = _complexity_by_line(tree)
-    found = []
-    for name, node in _named_functions(tree.body, ""):
-        if node.lineno in complexity:
-            end = node.end_lineno or node.lineno
-            found.append((name, node.lineno, end, complexity[node.lineno]))
-    return found
-
-
-def _named_functions(
-    body: list[ast.stmt], prefix: str
-) -> Iterator[tuple[str, ast.FunctionDef | ast.AsyncFunctionDef]]:
+def _named_functions(body: list[ast.stmt], prefix: str) -> Iterator[tuple[str, FunctionNode]]:
     for node in body:
         if isinstance(node, ast.ClassDef):
             yield from _named_functions(node.body, f"{prefix}{node.name}.")
@@ -120,27 +125,27 @@ def _named_functions(
             yield from _named_functions(node.body, f"{prefix}{node.name}.")
 
 
-def _complexity_by_line(tree: ast.Module) -> dict[int, int]:
-    """Radon's cyclomatic complexity of every function block, keyed by its `def` line."""
-    by_line: dict[int, int] = {}
-    pending = list(cc_visit_ast(tree))
-    while pending:
-        block = pending.pop()
-        if isinstance(block, Class):
-            pending += [*block.methods, *block.inner_classes]
-        else:
-            by_line[block.lineno] = block.complexity
-            pending += block.closures
-    return by_line
+def _complexity(node: FunctionNode) -> int:
+    (block,) = cc_visit_ast(node)
+    return int(block.complexity)
 
 
-def _maintainability_delta(ctx: PatchContext) -> float:
-    """Mean change in radon's maintainability index over modified non-test Python files."""
-    changes = []
-    for change in _sources(ctx):
-        if change.pre is None or change.post is None:
-            continue
-        if parse_module(change.pre) is None or parse_module(change.post) is None:
-            continue
-        changes.append(mi_visit(change.post, True) - mi_visit(change.pre, True))
+def _maintainability(source: str, node: FunctionNode) -> float | None:
+    """Radon's maintainability index of one function's source.
+
+    `None` when the dedented function does not parse on its own, which happens when a method
+    holds a multi-line string whose continuation lines start in column 0.
+    """
+    lines = source.split("\n")[node.lineno - 1 : node.end_lineno]
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")  # radon re-parses; old code has invalid escapes
+        try:
+            return float(mi_visit(textwrap.dedent("\n".join(lines)), True))
+        except SyntaxError:
+            return None
+
+
+def _mean_mi_change(deltas: list[FunctionDelta]) -> float:
+    """Mean maintainability-index change over touched functions that existed before."""
+    changes = [d.mi_change for d in deltas if d.mi_change is not None]
     return round(fmean(changes), 4) if changes else 0.0
