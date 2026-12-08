@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentready"
+version = "0.1.0"
+description = "Merge-readiness gates for code written by AI agents, and a study of 38k SWE-bench patches."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Raktim Chandra", email = "raktimchandra26@gmail.com" }]
+keywords = ["ai-agents", "code-review", "swe-bench", "static-analysis", "ci"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+  "pydantic>=2.7",
+  "typer>=0.12",
+  "rich>=13.7",
+  "unidiff>=0.7.5",
+  "ruff>=0.6",
+  "radon>=6.0",
+]
+
+[project.optional-dependencies]
+study = ["pandas>=2.2", "pyarrow>=16", "numpy>=1.26", "scipy>=1.13", "statsmodels>=0.14"]
+dev = ["pytest>=8", "pytest-cov>=5", "hypothesis>=6.100", "mypy>=1.10"]
+
+[project.scripts]
+agentready = "agentready.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/RaktimChandra/agentready"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentready"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["tests/fixtures", "site"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PL"]
+ignore = ["PLR0913", "PLR2004", "PLR0911", "PLR0912"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+strict = true
+packages = ["agentready"]
+exclude = ["src/agentready/study/"]
