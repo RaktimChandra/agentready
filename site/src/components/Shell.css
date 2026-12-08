@@ -37,7 +37,9 @@
   gap: var(--space-5);
   padding-top: var(--space-5);
   padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--rule-strong);
+  /* A rule the width of the text column, not of the padded wrapper. */
+  background: linear-gradient(var(--rule-strong), var(--rule-strong)) bottom center /
+    calc(100% - 2 * var(--gutter)) 1px no-repeat;
 }
 
 .wordmark {
