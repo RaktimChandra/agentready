@@ -6,6 +6,7 @@ from agentready.gates.debug import DebugGate
 from agentready.gates.lint import LintGate
 from agentready.gates.scratch import ScratchGate
 from agentready.gates.security import SecurityGate
+from agentready.gates.style import StyleGate
 from agentready.gates.syntax import SyntaxGate
 from agentready.gates.tests import TestsGate
 
@@ -17,6 +18,7 @@ GATES: tuple[Gate, ...] = (
     DebugGate(),
     LintGate(),
     SecurityGate(),
+    StyleGate(),
 )
 
 __all__ = ["GATES", "Gate"]
