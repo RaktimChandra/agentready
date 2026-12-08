@@ -2,9 +2,11 @@
 
 from agentready.gates.apply import ApplyGate
 from agentready.gates.base import Gate
+from agentready.gates.churn import ChurnGate
 from agentready.gates.complexity import ComplexityGate
 from agentready.gates.debug import DebugGate
 from agentready.gates.lint import LintGate
+from agentready.gates.scope import ScopeGate
 from agentready.gates.scratch import ScratchGate
 from agentready.gates.security import SecurityGate
 from agentready.gates.style import StyleGate
@@ -20,6 +22,8 @@ GATES: tuple[Gate, ...] = (
     LintGate(),
     SecurityGate(),
     ComplexityGate(),
+    ScopeGate(),
+    ChurnGate(),
     StyleGate(),
 )
 
