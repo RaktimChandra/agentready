@@ -2,7 +2,8 @@
 
 from agentready.gates.apply import ApplyGate
 from agentready.gates.base import Gate
+from agentready.gates.syntax import SyntaxGate
 
-GATES: tuple[Gate, ...] = (ApplyGate(),)
+GATES: tuple[Gate, ...] = (ApplyGate(), SyntaxGate())
 
 __all__ = ["GATES", "Gate"]
