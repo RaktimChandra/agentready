@@ -1,0 +1,11 @@
+--- a/one.py
++++ b/one.py
+@@ -1 +1 @@
+-a
++b
+--- a/two.py
++++ b/two.py
+@@ -1,2 +1,2 @@
+ keep
+--- removed line that looks like a header
++++ added line that looks like a header

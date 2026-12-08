@@ -1,0 +1,13 @@
+diff --git a/pkg/core.py b/pkg/core.py
+--- a/pkg/core.py
++++ b/pkg/core.py
+@@ -1,4 +1,4 @@
+ import os
+-x = 1
++x = 2
+diff --git a/pkg/util.py b/pkg/util.py
+--- a/pkg/util.py
++++ b/pkg/util.py
+@@ -1 +1 @@
+-a
++b
