@@ -44,14 +44,20 @@ def new_findings(ctx: PatchContext, policy: Policy) -> list[LintFinding]:
 
 def matches(rule: str, selectors: list[str]) -> bool:
     """Ruff-style selection: `E` selects `E711` and `E902` but not `ERA001`; `E9` only `E9xx`."""
+    return _specificity(rule, selectors) >= 0
+
+
+def _specificity(rule: str, selectors: list[str]) -> int:
+    """Length of the most specific selector that selects `rule`, or -1 if none does."""
     code = _CODE.fullmatch(rule)
     if code is None:
-        return False
+        return -1
+    best = -1
     for selector in selectors:
         wanted = _CODE.fullmatch(selector)
         if wanted and code[1] == wanted[1] and code[2].startswith(wanted[2]):
-            return True
-    return False
+            best = max(best, len(selector))
+    return best
 
 
 def _options(policy: Policy) -> list[str]:
@@ -153,13 +159,19 @@ def _ruff_binary() -> str:
 
 
 def correctness(findings: list[LintFinding], policy: Policy) -> list[LintFinding]:
-    return [f for f in findings if matches(f.rule, policy.lint_correctness)]
+    return [f for f in findings if _family(f.rule, policy) == "correctness"]
 
 
 def style(findings: list[LintFinding], policy: Policy) -> list[LintFinding]:
-    """Style families minus anything the correctness families claim (`E9` inside `E`)."""
-    return [
-        f
-        for f in findings
-        if matches(f.rule, policy.lint_style) and not matches(f.rule, policy.lint_correctness)
-    ]
+    return [f for f in findings if _family(f.rule, policy) == "style"]
+
+
+def _family(rule: str, policy: Policy) -> str | None:
+    """The family whose most specific selector claims `rule`, as ruff resolves select lists:
+    `E9` (correctness) beats `E` (style) for `E902`, and `F401` (style) beats `F` for `F401`.
+    Ties go to correctness."""
+    hard = _specificity(rule, policy.lint_correctness)
+    soft = _specificity(rule, policy.lint_style)
+    if hard < 0 and soft < 0:
+        return None
+    return "correctness" if hard >= soft else "style"

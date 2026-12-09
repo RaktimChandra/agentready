@@ -7,7 +7,7 @@ flag_new_toplevel = true
 
 ruff_target_version = "py39"
 lint_correctness = ["F", "E9", "PLE"]
-lint_style = ["E", "W", "I", "UP"]
+lint_style = ["E", "W", "I", "UP", "F401"]
 lint_style_ignore = []
 security_rules = [
   "S102", "S103", "S104", "S105", "S106", "S107", "S108", "S113", "S301", "S307",

@@ -1,4 +1,5 @@
 from agentready.context import build_context
+from agentready.gates.lint import LintGate
 from agentready.gates.security import SecurityGate
 from agentready.gates.style import StyleGate
 from agentready.models import Policy
@@ -60,3 +61,14 @@ def test_moved_todo_is_not_new() -> None:
     text = "--- a/a.py\n+++ b/a.py\n@@ -1,2 +1,2 @@\n-# TODO: x\n y = 1\n+# TODO: x\n"
     ctx = build_context(text, MemoryProvider({"a.py": b"# TODO: x\ny = 1\n"}))
     assert StyleGate().evaluate(ctx, Policy.load()).metrics["todo_markers"] == 0
+
+
+def test_unused_import_is_style_not_a_lint_failure() -> None:
+    text = "--- a/pkg/a.py\n+++ b/pkg/a.py\n@@ -1 +1,2 @@\n+import json\n x = 1\n"
+    ctx = build_context(text, MemoryProvider({"pkg/a.py": b"x = 1\n"}))
+    lint = LintGate().evaluate(ctx, Policy.load())
+    assert lint.status == "pass"
+    assert lint.metrics["new_correctness"] == 0
+    styled = StyleGate().evaluate(ctx, Policy.load())
+    assert styled.status == "warn"
+    assert "F401" in {finding.rule for finding in styled.findings}

@@ -3,7 +3,7 @@ from typing import Any
 
 import pytest
 
-from agentready.lint import matches, new_findings
+from agentready.lint import LintFinding, correctness, matches, new_findings, style
 from agentready.models import Policy
 from tests.support import context
 
@@ -62,3 +62,16 @@ def test_ruff_runs_once_per_context_and_not_at_all_without_python(
     assert len(calls) == 2
     new_findings(context("tests_delete_file"), policy)
     assert len(calls) == 2
+
+
+def test_more_specific_selectors_decide_the_family() -> None:
+    policy = Policy.load()
+    found = [
+        LintFinding("a.py", 1, "F401", "unused"),
+        LintFinding("a.py", 2, "F821", "undefined"),
+        LintFinding("a.py", 3, "E902", "io error"),
+        LintFinding("a.py", 4, "E711", "none comparison"),
+        LintFinding("a.py", 5, "S602", "shell"),
+    ]
+    assert [f.rule for f in correctness(found, policy)] == ["F821", "E902"]
+    assert [f.rule for f in style(found, policy)] == ["F401", "E711"]

@@ -10,9 +10,11 @@ flag_new_toplevel = true
 
 # AR-LINT / AR-SECURITY / AR-STYLE: ruff rule families. Ruff runs with --isolated, so project line
 # lengths are unknown; E501 would only measure distance from ruff's default of 88 columns.
+# F401 (unused import) is style, not correctness: in merged human patches it fires on deliberate
+# re-exports in __init__.py and on side-effect imports. The more specific selector wins.
 ruff_target_version = "py39"
 lint_correctness = ["F", "E9", "PLE"]
-lint_style = ["E", "W", "I", "UP"]
+lint_style = ["E", "W", "I", "UP", "F401"]
 lint_style_ignore = ["E501"]
 security_rules = [
   "S102", "S103", "S104", "S105", "S106", "S107", "S108", "S113", "S301", "S307",
