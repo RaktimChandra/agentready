@@ -6,11 +6,11 @@ max_fuzz = 3
 flag_new_toplevel = false
 
 ruff_target_version = "py39"
-lint_correctness = ["F", "E9", "PLE"]
-lint_style = ["E", "W", "I", "UP", "F401"]
+lint_correctness = ["F821", "F822", "F823", "F811", "F5", "F63", "F7", "E9", "PLE"]
+lint_style = ["E", "W", "F"]
 lint_style_ignore = ["E501"]
 security_rules = [
-  "S102", "S103", "S104", "S105", "S106", "S107", "S108", "S113", "S301", "S307",
+  "S102", "S103", "S105", "S106", "S107", "S108", "S113", "S301", "S307",
   "S310", "S324", "S501", "S506", "S602", "S604", "S605", "S608", "S701",
 ]
 
@@ -27,6 +27,11 @@ churn_max = 600
 style_max_new = 3
 style_max_commented = 2
 style_max_todo = 1
+
+# AR-SECURITY: rules that do not apply under paths containing these fragments. Django builds SQL
+# from quoted identifiers by design throughout django/db/, where S608 is noise.
+[security_exempt_paths]
+S608 = ["/db/"]
 
 [penalties]
 AR-APPLY = { fail = 100 }

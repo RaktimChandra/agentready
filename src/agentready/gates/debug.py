@@ -11,6 +11,7 @@ import ast
 import re
 
 from agentready.gates.base import Gate
+from agentready.gates.scratch import scratch_paths
 from agentready.models import FileChange, Finding, GateResult, PatchContext, Policy
 from agentready.pysource import parse_module
 
@@ -35,8 +36,9 @@ class DebugGate(Gate):
 
     def run(self, ctx: PatchContext, policy: Policy) -> GateResult:
         findings: list[Finding] = []
+        scratch = scratch_paths(ctx, policy)
         for change in ctx.files:
-            if change.is_test or not change.added_lines:
+            if change.is_test or not change.added_lines or change.path in scratch:
                 continue
             if change.is_python:
                 hits = _python_hits(change)

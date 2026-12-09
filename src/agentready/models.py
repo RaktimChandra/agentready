@@ -53,6 +53,9 @@ class FileChange(_Frozen):
     hunks: int = 0
     rejected_hunks: int = 0
     apply_issues: list[ApplyIssue] = []
+    # For an added file below the root: is its top-level directory new to the repository?
+    # None when the file is at the root, is not added, or the provider cannot tell.
+    new_top_directory: bool | None = None
 
     @property
     def pre_path(self) -> str:
@@ -127,6 +130,7 @@ class Policy(_Frozen):
     lint_style: list[str]
     lint_style_ignore: list[str] = []
     security_rules: list[str]
+    security_exempt_paths: dict[str, list[str]] = {}
     cc_abs: int = Field(ge=0)
     cc_ceiling: int = Field(ge=1)
     cc_reference_factor: float = Field(ge=0)

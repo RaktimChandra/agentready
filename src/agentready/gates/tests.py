@@ -1,4 +1,7 @@
-"""AR-TESTS: existing tests should not be edited, and must never lose or weaken assertions.
+"""AR-TESTS: existing tests should not be changed, and must never lose or weaken assertions.
+
+Adding tests to an existing module is what maintainers want, so only modified or removed lines of
+an existing test file warn.
 
 An agent that cannot make a test pass can make the test pass less: delete the assertion, loosen
 `assertEqual` to `assertTrue`, catch `Exception` instead of the specific error, or skip the test.
@@ -60,8 +63,8 @@ class TestsGate(Gate):
     title = "Tests kept intact"
     kind = "hard"
     description = (
-        "Warns when the patch edits an existing test file; fails when it deletes, weakens or "
-        "skips an assertion of an existing test."
+        "Warns when the patch modifies or removes lines of an existing test file (adding tests "
+        "is fine); fails when it deletes, weakens or skips an assertion of an existing test."
     )
 
     def run(self, ctx: PatchContext, policy: Policy) -> GateResult:
@@ -71,8 +74,11 @@ class TestsGate(Gate):
             if not change.is_test or change.status == "added":
                 continue
             touched += 1
-            verb = "deletes" if change.status == "deleted" else "edits"
-            findings.append(self.finding("warn", f"{verb} an existing test file", change.path))
+            if change.status == "deleted":
+                findings.append(self.finding("warn", "deletes an existing test file", change.path))
+            elif change.removed_lines:
+                message = "modifies or removes lines of an existing test file"
+                findings.append(self.finding("warn", message, change.path))
             file_findings, file_lost = self._assertion_losses(change)
             findings += file_findings
             lost += file_lost

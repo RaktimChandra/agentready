@@ -66,7 +66,29 @@ def build_files(patch_text: str, provider: PreImageProvider, max_fuzz: int = 3) 
             continue
         seen[patch.path] = len(changes)
         changes.append(_materialise(patch, provider, max_fuzz))
-    return changes
+    return _mark_new_directories(changes, provider)
+
+
+def _mark_new_directories(
+    changes: list[FileChange], provider: PreImageProvider
+) -> list[FileChange]:
+    """Record, for added files below the root, whether their top-level directory is new.
+
+    Agents create whole scratch trees (`test_project/`, `reproduce/`); AR-SCRATCH needs to know
+    which top-level directories the pre-image already had. One provider query per directory.
+    """
+    known: dict[str, bool | None] = {}
+    marked = []
+    for change in changes:
+        top, _, rest = change.path.partition("/")
+        if change.status != "added" or not rest:
+            marked.append(change)
+            continue
+        if top not in known:
+            exists = provider.has_directory(top)
+            known[top] = None if exists is None else not exists
+        marked.append(change.model_copy(update={"new_top_directory": known[top]}))
+    return marked
 
 
 def _continues(previous: FileChange, patch: FilePatch) -> bool:

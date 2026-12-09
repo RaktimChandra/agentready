@@ -1,0 +1,102 @@
+name: AgentReady
+description: Merge-readiness gates for pull requests written by AI coding agents.
+author: Raktim Chandra
+branding:
+  icon: check-square
+  color: green
+
+inputs:
+  base:
+    description: Git ref the pull request is compared against.
+    default: ${{ github.event.pull_request.base.sha }}
+  head:
+    description: Git ref of the pull request head.
+    default: ${{ github.event.pull_request.head.sha }}
+  policy:
+    description: Policy name (lenient, default, strict) or path to a policy TOML file.
+    default: default
+  fail-on:
+    description: Fail the job on `block` (default) or also on `review`.
+    default: block
+  comment:
+    description: Post or update a pull-request comment with the report.
+    default: "true"
+  sarif:
+    description: Upload findings to GitHub code scanning.
+    default: "false"
+  version:
+    description: AgentReady to install (any pip requirement specifier).
+    default: git+https://github.com/RaktimChandra/agentready@main
+
+outputs:
+  verdict:
+    description: ready, review or block.
+    value: ${{ steps.check.outputs.verdict }}
+  score:
+    description: Merge-readiness score, 0–100.
+    value: ${{ steps.check.outputs.score }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install AgentReady
+      shell: bash
+      run: python -m pip install --quiet "${{ inputs.version }}"
+
+    - name: Check the pull request
+      id: check
+      shell: bash
+      env:
+        BASE: ${{ inputs.base }}
+        HEAD: ${{ inputs.head }}
+        POLICY: ${{ inputs.policy }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        set +e
+        git fetch --no-tags --depth=200 origin "$BASE" "$HEAD" 2>/dev/null
+        git diff --no-color --full-index "$BASE" "$HEAD" > "$RUNNER_TEMP/pr.diff"
+        agentready check "$RUNNER_TEMP/pr.diff" --repo . --base "$BASE" --policy "$POLICY" \
+          --format json --output "$RUNNER_TEMP/agentready.json"
+        agentready check "$RUNNER_TEMP/pr.diff" --repo . --base "$BASE" --policy "$POLICY" \
+          --format markdown --output "$RUNNER_TEMP/agentready.md"
+        agentready check "$RUNNER_TEMP/pr.diff" --repo . --base "$BASE" --policy "$POLICY" \
+          --format sarif --output "$RUNNER_TEMP/agentready.sarif" --fail-on "$FAIL_ON"
+        code=$?
+        python - "$RUNNER_TEMP/agentready.json" >> "$GITHUB_OUTPUT" <<'PY'
+        import json, sys
+        report = json.load(open(sys.argv[1]))
+        print(f"verdict={report['verdict']}")
+        print(f"score={report['score']:.0f}")
+        PY
+        cat "$RUNNER_TEMP/agentready.md" >> "$GITHUB_STEP_SUMMARY"
+        echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+
+    - name: Comment on the pull request
+      if: inputs.comment == 'true' && github.event_name == 'pull_request'
+      uses: actions/github-script@v7
+      with:
+        script: |
+          const fs = require('fs');
+          const marker = '<!-- agentready -->';
+          const body = `${marker}\n${fs.readFileSync(process.env.RUNNER_TEMP + '/agentready.md', 'utf8')}`;
+          const { owner, repo } = context.repo;
+          const issue_number = context.payload.pull_request.number;
+          const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+          const mine = comments.find(c => c.body && c.body.startsWith(marker));
+          if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+          else await github.rest.issues.createComment({ owner, repo, issue_number, body });
+
+    - name: Upload SARIF
+      if: inputs.sarif == 'true'
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ runner.temp }}/agentready.sarif
+        category: agentready
+
+    - name: Enforce the verdict
+      shell: bash
+      run: exit ${{ steps.check.outputs.exit_code }}

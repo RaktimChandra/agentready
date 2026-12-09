@@ -31,6 +31,10 @@ class PreImageProvider(ABC):
         providers that cannot use it ignore it.
         """
 
+    def has_directory(self, path: str) -> bool | None:
+        """Whether directory `path` exists in the pre-image tree; `None` when unknown."""
+        return None
+
     def close(self) -> None:  # noqa: B027 - providers without resources need no cleanup
         """Release any processes or handles the provider holds."""
 
@@ -60,6 +64,10 @@ class DirectoryProvider(PreImageProvider):
             return None
         return target.read_bytes()
 
+    def has_directory(self, path: str) -> bool | None:
+        target = (self.root / path).resolve()
+        return target.is_relative_to(self.root) and target.is_dir()
+
 
 class _CatFile:
     """A long-lived `git cat-file --batch` process.
@@ -82,18 +90,30 @@ class _CatFile:
 
     def get(self, name: str) -> bytes | None:
         """The blob called `name` (any git object expression), or `None` if it is not a blob."""
+        found = self.lookup(name)
+        return found[1] if found and found[0] == b"blob" else None
+
+    def lookup(self, name: str) -> tuple[bytes, bytes] | None:
+        """(type, content) of the object called `name`, or `None` if it does not exist."""
         if "\n" in name:
             return None
         stdin, stdout = self._pipes()
         stdin.write(name.encode("utf-8", "surrogateescape") + b"\n")
         stdin.flush()
-        header = stdout.readline().split()
-        if len(header) != 3:
-            if not header:
-                raise ProviderError("git cat-file exited unexpectedly")
+        line = stdout.readline()
+        if not line:
+            raise ProviderError("git cat-file exited unexpectedly")
+        # "<name> missing" echoes the name, which may contain spaces; a hit is always
+        # "<sha> <type> <size>".
+        header = line.split()
+        if (
+            line.rstrip().endswith((b" missing", b" ambiguous"))
+            or len(header) != 3
+            or not header[2].isdigit()
+        ):
             return None
         content = stdout.read(int(header[2]) + 1)[:-1]
-        return content if header[1] == b"blob" else None
+        return header[1], content
 
     def _pipes(self) -> tuple[IO[bytes], IO[bytes]]:
         if self._process.stdin is None or self._process.stdout is None:
@@ -151,6 +171,10 @@ class GitTreeProvider(PreImageProvider):
     def read(self, path: str, blob: str | None = None) -> bytes | None:
         return self._cat.get(f"{self.commit}:{path}")
 
+    def has_directory(self, path: str) -> bool | None:
+        found = self._cat.lookup(f"{self.commit}:{path}")
+        return found is not None and found[0] == b"tree"
+
     def close(self) -> None:
         self._cat.close()
 
@@ -175,6 +199,9 @@ class BlobProvider(PreImageProvider):
             if content is not None:
                 return content
         return self.fallback.read(path) if self.fallback else None
+
+    def has_directory(self, path: str) -> bool | None:
+        return self.fallback.has_directory(path) if self.fallback else None
 
     def close(self) -> None:
         self._cat.close()

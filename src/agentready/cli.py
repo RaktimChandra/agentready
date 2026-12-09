@@ -88,15 +88,29 @@ app = typer.Typer(
     no_args_is_help=True,
     add_completion=False,
 )
-study_app = typer.Typer(help="Reproduce the study (needs the `study` extra).")
-app.add_typer(study_app, name="study")
 
 
-@study_app.callback(invoke_without_command=True)
-def study() -> None:
-    """The study commands ship with the `study` extra: pip install 'agentready[study]'."""
-    typer.echo("The study commands need the study extra: pip install 'agentready[study]'", err=True)
-    raise typer.Exit(EXIT_ERROR)
+def _study_app() -> typer.Typer:
+    """The study's sub-app when the `study` extra (pandas, scipy …) is installed."""
+    try:
+        from agentready.study.cli import app as real  # noqa: PLC0415 - optional extra
+    except ImportError:
+        fallback = typer.Typer(help="Reproduce the study (needs the `study` extra).")
+
+        @fallback.callback(invoke_without_command=True)
+        def study() -> None:
+            """The study commands ship with the `study` extra: pip install 'agentready[study]'."""
+            typer.echo(
+                "The study commands need the study extra: pip install 'agentready[study]'",
+                err=True,
+            )
+            raise typer.Exit(EXIT_ERROR)
+
+        return fallback
+    return real
+
+
+app.add_typer(_study_app(), name="study")
 
 
 def _fail(message: str) -> typer.Exit:

@@ -3,10 +3,11 @@ import { VerdictBadge } from '../components/VerdictBadge';
 import './UseIt.css';
 
 /** Where the GitHub Action is published. Change here if the repository moves. */
-const ACTION_REF = 'agentready/agentready@v1';
+const ACTION_REF = 'RaktimChandra/agentready/action@main';
 
 const INSTALL = `# Python 3.11 or newer
-pipx install agentready        # or: pip install agentready
+pipx install git+https://github.com/RaktimChandra/agentready
+# or: pip install "git+https://github.com/RaktimChandra/agentready"
 agentready gates               # list the twelve gates and what they check`;
 
 const USAGE = `# Check the working tree against main

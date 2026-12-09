@@ -10,14 +10,21 @@ flag_new_toplevel = true
 
 # AR-LINT / AR-SECURITY / AR-STYLE: ruff rule families. Ruff runs with --isolated, so project line
 # lengths are unknown; E501 would only measure distance from ruff's default of 88 columns.
-# F401 (unused import) is style, not correctness: in merged human patches it fires on deliberate
-# re-exports in __init__.py and on side-effect imports. The more specific selector wins.
+# Correctness (hard) is limited to pyflakes rules that mean broken code: undefined names, duplicate
+# def/class definitions (F811 on a repeated import is style), format-string errors (F5), bad
+# comparisons (F63), misplaced statements (F7), syntax-level E9 and pylint errors. Unused imports
+# and locals, f-strings without placeholders and star imports are style: merged human patches
+# have them too (re-exports in __init__.py, side-effect imports). The more specific selector wins.
+# No pyupgrade (UP) or isort (I) rules: --isolated cannot know a project's supported Pythons or
+# import sections, and %-formatting is house style in Django and sympy.
 ruff_target_version = "py39"
-lint_correctness = ["F", "E9", "PLE"]
-lint_style = ["E", "W", "I", "UP", "F401"]
+lint_correctness = ["F821", "F822", "F823", "F811", "F5", "F63", "F7", "E9", "PLE"]
+lint_style = ["E", "W", "F"]
 lint_style_ignore = ["E501"]
+# S104 (binding to all interfaces) is left out: it fires on any "0.0.0.0" literal, including the
+# display string django__django-16145 was asked to print.
 security_rules = [
-  "S102", "S103", "S104", "S105", "S106", "S107", "S108", "S113", "S301", "S307",
+  "S102", "S103", "S105", "S106", "S107", "S108", "S113", "S301", "S307",
   "S310", "S324", "S501", "S506", "S602", "S604", "S605", "S608", "S701",
 ]
 
@@ -39,6 +46,11 @@ churn_max = 300
 style_max_new = 0
 style_max_commented = 0
 style_max_todo = 0
+
+# AR-SECURITY: rules that do not apply under paths containing these fragments. Django builds SQL
+# from quoted identifiers by design throughout django/db/, where S608 is noise.
+[security_exempt_paths]
+S608 = ["/db/"]
 
 [penalties]
 AR-APPLY = { fail = 100 }

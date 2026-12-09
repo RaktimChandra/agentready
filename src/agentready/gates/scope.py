@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from agentready.gates.base import Gate
+from agentready.gates.scratch import scratch_paths
 from agentready.models import Finding, GateResult, PatchContext, Policy
 
 
@@ -16,7 +17,8 @@ class ScopeGate(Gate):
     )
 
     def run(self, ctx: PatchContext, policy: Policy) -> GateResult:
-        sources = [change for change in ctx.files if not change.is_test]
+        scratch = scratch_paths(ctx, policy)
+        sources = [c for c in ctx.files if not c.is_test and c.path not in scratch]
         findings: list[Finding] = []
         if ctx.reference is not None:
             expected = {path for f in ctx.reference.files for path in (f.path, f.pre_path)}

@@ -61,3 +61,22 @@ class MemoryProvider(PreImageProvider):
 
     def read(self, path: str, blob: str | None = None) -> bytes | None:
         return self.files.get(path)
+
+
+AUDIT = FIXTURES / "audit"
+
+
+def audit_context(name: str) -> PatchContext:
+    """Context for a real case from the gate audit: the patch and its pre-images, as extracted
+    from the upstream repository (plus the reference patch and its own base, when stored)."""
+    case = AUDIT / name
+    reference = case / "reference.diff"
+    return build_context(
+        (case / "patch.diff").read_text(),
+        DirectoryProvider(case / "pre"),
+        reference.read_text() if reference.exists() else None,
+        reference_provider=DirectoryProvider(case / "reference_pre")
+        if reference.exists()
+        else None,
+        meta={"case": name},
+    )

@@ -104,6 +104,8 @@ export interface PolicyResult {
   mrr: Estimate;
   ready_given_resolved: Estimate;
   kendall_tau: Estimate;
+  /** Tasks the comparison was run on; set when the policies share a sample smaller than the study. */
+  n_instances?: number;
 }
 
 export interface Summary {

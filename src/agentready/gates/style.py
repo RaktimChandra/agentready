@@ -6,6 +6,7 @@ import re
 from collections import Counter
 
 from agentready.gates.base import Gate
+from agentready.gates.scratch import scratch_paths
 from agentready.lint import COMMENTED_OUT_CODE, LintFinding, new_findings, style
 from agentready.models import Finding, GateResult, PatchContext, Policy, Severity
 
@@ -22,10 +23,11 @@ class StyleGate(Gate):
     )
 
     def run(self, ctx: PatchContext, policy: Policy) -> GateResult:
-        found = new_findings(ctx, policy)
+        scratch = scratch_paths(ctx, policy)
+        found = [f for f in new_findings(ctx, policy) if f.path not in scratch]
         styled = style(found, policy)
         commented = [f for f in found if f.rule == COMMENTED_OUT_CODE]
-        markers = _new_markers(ctx)
+        markers = [marker for marker in _new_markers(ctx) if marker[0] not in scratch]
         findings = [
             *self._report(styled, policy.style_max_new),
             *self._report(commented, policy.style_max_commented),

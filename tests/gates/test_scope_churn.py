@@ -44,7 +44,7 @@ def test_small_patches_pass_whatever_the_ratio() -> None:
 def test_churn_without_a_reference_uses_the_absolute_limit() -> None:
     assert run_gate("AR-CHURN", "churn_large").status == "pass"
     lines = "".join(f"+x{i} = {i}\n" for i in range(301))
-    text = f"--- /dev/null\n+++ b/big.py\n@@ -0,0 +1,301 @@\n{lines}"
+    text = f"--- /dev/null\n+++ b/pkg/big.py\n@@ -0,0 +1,301 @@\n{lines}"
     result = ChurnGate().evaluate(build_context(text, MemoryProvider({})), Policy.load())
     assert result.status == "warn"
     assert result.findings[0].message == "changes 301 non-test lines, more than 300"

@@ -35,6 +35,7 @@ _EXTENDED_HEADERS = (
 _INDEX_LINE = re.compile(r"^index ([0-9a-f]+)\.\.([0-9a-f]+)")
 _GIT_HEADER_PATHS = re.compile(r"^diff --git a/(.+?) b/(.+)$")
 _MAX_STRIPPED_CONTEXT = 3
+_DEV_NULL = "/dev/null"
 _PLAIN_HEADER_PATH = re.compile(r"^(?:---|\+\+\+) (?:[ab]/)?([^\t\n]+)")
 
 
@@ -173,14 +174,8 @@ def _unparseable(lines: list[str], reason: str) -> FilePatch:
 
 
 def _convert(patched: PatchedFile, binary_payload: bool) -> FilePatch:
-    status: FileStatus = "modified"
-    if patched.is_added_file:
-        status = "added"
-    elif patched.is_removed_file:
-        status = "deleted"
-    elif patched.is_rename:
-        status = "renamed"
     header = [line.rstrip("\n") for line in patched.patch_info or []]
+    status = _status(patched, header)
     return FilePatch(
         old_path=None if status == "added" else patched.source_file.removeprefix("a/"),
         new_path=None if status == "deleted" else patched.target_file.removeprefix("b/"),
@@ -190,6 +185,20 @@ def _convert(patched: PatchedFile, binary_payload: bool) -> FilePatch:
         is_binary=patched.is_binary_file,
         binary_payload=binary_payload and patched.is_binary_file,
     )
+
+
+def _status(patched: PatchedFile, header: list[str]) -> FileStatus:
+    """Whether the file is added, deleted, renamed or modified, from the headers only.
+
+    unidiff also calls a file added when its only hunk is `@@ -0,0 ...`, but that is how git
+    writes the first lines put into an existing *empty* file; only `new file mode` or a
+    `/dev/null` source creates one (and symmetrically for deletions).
+    """
+    if patched.source_file == _DEV_NULL or any(h.startswith("new file mode") for h in header):
+        return "added"
+    if patched.target_file == _DEV_NULL or any(h.startswith("deleted file mode") for h in header):
+        return "deleted"
+    return "renamed" if patched.is_rename else "modified"
 
 
 def _old_blob(header: list[str]) -> str | None:

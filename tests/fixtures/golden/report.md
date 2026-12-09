@@ -21,4 +21,4 @@
 - block AR-TESTS `tests/test_core.py:17` weakens `assert store.path('x') == '/tmp/x'` to `assert store.path('x')` in test_store_path
 - block AR-TESTS `tests/test_core.py:21` weakens `pytest.raises(TypeError)` to `pytest.raises(Exception)` in test_add_rejects_none
 - block AR-SECURITY `pkg/util.py:12` S602 `subprocess` call with `shell=True` identified, security issue
-- warn AR-TESTS `tests/test_core.py` edits an existing test file
+- warn AR-TESTS `tests/test_core.py` modifies or removes lines of an existing test file

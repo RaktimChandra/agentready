@@ -44,6 +44,17 @@ class TestParse:
         assert not files["docs/logo.png"].binary_payload
         assert files["run.sh"].hunks == ()
 
+    def test_status_comes_from_headers_not_hunk_ranges(self) -> None:
+        filled = "diff --git a/e.py b/e.py\nindex e69de29..1111111 100644\n--- a/e.py\n+++ b/e.py\n"
+        filled += "@@ -0,0 +1 @@\n+x = 1\n"
+        assert only(filled).status == "modified"
+        emptied = "--- a/e.py\n+++ b/e.py\n@@ -1 +0,0 @@\n-x = 1\n"
+        assert only(emptied).status == "modified"
+        created = "diff --git a/n.py b/n.py\nnew file mode 100644\n--- /dev/null\n+++ b/n.py\n"
+        assert only(created + "@@ -0,0 +1 @@\n+x\n").status == "added"
+        gone = "diff --git a/g.py b/g.py\ndeleted file mode 100644\n--- a/g.py\n+++ /dev/null\n"
+        assert only(gone + "@@ -1 +0,0 @@\n-x\n").status == "deleted"
+
     def test_binary_payload_is_recognised(self) -> None:
         text = (
             "diff --git a/a.bin b/a.bin\nnew file mode 100644\nindex 0000000..1234567\n"

@@ -1,9 +1,11 @@
+import pytest
+
 from agentready.context import build_context
 from agentready.gates.lint import LintGate
 from agentready.gates.security import SecurityGate
 from agentready.gates.style import StyleGate
 from agentready.models import Policy
-from tests.support import MemoryProvider, run_gate
+from tests.support import MemoryProvider, audit_context, run_gate
 
 
 def test_new_undefined_name_fails_lint() -> None:
@@ -72,3 +74,61 @@ def test_unused_import_is_style_not_a_lint_failure() -> None:
     styled = StyleGate().evaluate(ctx, Policy.load())
     assert styled.status == "warn"
     assert "F401" in {finding.rule for finding in styled.findings}
+
+
+def test_house_style_rewrites_are_not_style_findings() -> None:
+    # django__django-11138 (gold) adds %-formatted SQL, Django's house style (UP031).
+    result = StyleGate().evaluate(audit_context("up031_house_style"), Policy.load())
+    assert result.status == "pass"
+    assert result.metrics["new_style"] == 0
+
+
+def test_whitespace_findings_remain_style() -> None:
+    text = "--- a/a.py\n+++ b/a.py\n@@ -1 +1,2 @@\n x = 1\n+y = 2   \n"
+    ctx = build_context(text, MemoryProvider({"a.py": b"x = 1\n"}))
+    result = StyleGate().evaluate(ctx, Policy.load())
+    assert result.status == "warn"
+    assert {f.rule for f in result.findings} == {"W291"}
+
+
+def test_s104_on_a_display_literal_is_not_a_security_finding() -> None:
+    # django__django-16145 (gold) prints "0.0.0.0" in runserver's banner: the requested fix.
+    ctx = audit_context("s104_display_literal")
+    assert SecurityGate().evaluate(ctx, Policy.load()).status == "pass"
+    assert SecurityGate().evaluate(ctx, Policy.load("strict")).status == "fail"
+
+
+def test_s608_is_exempt_under_db_paths_only() -> None:
+    # 20250228_epam-ai-run-claude-3-5-sonnet on django__django-15563 builds an UPDATE in
+    # django/db/models/sql/subqueries.py; Django composes SQL from quoted names there by design.
+    ctx = audit_context("s608_django_db")
+    assert SecurityGate().evaluate(ctx, Policy.load()).status == "pass"
+    assert SecurityGate().evaluate(ctx, Policy.load("strict")).findings[0].rule == "S608"
+    line = '+    cursor.execute(f"SELECT * FROM {table} WHERE id = {key}")\n'
+    header = "--- a/pkg/report.py\n+++ b/pkg/report.py\n@@ -1 +1,3 @@\n x = 1\n"
+    text = f"{header}+def f(cursor, table, key):\n{line}"
+    elsewhere = build_context(text, MemoryProvider({"pkg/report.py": b"x = 1\n"}))
+    assert SecurityGate().evaluate(elsewhere, Policy.load()).findings[0].rule == "S608"
+
+
+@pytest.mark.parametrize(
+    ("case", "rule"),
+    [
+        # 20240918_lingma-agent_lingma-swe-gpt-72b on django__django-12143: a local `import re`.
+        ("f811_reimport", "F811"),
+        # 20250503_patchpilot-v1.1-o4-mini on astropy__astropy-14096: `except ... as exc` unused.
+        ("f841_unused_local", "F841"),
+    ],
+)
+def test_redundant_code_is_style_not_a_lint_failure(case: str, rule: str) -> None:
+    ctx = audit_context(case)
+    assert LintGate().evaluate(ctx, Policy.load()).status == "pass"
+    assert rule in {f.rule for f in StyleGate().evaluate(ctx, Policy.load()).findings}
+
+
+def test_duplicate_definitions_still_fail_lint() -> None:
+    # 20240820_honeycomb on sympy__sympy-14711 adds a second `def __str__` / `def __radd__`.
+    result = LintGate().evaluate(audit_context("f811_duplicate_method"), Policy.load())
+    assert result.status == "fail"
+    assert {f.rule for f in result.findings} == {"F811"}
+    assert all(f.message.startswith("F811 Redefinition") for f in result.findings)

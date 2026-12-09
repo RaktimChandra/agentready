@@ -60,3 +60,26 @@ def test_blob_provider_prefers_the_index_hash(make_repo: GitRepo) -> None:
         assert provider.read("a.py", "0123456789") == b"later version\n"
     with BlobProvider(repo) as provider:
         assert provider.read("a.py") is None
+
+
+def test_git_tree_provider_handles_missing_names_with_spaces(make_repo: GitRepo) -> None:
+    """`git cat-file` echoes a missing name back; a space in it must not break parsing."""
+    repo = make_repo({"a.py": "x = 1\n", "dir with space/b.py": "b\n"})
+    with GitTreeProvider(repo, "HEAD") as provider:
+        assert provider.read("no such file.py") is None
+        assert provider.read("dir with space/b.py") == b"b\n"
+        assert provider.read("a.py") == b"x = 1\n"
+
+
+def test_providers_know_which_directories_exist(make_repo: GitRepo, tmp_path: Path) -> None:
+    repo = make_repo({"pkg/a.py": "x\n", "top.py": "y\n"})
+    with GitTreeProvider(repo, "HEAD") as tree:
+        assert tree.has_directory("pkg") is True
+        assert tree.has_directory("top.py") is False
+        assert tree.has_directory("missing") is False
+    with BlobProvider(repo, GitTreeProvider(repo, "HEAD")) as blobs:
+        assert blobs.has_directory("pkg") is True
+    with BlobProvider(repo) as blobs:
+        assert blobs.has_directory("pkg") is None
+    assert DirectoryProvider(repo).has_directory("pkg") is True
+    assert DirectoryProvider(repo).has_directory("../") is False

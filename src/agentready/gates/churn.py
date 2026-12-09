@@ -1,18 +1,24 @@
 """AR-CHURN: the patch should not be much larger than the change the task needs.
 
-Only non-test lines count: writing tests is good practice and should not read as bloat, and the
-study's reference patches (the merged fixes) exclude tests by construction.
+Only non-test lines outside scratch files count: writing tests is good practice and should not
+read as bloat, the study's reference patches (the merged fixes) exclude tests by construction, and
+scratch files are AR-SCRATCH's to judge.
 """
 
 from __future__ import annotations
 
 from agentready.gates.base import Gate
+from agentready.gates.scratch import scratch_paths
 from agentready.models import Finding, GateResult, PatchContext, Policy
 
 
-def source_churn(ctx: PatchContext) -> int:
-    """Added plus removed lines over non-test files."""
-    return sum(change.added + change.removed for change in ctx.files if not change.is_test)
+def source_churn(ctx: PatchContext, excluded: frozenset[str] = frozenset()) -> int:
+    """Added plus removed lines over non-test files, leaving out `excluded` paths."""
+    return sum(
+        change.added + change.removed
+        for change in ctx.files
+        if not change.is_test and change.path not in excluded
+    )
 
 
 class ChurnGate(Gate):
@@ -25,11 +31,11 @@ class ChurnGate(Gate):
     )
 
     def run(self, ctx: PatchContext, policy: Policy) -> GateResult:
-        churn = source_churn(ctx)
+        churn = source_churn(ctx, scratch_paths(ctx, policy))
         findings: list[Finding] = []
         ratio = 0.0
         if ctx.reference is not None:
-            reference = source_churn(ctx.reference)
+            reference = source_churn(ctx.reference, scratch_paths(ctx.reference, policy))
             ratio = churn / max(reference, 1)
             if churn > policy.churn_min and ratio > policy.churn_ratio:
                 message = (

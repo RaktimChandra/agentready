@@ -48,7 +48,7 @@
                 "text": "No scratch files"
               },
               "fullDescription": {
-                "text": "Fails when the patch adds reproduction scripts, debug files, editor or patch leftovers, notebooks, root-level test scripts, or a new top-level file the reference did not add."
+                "text": "Fails when the patch adds reproduction scripts, debug files, editor or patch leftovers, notebooks, compiled files, root-level test scripts, files in a new scratch-like top-level directory, or a new top-level file or directory the reference did not add."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -64,7 +64,7 @@
                 "text": "Tests kept intact"
               },
               "fullDescription": {
-                "text": "Warns when the patch edits an existing test file; fails when it deletes, weakens or skips an assertion of an existing test."
+                "text": "Warns when the patch modifies or removes lines of an existing test file (adding tests is fine); fails when it deletes, weakens or skips an assertion of an existing test."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -128,7 +128,7 @@
                 "text": "Complexity in check"
               },
               "fullDescription": {
-                "text": "Warns when a touched function gains more decision points than max(cc_abs, factor x the reference's largest increase), or crosses the complexity ceiling."
+                "text": "Warns when an existing touched function gains more decision points than max(cc_abs, factor x the reference's largest increase), or when a touched or new function crosses the complexity ceiling and the reference's version does not."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -226,7 +226,7 @@
           "ruleId": "AR-TESTS",
           "level": "warning",
           "message": {
-            "text": "edits an existing test file"
+            "text": "modifies or removes lines of an existing test file"
           },
           "ruleIndex": 3,
           "locations": [
