@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from agentready.gates.base import Gate
+from agentready.gates.scratch import scratch_paths
 from agentready.lint import correctness, new_findings, style
 from agentready.models import GateResult, PatchContext, Policy
 
@@ -17,7 +18,8 @@ class LintGate(Gate):
     )
 
     def run(self, ctx: PatchContext, policy: Policy) -> GateResult:
-        found = new_findings(ctx, policy)
+        scratch = scratch_paths(ctx, policy)
+        found = [f for f in new_findings(ctx, policy) if f.path not in scratch]
         errors = correctness(found, policy)
         findings = [
             self.finding("block", f"{f.rule} {f.message}", f.path, f.line, f.rule) for f in errors

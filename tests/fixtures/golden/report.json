@@ -121,7 +121,7 @@
       "findings": [],
       "metrics": {
         "extra_files": 0.0,
-        "files_touched": 3.0
+        "files_touched": 2.0
       }
     },
     {
@@ -129,7 +129,7 @@
       "status": "pass",
       "findings": [],
       "metrics": {
-        "churn": 7.0,
+        "churn": 4.0,
         "churn_ratio": 0.0
       }
     },

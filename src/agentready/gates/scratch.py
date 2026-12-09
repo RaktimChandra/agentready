@@ -1,4 +1,10 @@
-"""AR-SCRATCH: the patch must not add scratch artefacts an agent left behind."""
+"""AR-SCRATCH: the patch must not add scratch artefacts an agent left behind.
+
+A scratch file is judged here and only here: the other gates skip the files this gate flags, so a
+leftover `reproduce.py` is not counted again as debug prints, lint, security smells, extra scope,
+churn and style. The patch is blocked either way; what changes is that per-gate prevalence
+measures each problem once.
+"""
 
 from __future__ import annotations
 
@@ -6,7 +12,7 @@ from fnmatch import fnmatch
 from pathlib import PurePosixPath
 
 from agentready.gates.base import Gate
-from agentready.models import Finding, GateResult, PatchContext, Policy
+from agentready.models import GateResult, PatchContext, Policy
 
 # Matched against the lower-cased file name, wherever the file lives.
 SCRATCH_NAMES = (
@@ -35,22 +41,41 @@ class ScratchGate(Gate):
     )
 
     def run(self, ctx: PatchContext, policy: Policy) -> GateResult:
-        reference_added = {
-            change.path
-            for change in (ctx.reference.files if ctx.reference else [])
-            if change.status == "added"
-        }
-        findings: list[Finding] = []
-        for change in ctx.files:
-            if change.status != "added":
-                continue
-            reason = _scratch_reason(change.path)
-            unexpected_toplevel = "/" not in change.path and change.path not in reference_added
-            if reason is None and policy.flag_new_toplevel and unexpected_toplevel:
-                reason = "new top-level file the reference did not add"
-            if reason:
-                findings.append(self.finding("block", f"adds {reason}", change.path))
+        findings = [
+            self.finding("block", f"adds {reason}", path)
+            for path, reason in _scratch_reasons(ctx, policy).items()
+        ]
         return self.result(findings, {"scratch_files": float(len(findings))})
+
+
+def scratch_paths(ctx: PatchContext, policy: Policy) -> frozenset[str]:
+    """Paths AR-SCRATCH flags, which the other gates leave out."""
+    return frozenset(_scratch_reasons(ctx, policy))
+
+
+def _scratch_reasons(ctx: PatchContext, policy: Policy) -> dict[str, str]:
+    return ctx.memo(
+        f"scratch {policy.flag_new_toplevel}", lambda: _find_scratch(ctx, policy.flag_new_toplevel)
+    )
+
+
+def _find_scratch(ctx: PatchContext, flag_new_toplevel: bool) -> dict[str, str]:
+    reference_added = {
+        change.path
+        for change in (ctx.reference.files if ctx.reference else [])
+        if change.status == "added"
+    }
+    reasons: dict[str, str] = {}
+    for change in ctx.files:
+        if change.status != "added":
+            continue
+        reason = _scratch_reason(change.path)
+        unexpected_toplevel = "/" not in change.path and change.path not in reference_added
+        if reason is None and flag_new_toplevel and unexpected_toplevel:
+            reason = "new top-level file the reference did not add"
+        if reason:
+            reasons[change.path] = reason
+    return reasons
 
 
 def _scratch_reason(path: str) -> str | None:
