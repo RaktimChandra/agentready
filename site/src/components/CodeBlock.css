@@ -1,0 +1,45 @@
+.codeblock {
+  margin: var(--space-4) 0 var(--space-5);
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+}
+
+.codeblock__bar {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper-sunken);
+  font-size: var(--step--2);
+}
+
+.codeblock__label {
+  font-weight: 600;
+}
+
+.codeblock__lang {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+}
+
+.codeblock__copy {
+  margin-left: auto;
+  font-size: var(--step--2);
+}
+
+.codeblock__pre {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.codeblock__pre code {
+  font-size: inherit;
+}
+
+.codeblock__comment {
+  color: var(--syn-comment);
+}

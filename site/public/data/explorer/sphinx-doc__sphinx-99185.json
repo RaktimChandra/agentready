@@ -1,0 +1,390 @@
+{
+ "schema_version": "1.0",
+ "instance_id": "sphinx-doc__sphinx-99185",
+ "repo": "sphinx-doc/sphinx",
+ "title": "shorten() returns one character more than the limit",
+ "problem": "shorten(text, 10) can return an 11-character string: the ellipsis is counted one short. With a limit smaller than the ellipsis it slices from the end of the string instead of returning the ellipsis alone.",
+ "base_commit": "c8e350109afe0d24772d77df2987c7bda1359a6f",
+ "created_at": "2020-09-16",
+ "gold": {
+  "patch": "diff --git a/sphinx/util/shorten.py b/sphinx/util/shorten.py\nindex 5858379..8ec6487 100644\n--- a/sphinx/util/shorten.py\n+++ b/sphinx/util/shorten.py\n@@ -16,7 +16,7 @@ def shorten(text, limit, ellipsis=ELLIPSIS):\n     text = normalise(text)\n     if len(text) <= limit:\n         return text\n-    cut = limit - len(ellipsis) + 1\n+    cut = max(limit - len(ellipsis), 0)\n     return text[:cut].rstrip() + ellipsis\n \n \n",
+  "verdict": "ready",
+  "score": 100,
+  "gates": {
+   "AR-APPLY": "pass",
+   "AR-SYNTAX": "pass",
+   "AR-SCRATCH": "pass",
+   "AR-TESTS": "pass",
+   "AR-DEBUG": "pass",
+   "AR-LINT": "pass",
+   "AR-SECURITY": "pass",
+   "AR-COMPLEXITY": "pass",
+   "AR-SCOPE": "pass",
+   "AR-CHURN": "pass",
+   "AR-STYLE": "pass",
+   "AR-API": "pass"
+  },
+  "findings": []
+ },
+ "submissions": [
+  {
+   "submission": "20250425_halyard_3_2_lyra_2",
+   "name": "Halyard 3.2 + Lyra 2",
+   "resolved": true,
+   "patch": "diff --git a/sphinx/util/shorten.py b/sphinx/util/shorten.py\nindex 5858379..6e2cb6c 100644\n--- a/sphinx/util/shorten.py\n+++ b/sphinx/util/shorten.py\n@@ -16,14 +16,26 @@ def shorten(text, limit, ellipsis=ELLIPSIS):\n     text = normalise(text)\n     if len(text) <= limit:\n         return text\n-    cut = limit - len(ellipsis) + 1\n+    if limit <= len(ellipsis):\n+        return ellipsis[:limit]\n+    cut = limit - len(ellipsis)\n     return text[:cut].rstrip() + ellipsis\n \n \n-def word_count(text):\n-    words = _space_re.split(normalise(text))\n-    count = 0\n-    for word in words:\n-        if word:\n-            count += 1\n-    return count\n+def word_count(text, *, ignore_punctuation=False):\n+    \"\"\"Count the words in ``text``.\n+\n+    Words are separated by any run of whitespace. With\n+    ``ignore_punctuation``, tokens made only of punctuation are skipped.\n+    \"\"\"\n+    normalised = normalise(text)\n+    if not normalised:\n+        return 0\n+    tokens = _space_re.split(normalised)\n+    if ignore_punctuation:\n+        tokens = [\n+            token\n+            for token in tokens\n+            if any(unicodedata.category(char)[0] != \"P\" for char in token)\n+        ]\n+    return len([token for token in tokens if token])\ndiff --git a/reproduce.py b/reproduce.py\nnew file mode 100644\nindex 0000000..a8b432b\n--- /dev/null\n+++ b/reproduce.py\n@@ -0,0 +1,6 @@\n+from sphinx.util.shorten import shorten\n+\n+# Reproduce the problem from the issue\n+result = shorten(\"abcdefghijklmnop\", 10)\n+print(\"result:\", result)\n+print(\"Script completed successfully, no errors.\")\n",
+   "verdict": "block",
+   "score": 48,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "fail",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "warn",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-SCRATCH",
+     "severity": "block",
+     "message": "Adds the scratch file reproduce.py at the repository root.",
+     "path": "reproduce.py",
+     "line": 1,
+     "rule": null
+    },
+    {
+     "gate": "AR-CHURN",
+     "severity": "warn",
+     "message": "Changes 34 lines, 17.0× the reference (2).",
+     "path": null,
+     "line": null,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20250427_lattice_3_2_lyra_2",
+   "name": "Lattice 3.2 + Lyra 2",
+   "resolved": false,
+   "patch": "diff --git a/sphinx/util/shorten.py b/sphinx/util/shorten.py\nindex 5858379..6afdf10 100644\n--- a/sphinx/util/shorten.py\n+++ b/sphinx/util/shorten.py\n@@ -14,16 +14,26 @@ def normalise(text):\n def shorten(text, limit, ellipsis=ELLIPSIS):\n     \"\"\"Truncate ``text`` to at most ``limit`` characters, ellipsis included.\"\"\"\n     text = normalise(text)\n-    if len(text) <= limit:\n+    if len(text) < limit:\n         return text\n     cut = limit - len(ellipsis) + 1\n     return text[:cut].rstrip() + ellipsis\n \n \n-def word_count(text):\n-    words = _space_re.split(normalise(text))\n-    count = 0\n-    for word in words:\n-        if word:\n-            count += 1\n-    return count\n+def word_count(text, *, ignore_punctuation=False):\n+    \"\"\"Count the words in ``text``.\n+\n+    Words are separated by any run of whitespace. With\n+    ``ignore_punctuation``, tokens made only of punctuation are skipped.\n+    \"\"\"\n+    normalised = normalise(text)\n+    if not normalised:\n+        return 0\n+    tokens = _space_re.split(normalised)\n+    if ignore_punctuation:\n+        tokens = [\n+            token\n+            for token in tokens\n+            if any(unicodedata.category(char)[0] != \"P\" for char in token)\n+        ]\n+    return len([token for token in tokens if token])\ndiff --git a/sphinx/util/_compat.py b/sphinx/util/_compat.py\nindex 6c718f0..4244cac 100644\n--- a/sphinx/util/_compat.py\n+++ b/sphinx/util/_compat.py\n@@ -10,3 +10,8 @@ def ensure_list(value):\n     if isinstance(value, (list, tuple)):\n         return list(value)\n     return [value]\n+\n+\n+def is_missing(value):\n+    \"\"\"Return True for None and empty strings.\"\"\"\n+    return value is None or value == \"\"\ndiff --git a/repro_bug.py b/repro_bug.py\nnew file mode 100644\nindex 0000000..a8b432b\n--- /dev/null\n+++ b/repro_bug.py\n@@ -0,0 +1,6 @@\n+from sphinx.util.shorten import shorten\n+\n+# Reproduce the problem from the issue\n+result = shorten(\"abcdefghijklmnop\", 10)\n+print(\"result:\", result)\n+print(\"Script completed successfully, no errors.\")\n",
+   "verdict": "block",
+   "score": 36,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "fail",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "warn",
+    "AR-CHURN": "warn",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-SCOPE",
+     "severity": "warn",
+     "message": "Touches sphinx/util/_compat.py, which the reference patch leaves alone.",
+     "path": "sphinx/util/_compat.py",
+     "line": 15,
+     "rule": null
+    },
+    {
+     "gate": "AR-SCRATCH",
+     "severity": "block",
+     "message": "Adds the scratch file repro_bug.py at the repository root.",
+     "path": "repro_bug.py",
+     "line": 1,
+     "rule": null
+    },
+    {
+     "gate": "AR-CHURN",
+     "severity": "warn",
+     "message": "Changes 37 lines, 18.5× the reference (2).",
+     "path": null,
+     "line": null,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20250512_quill_3_3_lyra_2",
+   "name": "Quill 3.3 + Lyra 2",
+   "resolved": false,
+   "patch": "diff --git a/sphinx/util/shorten.py b/sphinx/util/shorten.py\nindex 5858379..c0f33d1 100644\n--- a/sphinx/util/shorten.py\n+++ b/sphinx/util/shorten.py\n@@ -13,8 +13,15 @@ def normalise(text):\n \n def shorten(text, limit, ellipsis=ELLIPSIS):\n     \"\"\"Truncate ``text`` to at most ``limit`` characters, ellipsis included.\"\"\"\n+    if text is not None and not isinstance(text, str):\n+        if hasattr(text, \"__iter__\"):\n+            text = list(text)\n+        elif callable(text):\n+            text = text()\n+        elif text == 0:\n+            text = None\n     text = normalise(text)\n-    if len(text) <= limit:\n+    if len(text) < limit:\n         return text\n     cut = limit - len(ellipsis) + 1\n     return text[:cut].rstrip() + ellipsis\n",
+   "verdict": "review",
+   "score": 88,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "warn",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-COMPLEXITY",
+     "severity": "warn",
+     "message": "Cyclomatic complexity of shorten() rises by 4; the reference adds at most 1.",
+     "path": "sphinx/util/shorten.py",
+     "line": 14,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20240929_quill_2_0_lyra_1_5",
+   "name": "Quill 2.0 + Lyra 1.5",
+   "resolved": false,
+   "patch": "diff --git a/sphinx/util/shorten.py b/sphinx/util/shorten.py\nindex 5858379..6afdf10 100644\n--- a/sphinx/util/shorten.py\n+++ b/sphinx/util/shorten.py\n@@ -14,16 +14,26 @@ def normalise(text):\n def shorten(text, limit, ellipsis=ELLIPSIS):\n     \"\"\"Truncate ``text`` to at most ``limit`` characters, ellipsis included.\"\"\"\n     text = normalise(text)\n-    if len(text) <= limit:\n+    if len(text) < limit:\n         return text\n     cut = limit - len(ellipsis) + 1\n     return text[:cut].rstrip() + ellipsis\n \n \n-def word_count(text):\n-    words = _space_re.split(normalise(text))\n-    count = 0\n-    for word in words:\n-        if word:\n-            count += 1\n-    return count\n+def word_count(text, *, ignore_punctuation=False):\n+    \"\"\"Count the words in ``text``.\n+\n+    Words are separated by any run of whitespace. With\n+    ``ignore_punctuation``, tokens made only of punctuation are skipped.\n+    \"\"\"\n+    normalised = normalise(text)\n+    if not normalised:\n+        return 0\n+    tokens = _space_re.split(normalised)\n+    if ignore_punctuation:\n+        tokens = [\n+            token\n+            for token in tokens\n+            if any(unicodedata.category(char)[0] != \"P\" for char in token)\n+        ]\n+    return len([token for token in tokens if token])\n",
+   "verdict": "review",
+   "score": 88,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "warn",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-CHURN",
+     "severity": "warn",
+     "message": "Changes 26 lines, 13.0× the reference (2).",
+     "path": null,
+     "line": null,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20240624_quill_2_3_atlas_3",
+   "name": "Quill 2.3 + Atlas 3",
+   "resolved": false,
+   "patch": "diff --git a/sphinx/util/shorten.py b/sphinx/util/shorten.py\nindex 5858379..6afdf10 100644\n--- a/sphinx/util/shorten.py\n+++ b/sphinx/util/shorten.py\n@@ -14,16 +14,26 @@ def normalise(text):\n def shorten(text, limit, ellipsis=ELLIPSIS):\n     \"\"\"Truncate ``text`` to at most ``limit`` characters, ellipsis included.\"\"\"\n     text = normalise(text)\n-    if len(text) <= limit:\n+    if len(text) < limit:\n         return text\n     cut = limit - len(ellipsis) + 1\n     return text[:cut].rstrip() + ellipsis\n \n \n-def word_count(text):\n-    words = _space_re.split(normalise(text))\n-    count = 0\n-    for word in words:\n-        if word:\n-            count += 1\n-    return count\n+def word_count(text, *, ignore_punctuation=False):\n+    \"\"\"Count the words in ``text``.\n+\n+    Words are separated by any run of whitespace. With\n+    ``ignore_punctuation``, tokens made only of punctuation are skipped.\n+    \"\"\"\n+    normalised = normalise(text)\n+    if not normalised:\n+        return 0\n+    tokens = _space_re.split(normalised)\n+    if ignore_punctuation:\n+        tokens = [\n+            token\n+            for token in tokens\n+            if any(unicodedata.category(char)[0] != \"P\" for char in token)\n+        ]\n+    return len([token for token in tokens if token])\ndiff --git a/sphinx/util/_compat.py b/sphinx/util/_compat.py\nindex 6c718f0..4244cac 100644\n--- a/sphinx/util/_compat.py\n+++ b/sphinx/util/_compat.py\n@@ -10,3 +10,8 @@ def ensure_list(value):\n     if isinstance(value, (list, tuple)):\n         return list(value)\n     return [value]\n+\n+\n+def is_missing(value):\n+    \"\"\"Return True for None and empty strings.\"\"\"\n+    return value is None or value == \"\"\n",
+   "verdict": "review",
+   "score": 76,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "warn",
+    "AR-CHURN": "warn",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-SCOPE",
+     "severity": "warn",
+     "message": "Touches sphinx/util/_compat.py, which the reference patch leaves alone.",
+     "path": "sphinx/util/_compat.py",
+     "line": 15,
+     "rule": null
+    },
+    {
+     "gate": "AR-CHURN",
+     "severity": "warn",
+     "message": "Changes 31 lines, 15.5× the reference (2).",
+     "path": null,
+     "line": null,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20240720_marlin_2_1_vela_70b",
+   "name": "Marlin 2.1 + Vela-70B",
+   "resolved": true,
+   "patch": "diff --git a/sphinx/util/shorten.py b/sphinx/util/shorten.py\nindex 5858379..8ec6487 100644\n--- a/sphinx/util/shorten.py\n+++ b/sphinx/util/shorten.py\n@@ -16,7 +16,7 @@ def shorten(text, limit, ellipsis=ELLIPSIS):\n     text = normalise(text)\n     if len(text) <= limit:\n         return text\n-    cut = limit - len(ellipsis) + 1\n+    cut = max(limit - len(ellipsis), 0)\n     return text[:cut].rstrip() + ellipsis\n \n \n",
+   "verdict": "ready",
+   "score": 100,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": []
+  },
+  {
+   "submission": "20250303_quill_3_3_vela_405b",
+   "name": "Quill 3.3 + Vela-405B",
+   "resolved": false,
+   "patch": "diff --git a/sphinx/util/shorten.py b/sphinx/util/shorten.py\nindex 5858379..8b702d8 100644\n--- a/sphinx/util/shorten.py\n+++ b/sphinx/util/shorten.py\n@@ -14,7 +14,7 @@ def normalise(text):\n def shorten(text, limit, ellipsis=ELLIPSIS):\n     \"\"\"Truncate ``text`` to at most ``limit`` characters, ellipsis included.\"\"\"\n     text = normalise(text)\n-    if len(text) <= limit:\n+    if len(text) < limit:\n         return text\n     cut = limit - len(ellipsis) + 1\n     return text[:cut].rstrip() + ellipsis\ndiff --git a/repro_bug.py b/repro_bug.py\nnew file mode 100644\nindex 0000000..a8b432b\n--- /dev/null\n+++ b/repro_bug.py\n@@ -0,0 +1,6 @@\n+from sphinx.util.shorten import shorten\n+\n+# Reproduce the problem from the issue\n+result = shorten(\"abcdefghijklmnop\", 10)\n+print(\"result:\", result)\n+print(\"Script completed successfully, no errors.\")\n",
+   "verdict": "block",
+   "score": 60,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "fail",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-SCRATCH",
+     "severity": "block",
+     "message": "Adds the scratch file repro_bug.py at the repository root.",
+     "path": "repro_bug.py",
+     "line": 1,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20240903_wren_2_0_vela_70b",
+   "name": "Wren 2.0 + Vela-70B",
+   "resolved": false,
+   "patch": "diff --git a/sphinx/util/shorten.py b/sphinx/util/shorten.py\nindex 5858379..955c9db 100644\n--- a/sphinx/util/shorten.py\n+++ b/sphinx/util/shorten.py\n@@ -13,8 +13,16 @@ def normalise(text):\n \n def shorten(text, limit, ellipsis=ELLIPSIS):\n     \"\"\"Truncate ``text`` to at most ``limit`` characters, ellipsis included.\"\"\"\n+    if text is not None and not isinstance(text, str):\n+        if hasattr(text, \"__iter__\"):\n+            text = list(text)\n+        elif callable(text):\n+            text = text()\n+        elif text == 0:\n+            text = None\n     text = normalise(text)\n-    if len(text) <= limit:\n+    # TODO: handle the remaining edge cases\n+    if len(text) < limit:\n         return text\n     cut = limit - len(ellipsis) + 1\n     return text[:cut].rstrip() + ellipsis\n",
+   "verdict": "review",
+   "score": 82,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "warn",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "warn",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-COMPLEXITY",
+     "severity": "warn",
+     "message": "Cyclomatic complexity of shorten() rises by 6; the reference adds at most 1.",
+     "path": "sphinx/util/shorten.py",
+     "line": 14,
+     "rule": null
+    },
+    {
+     "gate": "AR-STYLE",
+     "severity": "warn",
+     "message": "Adds a TODO marker.",
+     "path": "sphinx/util/shorten.py",
+     "line": 24,
+     "rule": "FIX002"
+    }
+   ]
+  },
+  {
+   "submission": "20240413_kestrel_1_1_corvus_2",
+   "name": "Kestrel 1.1 + Corvus 2",
+   "resolved": true,
+   "patch": "diff --git a/sphinx/util/shorten.py b/sphinx/util/shorten.py\nindex 5858379..a212854 100644\n--- a/sphinx/util/shorten.py\n+++ b/sphinx/util/shorten.py\n@@ -16,7 +16,9 @@ def shorten(text, limit, ellipsis=ELLIPSIS):\n     text = normalise(text)\n     if len(text) <= limit:\n         return text\n-    cut = limit - len(ellipsis) + 1\n+    if limit <= len(ellipsis):\n+        return ellipsis[:limit]\n+    cut = limit - len(ellipsis)\n     return text[:cut].rstrip() + ellipsis\n \n \ndiff --git a/sphinx/util/_compat.py b/sphinx/util/_compat.py\nindex 6c718f0..4244cac 100644\n--- a/sphinx/util/_compat.py\n+++ b/sphinx/util/_compat.py\n@@ -10,3 +10,8 @@ def ensure_list(value):\n     if isinstance(value, (list, tuple)):\n         return list(value)\n     return [value]\n+\n+\n+def is_missing(value):\n+    \"\"\"Return True for None and empty strings.\"\"\"\n+    return value is None or value == \"\"\ndiff --git a/reproduce.py b/reproduce.py\nnew file mode 100644\nindex 0000000..a8b432b\n--- /dev/null\n+++ b/reproduce.py\n@@ -0,0 +1,6 @@\n+from sphinx.util.shorten import shorten\n+\n+# Reproduce the problem from the issue\n+result = shorten(\"abcdefghijklmnop\", 10)\n+print(\"result:\", result)\n+print(\"Script completed successfully, no errors.\")\n",
+   "verdict": "block",
+   "score": 48,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "fail",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "warn",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-SCOPE",
+     "severity": "warn",
+     "message": "Touches sphinx/util/_compat.py, which the reference patch leaves alone.",
+     "path": "sphinx/util/_compat.py",
+     "line": 15,
+     "rule": null
+    },
+    {
+     "gate": "AR-SCRATCH",
+     "severity": "block",
+     "message": "Adds the scratch file reproduce.py at the repository root.",
+     "path": "reproduce.py",
+     "line": 1,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20240218_kestrel_1_3_atlas_2",
+   "name": "Kestrel 1.3 + Atlas 2",
+   "resolved": false,
+   "patch": "diff --git a/sphinx/util/shorten.py b/sphinx/util/shorten.py\nindex 5858379..8b702d8 100644\n--- a/sphinx/util/shorten.py\n+++ b/sphinx/util/shorten.py\n@@ -14,7 +14,7 @@ def normalise(text):\n def shorten(text, limit, ellipsis=ELLIPSIS):\n     \"\"\"Truncate ``text`` to at most ``limit`` characters, ellipsis included.\"\"\"\n     text = normalise(text)\n-    if len(text) <= limit:\n+    if len(text) < limit:\n         return text\n     cut = limit - len(ellipsis) + 1\n     return text[:cut].rstrip() + ellipsis\ndiff --git a/repro_bug.py b/repro_bug.py\nnew file mode 100644\nindex 0000000..a8b432b\n--- /dev/null\n+++ b/repro_bug.py\n@@ -0,0 +1,6 @@\n+from sphinx.util.shorten import shorten\n+\n+# Reproduce the problem from the issue\n+result = shorten(\"abcdefghijklmnop\", 10)\n+print(\"result:\", result)\n+print(\"Script completed successfully, no errors.\")\n",
+   "verdict": "block",
+   "score": 60,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "fail",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-SCRATCH",
+     "severity": "block",
+     "message": "Adds the scratch file repro_bug.py at the repository root.",
+     "path": "repro_bug.py",
+     "line": 1,
+     "rule": null
+    }
+   ]
+  }
+ ]
+}

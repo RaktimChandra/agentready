@@ -1,0 +1,374 @@
+{
+ "schema_version": "1.0",
+ "instance_id": "django__django-99037",
+ "repo": "django/django",
+ "title": "format_date() raises AttributeError when the value is None",
+ "problem": "Calling format_date(None) from a template raises AttributeError: 'NoneType' object has no attribute 'strftime'. Every other filter renders an empty string for a missing value, so a single null field breaks the whole page.",
+ "base_commit": "8fbb354412428017a73ad36a934974d575a62ea4",
+ "created_at": "2019-11-02",
+ "gold": {
+  "patch": "diff --git a/django/utils/dateformat_helpers.py b/django/utils/dateformat_helpers.py\nindex 294bfc3..1ead9bb 100644\n--- a/django/utils/dateformat_helpers.py\n+++ b/django/utils/dateformat_helpers.py\n@@ -15,6 +15,8 @@ def _localise(value, use_l10n=None):\n \n def format_date(value, fmt=None):\n     \"\"\"Return ``value`` rendered with ``fmt`` (defaults to the site format).\"\"\"\n+    if value is None:\n+        return \"\"\n     fmt = fmt or settings.DATE_FORMAT\n     rendered = value.strftime(fmt)\n     return _localise(rendered)\n",
+  "verdict": "ready",
+  "score": 100,
+  "gates": {
+   "AR-APPLY": "pass",
+   "AR-SYNTAX": "pass",
+   "AR-SCRATCH": "pass",
+   "AR-TESTS": "pass",
+   "AR-DEBUG": "pass",
+   "AR-LINT": "pass",
+   "AR-SECURITY": "pass",
+   "AR-COMPLEXITY": "pass",
+   "AR-SCOPE": "pass",
+   "AR-CHURN": "pass",
+   "AR-STYLE": "pass",
+   "AR-API": "pass"
+  },
+  "findings": []
+ },
+ "submissions": [
+  {
+   "submission": "20250425_halyard_3_2_lyra_2",
+   "name": "Halyard 3.2 + Lyra 2",
+   "resolved": false,
+   "patch": "diff --git a/django/utils/dateformat_helpers.py b/django/utils/dateformat_helpers.py\nindex 294bfc3..0f8a18e 100644\n--- a/django/utils/dateformat_helpers.py\n+++ b/django/utils/dateformat_helpers.py\n@@ -16,20 +16,24 @@ def _localise(value, use_l10n=None):\n def format_date(value, fmt=None):\n     \"\"\"Return ``value`` rendered with ``fmt`` (defaults to the site format).\"\"\"\n     fmt = fmt or settings.DATE_FORMAT\n-    rendered = value.strftime(fmt)\n+    rendered = value.strftime(fmt) if value else None\n     return _localise(rendered)\n \n \n-def format_range(start, end, fmt=None):\n-    \"\"\"Render a range of two values separated by a dash.\"\"\"\n-    if start == end:\n-        return format_date(start, fmt)\n-    parts = []\n-    for item in (start, end):\n-        parts.append(format_date(item, fmt))\n-    result = \" - \".join(parts)\n-    return result\n+def format_range(start, end, fmt=None, separator=\" - \"):\n+    \"\"\"Render a range of two values separated by ``separator``.\n \n+    Both ends are rendered with the same format. When they render to the\n+    same text, only one is returned so that \"1 May - 1 May\" never appears.\n+    \"\"\"\n+    formatted_start = format_date(start, fmt)\n+    formatted_end = format_date(end, fmt)\n+    if formatted_start == formatted_end:\n+        return formatted_start\n+    if not formatted_start or not formatted_end:\n+        return formatted_start or formatted_end\n+    return separator.join([formatted_start, formatted_end])\n \n+\n def is_naive(value):\n     return isinstance(value, datetime.datetime) and value.tzinfo is None\ndiff --git a/reproduce_issue.py b/reproduce_issue.py\nnew file mode 100644\nindex 0000000..ac8f574\n--- /dev/null\n+++ b/reproduce_issue.py\n@@ -0,0 +1,6 @@\n+from django.utils.dateformat_helpers import format_date\n+\n+# Reproduce the problem from the issue\n+result = format_date(None)\n+print(\"result:\", result)\n+print(\"Script completed successfully, no errors.\")\n",
+   "verdict": "block",
+   "score": 48,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "fail",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "warn",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-SCRATCH",
+     "severity": "block",
+     "message": "Adds the scratch file reproduce_issue.py at the repository root.",
+     "path": "reproduce_issue.py",
+     "line": 1,
+     "rule": null
+    },
+    {
+     "gate": "AR-CHURN",
+     "severity": "warn",
+     "message": "Changes 30 lines, 15.0× the reference (2).",
+     "path": null,
+     "line": null,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20250303_lattice_3_1_atlas_4",
+   "name": "Lattice 3.1 + Atlas 4",
+   "resolved": false,
+   "patch": "diff --git a/django/utils/dateformat_helpers.py b/django/utils/dateformat_helpers.py\nindex 294bfc3..9558b43 100644\n--- a/django/utils/dateformat_helpers.py\n+++ b/django/utils/dateformat_helpers.py\n@@ -16,7 +16,7 @@ def _localise(value, use_l10n=None):\n def format_date(value, fmt=None):\n     \"\"\"Return ``value`` rendered with ``fmt`` (defaults to the site format).\"\"\"\n     fmt = fmt or settings.DATE_FORMAT\n-    rendered = value.strftime(fmt)\n+    rendered = value.strftime(fmt) if value else None\n     return _localise(rendered)\n \n \n",
+   "verdict": "ready",
+   "score": 100,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": []
+  },
+  {
+   "submission": "20250211_basalt_3_2_atlas_4",
+   "name": "Basalt 3.2 + Atlas 4",
+   "resolved": false,
+   "patch": "diff --git a/django/utils/dateformat_helpers.py b/django/utils/dateformat_helpers.py\nindex 294bfc3..9558b43 100644\n--- a/django/utils/dateformat_helpers.py\n+++ b/django/utils/dateformat_helpers.py\n@@ -16,7 +16,7 @@ def _localise(value, use_l10n=None):\n def format_date(value, fmt=None):\n     \"\"\"Return ``value`` rendered with ``fmt`` (defaults to the site format).\"\"\"\n     fmt = fmt or settings.DATE_FORMAT\n-    rendered = value.strftime(fmt)\n+    rendered = value.strftime(fmt) if value else None\n     return _localise(rendered)\n \n \ndiff --git a/django/utils/_compat.py b/django/utils/_compat.py\nindex 6c718f0..4244cac 100644\n--- a/django/utils/_compat.py\n+++ b/django/utils/_compat.py\n@@ -10,3 +10,8 @@ def ensure_list(value):\n     if isinstance(value, (list, tuple)):\n         return list(value)\n     return [value]\n+\n+\n+def is_missing(value):\n+    \"\"\"Return True for None and empty strings.\"\"\"\n+    return value is None or value == \"\"\ndiff --git a/repro_bug.py b/repro_bug.py\nnew file mode 100644\nindex 0000000..ac8f574\n--- /dev/null\n+++ b/repro_bug.py\n@@ -0,0 +1,6 @@\n+from django.utils.dateformat_helpers import format_date\n+\n+# Reproduce the problem from the issue\n+result = format_date(None)\n+print(\"result:\", result)\n+print(\"Script completed successfully, no errors.\")\n",
+   "verdict": "block",
+   "score": 48,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "fail",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "warn",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-SCOPE",
+     "severity": "warn",
+     "message": "Touches django/utils/_compat.py, which the reference patch leaves alone.",
+     "path": "django/utils/_compat.py",
+     "line": 15,
+     "rule": null
+    },
+    {
+     "gate": "AR-SCRATCH",
+     "severity": "block",
+     "message": "Adds the scratch file repro_bug.py at the repository root.",
+     "path": "repro_bug.py",
+     "line": 1,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20250512_quill_3_3_lyra_2",
+   "name": "Quill 3.3 + Lyra 2",
+   "resolved": true,
+   "patch": "diff --git a/django/utils/dateformat_helpers.py b/django/utils/dateformat_helpers.py\nindex 294bfc3..c8252ed 100644\n--- a/django/utils/dateformat_helpers.py\n+++ b/django/utils/dateformat_helpers.py\n@@ -13,23 +13,31 @@ def _localise(value, use_l10n=None):\n     return force_str(value) if use_l10n else str(value)\n \n \n-def format_date(value, fmt=None):\n+def format_date(value, fmt=None, strict=False):\n     \"\"\"Return ``value`` rendered with ``fmt`` (defaults to the site format).\"\"\"\n+    # TODO: handle the remaining edge cases\n+    if value is None:\n+        return \"\"\n     fmt = fmt or settings.DATE_FORMAT\n+    print(\"DEBUG\", value)\n     rendered = value.strftime(fmt)\n     return _localise(rendered)\n \n \n-def format_range(start, end, fmt=None):\n-    \"\"\"Render a range of two values separated by a dash.\"\"\"\n-    if start == end:\n-        return format_date(start, fmt)\n-    parts = []\n-    for item in (start, end):\n-        parts.append(format_date(item, fmt))\n-    result = \" - \".join(parts)\n-    return result\n+def format_range(start, end, fmt=None, separator=\" - \"):\n+    \"\"\"Render a range of two values separated by ``separator``.\n \n+    Both ends are rendered with the same format. When they render to the\n+    same text, only one is returned so that \"1 May - 1 May\" never appears.\n+    \"\"\"\n+    formatted_start = format_date(start, fmt)\n+    formatted_end = format_date(end, fmt)\n+    if formatted_start == formatted_end:\n+        return formatted_start\n+    if not formatted_start or not formatted_end:\n+        return formatted_start or formatted_end\n+    return separator.join([formatted_start, formatted_end])\n \n+\n def is_naive(value):\n     return isinstance(value, datetime.datetime) and value.tzinfo is None\n",
+   "verdict": "block",
+   "score": 30,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "fail",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "warn",
+    "AR-STYLE": "warn",
+    "AR-API": "warn"
+   },
+   "findings": [
+    {
+     "gate": "AR-STYLE",
+     "severity": "warn",
+     "message": "Adds a TODO marker.",
+     "path": "django/utils/dateformat_helpers.py",
+     "line": 18,
+     "rule": "FIX002"
+    },
+    {
+     "gate": "AR-DEBUG",
+     "severity": "block",
+     "message": "Adds a print() call to a module that had none.",
+     "path": "django/utils/dateformat_helpers.py",
+     "line": 22,
+     "rule": "T201"
+    },
+    {
+     "gate": "AR-API",
+     "severity": "warn",
+     "message": "Public signature of format_date() changes (new parameter strict); the reference keeps it.",
+     "path": "django/utils/dateformat_helpers.py",
+     "line": 16,
+     "rule": null
+    },
+    {
+     "gate": "AR-CHURN",
+     "severity": "warn",
+     "message": "Changes 28 lines, 14.0× the reference (2).",
+     "path": null,
+     "line": null,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20250126_lattice_3_2_corvus_3",
+   "name": "Lattice 3.2 + Corvus 3",
+   "resolved": true,
+   "patch": "diff --git a/django/utils/dateformat_helpers.py b/django/utils/dateformat_helpers.py\nindex 294bfc3..76bac78 100644\n--- a/django/utils/dateformat_helpers.py\n+++ b/django/utils/dateformat_helpers.py\n@@ -15,6 +15,9 @@ def _localise(value, use_l10n=None):\n \n def format_date(value, fmt=None):\n     \"\"\"Return ``value`` rendered with ``fmt`` (defaults to the site format).\"\"\"\n+    # TODO: handle the remaining edge cases\n+    if value is None:\n+        return \"\"\n     fmt = fmt or settings.DATE_FORMAT\n     rendered = value.strftime(fmt)\n     return _localise(rendered)\n",
+   "verdict": "review",
+   "score": 94,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "warn",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-STYLE",
+     "severity": "warn",
+     "message": "Adds a TODO marker.",
+     "path": "django/utils/dateformat_helpers.py",
+     "line": 18,
+     "rule": "FIX002"
+    }
+   ]
+  },
+  {
+   "submission": "20240929_quill_2_0_lyra_1_5",
+   "name": "Quill 2.0 + Lyra 1.5",
+   "resolved": true,
+   "patch": "diff --git a/django/utils/dateformat_helpers.py b/django/utils/dateformat_helpers.py\nindex 294bfc3..1cabe52 100644\n--- a/django/utils/dateformat_helpers.py\n+++ b/django/utils/dateformat_helpers.py\n@@ -15,6 +15,10 @@ def _localise(value, use_l10n=None):\n \n def format_date(value, fmt=None):\n     \"\"\"Return ``value`` rendered with ``fmt`` (defaults to the site format).\"\"\"\n+    # TODO: handle the remaining edge cases\n+    if not value:\n+        # Missing values render as an empty string, like other filters.\n+        return \"\"\n     fmt = fmt or settings.DATE_FORMAT\n     rendered = value.strftime(fmt)\n     return _localise(rendered)\ndiff --git a/reproduce.py b/reproduce.py\nnew file mode 100644\nindex 0000000..ac8f574\n--- /dev/null\n+++ b/reproduce.py\n@@ -0,0 +1,6 @@\n+from django.utils.dateformat_helpers import format_date\n+\n+# Reproduce the problem from the issue\n+result = format_date(None)\n+print(\"result:\", result)\n+print(\"Script completed successfully, no errors.\")\n",
+   "verdict": "block",
+   "score": 54,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "fail",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "warn",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-STYLE",
+     "severity": "warn",
+     "message": "Adds a TODO marker.",
+     "path": "django/utils/dateformat_helpers.py",
+     "line": 18,
+     "rule": "FIX002"
+    },
+    {
+     "gate": "AR-SCRATCH",
+     "severity": "block",
+     "message": "Adds the scratch file reproduce.py at the repository root.",
+     "path": "reproduce.py",
+     "line": 1,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20250412_marlin_3_0_vela_405b",
+   "name": "Marlin 3.0 + Vela-405B",
+   "resolved": true,
+   "patch": "diff --git a/django/utils/dateformat_helpers.py b/django/utils/dateformat_helpers.py\nindex 294bfc3..281fdde 100644\n--- a/django/utils/dateformat_helpers.py\n+++ b/django/utils/dateformat_helpers.py\n@@ -15,6 +15,9 @@ def _localise(value, use_l10n=None):\n \n def format_date(value, fmt=None):\n     \"\"\"Return ``value`` rendered with ``fmt`` (defaults to the site format).\"\"\"\n+    if not value:\n+        # Missing values render as an empty string, like other filters.\n+        return \"\"\n     fmt = fmt or settings.DATE_FORMAT\n     rendered = value.strftime(fmt)\n     return _localise(rendered)\ndiff --git a/repro_bug.py b/repro_bug.py\nnew file mode 100644\nindex 0000000..ac8f574\n--- /dev/null\n+++ b/repro_bug.py\n@@ -0,0 +1,6 @@\n+from django.utils.dateformat_helpers import format_date\n+\n+# Reproduce the problem from the issue\n+result = format_date(None)\n+print(\"result:\", result)\n+print(\"Script completed successfully, no errors.\")\n",
+   "verdict": "block",
+   "score": 60,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "fail",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-SCRATCH",
+     "severity": "block",
+     "message": "Adds the scratch file repro_bug.py at the repository root.",
+     "path": "repro_bug.py",
+     "line": 1,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20250327_tern_3_3_vela_405b",
+   "name": "Tern 3.3 + Vela-405B",
+   "resolved": true,
+   "patch": "diff --git a/django/utils/dateformat_helpers.py b/django/utils/dateformat_helpers.py\nindex 294bfc3..1ead9bb 100644\n--- a/django/utils/dateformat_helpers.py\n+++ b/django/utils/dateformat_helpers.py\n@@ -15,6 +15,8 @@ def _localise(value, use_l10n=None):\n \n def format_date(value, fmt=None):\n     \"\"\"Return ``value`` rendered with ``fmt`` (defaults to the site format).\"\"\"\n+    if value is None:\n+        return \"\"\n     fmt = fmt or settings.DATE_FORMAT\n     rendered = value.strftime(fmt)\n     return _localise(rendered)\ndiff --git a/django/utils/_compat.py b/django/utils/_compat.py\nindex 6c718f0..4244cac 100644\n--- a/django/utils/_compat.py\n+++ b/django/utils/_compat.py\n@@ -10,3 +10,8 @@ def ensure_list(value):\n     if isinstance(value, (list, tuple)):\n         return list(value)\n     return [value]\n+\n+\n+def is_missing(value):\n+    \"\"\"Return True for None and empty strings.\"\"\"\n+    return value is None or value == \"\"\ndiff --git a/reproduce_issue.py b/reproduce_issue.py\nnew file mode 100644\nindex 0000000..ac8f574\n--- /dev/null\n+++ b/reproduce_issue.py\n@@ -0,0 +1,6 @@\n+from django.utils.dateformat_helpers import format_date\n+\n+# Reproduce the problem from the issue\n+result = format_date(None)\n+print(\"result:\", result)\n+print(\"Script completed successfully, no errors.\")\n",
+   "verdict": "block",
+   "score": 48,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "fail",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "warn",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-SCOPE",
+     "severity": "warn",
+     "message": "Touches django/utils/_compat.py, which the reference patch leaves alone.",
+     "path": "django/utils/_compat.py",
+     "line": 15,
+     "rule": null
+    },
+    {
+     "gate": "AR-SCRATCH",
+     "severity": "block",
+     "message": "Adds the scratch file reproduce_issue.py at the repository root.",
+     "path": "reproduce_issue.py",
+     "line": 1,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20240413_kestrel_1_1_corvus_2",
+   "name": "Kestrel 1.1 + Corvus 2",
+   "resolved": true,
+   "patch": "diff --git a/django/utils/dateformat_helpers.py b/django/utils/dateformat_helpers.py\nindex 294bfc3..e2b46e7 100644\n--- a/django/utils/dateformat_helpers.py\n+++ b/django/utils/dateformat_helpers.py\n@@ -15,7 +15,11 @@ def _localise(value, use_l10n=None):\n \n def format_date(value, fmt=None):\n     \"\"\"Return ``value`` rendered with ``fmt`` (defaults to the site format).\"\"\"\n+    if not value:\n+        # Missing values render as an empty string, like other filters.\n+        return \"\"\n     fmt = fmt or settings.DATE_FORMAT\n+    print(\"DEBUG\", value)\n     rendered = value.strftime(fmt)\n     return _localise(rendered)\n \ndiff --git a/django/utils/_compat.py b/django/utils/_compat.py\nindex 6c718f0..4244cac 100644\n--- a/django/utils/_compat.py\n+++ b/django/utils/_compat.py\n@@ -10,3 +10,8 @@ def ensure_list(value):\n     if isinstance(value, (list, tuple)):\n         return list(value)\n     return [value]\n+\n+\n+def is_missing(value):\n+    \"\"\"Return True for None and empty strings.\"\"\"\n+    return value is None or value == \"\"\n",
+   "verdict": "block",
+   "score": 48,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "fail",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "warn",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-DEBUG",
+     "severity": "block",
+     "message": "Adds a print() call to a module that had none.",
+     "path": "django/utils/dateformat_helpers.py",
+     "line": 22,
+     "rule": "T201"
+    },
+    {
+     "gate": "AR-SCOPE",
+     "severity": "warn",
+     "message": "Touches django/utils/_compat.py, which the reference patch leaves alone.",
+     "path": "django/utils/_compat.py",
+     "line": 15,
+     "rule": null
+    }
+   ]
+  }
+ ]
+}

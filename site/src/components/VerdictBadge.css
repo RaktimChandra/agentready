@@ -1,0 +1,41 @@
+.vbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.1em 0.5em;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.vbadge--small {
+  padding: 0 0.35em;
+  font-size: var(--step--2);
+  border-color: transparent;
+}
+
+.vbadge__mark {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+.vbadge--ready {
+  color: var(--ready-ink);
+}
+
+.vbadge--review {
+  color: var(--review-ink);
+}
+
+.vbadge--block {
+  color: var(--block-ink);
+}
+
+.vbadge__score {
+  padding-left: 0.45em;
+  border-left: 1px solid currentColor;
+  font-weight: 500;
+}

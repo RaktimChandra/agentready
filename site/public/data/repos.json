@@ -1,0 +1,329 @@
+{
+ "schema_version": "1.0",
+ "repos": [
+  {
+   "repo": "django/django",
+   "n_instances": 231,
+   "n_patches": 9240,
+   "resolved": 0.4566,
+   "mrr": 0.1435,
+   "ready_given_resolved": 0.3143,
+   "ready_given_resolved_ci": [
+    0.2989,
+    0.3281
+   ],
+   "gold_ready_rate": 0.6632,
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0036,
+    "AR-SCRATCH": 0.3555,
+    "AR-TESTS": 0.0524,
+    "AR-DEBUG": 0.0412,
+    "AR-LINT": 0.0322,
+    "AR-SECURITY": 0.0097,
+    "AR-COMPLEXITY": 0.1126,
+    "AR-SCOPE": 0.1218,
+    "AR-CHURN": 0.0879,
+    "AR-STYLE": 0.1839,
+    "AR-API": 0.054
+   }
+  },
+  {
+   "repo": "sympy/sympy",
+   "n_instances": 75,
+   "n_patches": 3000,
+   "resolved": 0.469,
+   "mrr": 0.184,
+   "ready_given_resolved": 0.3923,
+   "ready_given_resolved_ci": [
+    0.3725,
+    0.4186
+   ],
+   "gold_ready_rate": 0.7395,
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0028,
+    "AR-SCRATCH": 0.118,
+    "AR-TESTS": 0.0277,
+    "AR-DEBUG": 0.0334,
+    "AR-LINT": 0.0256,
+    "AR-SECURITY": 0.0121,
+    "AR-COMPLEXITY": 0.0526,
+    "AR-SCOPE": 0.1571,
+    "AR-CHURN": 0.1756,
+    "AR-STYLE": 0.2381,
+    "AR-API": 0.0412
+   }
+  },
+  {
+   "repo": "sphinx-doc/sphinx",
+   "n_instances": 44,
+   "n_patches": 1760,
+   "resolved": 0.4216,
+   "mrr": 0.1557,
+   "ready_given_resolved": 0.3693,
+   "ready_given_resolved_ci": [
+    0.336,
+    0.4003
+   ],
+   "gold_ready_rate": 0.7872,
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0054,
+    "AR-SCRATCH": 0.1456,
+    "AR-TESTS": 0.0633,
+    "AR-DEBUG": 0.0701,
+    "AR-LINT": 0.0337,
+    "AR-SECURITY": 0.0054,
+    "AR-COMPLEXITY": 0.097,
+    "AR-SCOPE": 0.186,
+    "AR-CHURN": 0.1523,
+    "AR-STYLE": 0.1496,
+    "AR-API": 0.0647
+   }
+  },
+  {
+   "repo": "matplotlib/matplotlib",
+   "n_instances": 34,
+   "n_patches": 1360,
+   "resolved": 0.3779,
+   "mrr": 0.1301,
+   "ready_given_resolved": 0.3444,
+   "ready_given_resolved_ci": [
+    0.3049,
+    0.3862
+   ],
+   "gold_ready_rate": 0.7089,
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0019,
+    "AR-SCRATCH": 0.072,
+    "AR-TESTS": 0.0661,
+    "AR-DEBUG": 0.0584,
+    "AR-LINT": 0.0311,
+    "AR-SECURITY": 0.0233,
+    "AR-COMPLEXITY": 0.0973,
+    "AR-SCOPE": 0.1342,
+    "AR-CHURN": 0.2101,
+    "AR-STYLE": 0.2198,
+    "AR-API": 0.0642
+   }
+  },
+  {
+   "repo": "scikit-learn/scikit-learn",
+   "n_instances": 32,
+   "n_patches": 1280,
+   "resolved": 0.4438,
+   "mrr": 0.143,
+   "ready_given_resolved": 0.3222,
+   "ready_given_resolved_ci": [
+    0.2848,
+    0.3606
+   ],
+   "gold_ready_rate": 0.7424,
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0018,
+    "AR-SCRATCH": 0.2113,
+    "AR-TESTS": 0.037,
+    "AR-DEBUG": 0.0599,
+    "AR-LINT": 0.044,
+    "AR-SECURITY": 0.0106,
+    "AR-COMPLEXITY": 0.0704,
+    "AR-SCOPE": 0.2148,
+    "AR-CHURN": 0.1074,
+    "AR-STYLE": 0.2588,
+    "AR-API": 0.0687
+   }
+  },
+  {
+   "repo": "astropy/astropy",
+   "n_instances": 22,
+   "n_patches": 880,
+   "resolved": 0.5182,
+   "mrr": 0.2284,
+   "ready_given_resolved": 0.4408,
+   "ready_given_resolved_ci": [
+    0.4051,
+    0.4768
+   ],
+   "gold_ready_rate": 0.7931,
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0022,
+    "AR-SCRATCH": 0.0614,
+    "AR-TESTS": 0.0461,
+    "AR-DEBUG": 0.0285,
+    "AR-LINT": 0.0307,
+    "AR-SECURITY": 0.011,
+    "AR-COMPLEXITY": 0.0504,
+    "AR-SCOPE": 0.1579,
+    "AR-CHURN": 0.1579,
+    "AR-STYLE": 0.1908,
+    "AR-API": 0.0614
+   }
+  },
+  {
+   "repo": "pydata/xarray",
+   "n_instances": 22,
+   "n_patches": 880,
+   "resolved": 0.5114,
+   "mrr": 0.2375,
+   "ready_given_resolved": 0.4644,
+   "ready_given_resolved_ci": [
+    0.4244,
+    0.5101
+   ],
+   "gold_ready_rate": 0.7948,
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.08,
+    "AR-TESTS": 0.0422,
+    "AR-DEBUG": 0.0467,
+    "AR-LINT": 0.0556,
+    "AR-SECURITY": 0.0089,
+    "AR-COMPLEXITY": 0.12,
+    "AR-SCOPE": 0.1378,
+    "AR-CHURN": 0.0644,
+    "AR-STYLE": 0.1,
+    "AR-API": 0.08
+   }
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "n_instances": 19,
+   "n_patches": 760,
+   "resolved": 0.4289,
+   "mrr": 0.1632,
+   "ready_given_resolved": 0.3804,
+   "ready_given_resolved_ci": [
+    0.3355,
+    0.4284
+   ],
+   "gold_ready_rate": 0.7744,
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.089,
+    "AR-TESTS": 0.0276,
+    "AR-DEBUG": 0.0245,
+    "AR-LINT": 0.0429,
+    "AR-SECURITY": 0.0215,
+    "AR-COMPLEXITY": 0.1104,
+    "AR-SCOPE": 0.2515,
+    "AR-CHURN": 0.1779,
+    "AR-STYLE": 0.1043,
+    "AR-API": 0.0675
+   }
+  },
+  {
+   "repo": "pylint-dev/pylint",
+   "n_instances": 10,
+   "n_patches": 400,
+   "resolved": 0.4675,
+   "mrr": 0.2,
+   "ready_given_resolved": 0.4278,
+   "ready_given_resolved_ci": [
+    0.3576,
+    0.4788
+   ],
+   "gold_ready_rate": 0.7819,
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0.0107,
+    "AR-SCRATCH": 0.0909,
+    "AR-TESTS": 0.0481,
+    "AR-DEBUG": 0.0214,
+    "AR-LINT": 0.0535,
+    "AR-SECURITY": 0.0053,
+    "AR-COMPLEXITY": 0.0695,
+    "AR-SCOPE": 0.1872,
+    "AR-CHURN": 0.2353,
+    "AR-STYLE": 0.1497,
+    "AR-API": 0.0214
+   }
+  },
+  {
+   "repo": "psf/requests",
+   "n_instances": 8,
+   "n_patches": 320,
+   "resolved": 0.4469,
+   "mrr": 0.1938,
+   "ready_given_resolved": 0.4336,
+   "ready_given_resolved_ci": [
+    0.3206,
+    0.5194
+   ],
+   "gold_ready_rate": 0.7045,
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.1399,
+    "AR-TESTS": 0.0629,
+    "AR-DEBUG": 0.0559,
+    "AR-LINT": 0.028,
+    "AR-SECURITY": 0.021,
+    "AR-COMPLEXITY": 0.0559,
+    "AR-SCOPE": 0.1119,
+    "AR-CHURN": 0.1329,
+    "AR-STYLE": 0.1469,
+    "AR-API": 0.0769
+   }
+  },
+  {
+   "repo": "mwaskom/seaborn",
+   "n_instances": 2,
+   "n_patches": 80,
+   "resolved": 0.6875,
+   "mrr": 0.225,
+   "ready_given_resolved": 0.3273,
+   "ready_given_resolved_ci": [
+    0.2903,
+    0.375
+   ],
+   "gold_ready_rate": 0.7548,
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.1636,
+    "AR-TESTS": 0.0545,
+    "AR-DEBUG": 0.0545,
+    "AR-LINT": 0.0364,
+    "AR-SECURITY": 0,
+    "AR-COMPLEXITY": 0.1273,
+    "AR-SCOPE": 0.2182,
+    "AR-CHURN": 0.1818,
+    "AR-STYLE": 0.1455,
+    "AR-API": 0.0364
+   }
+  },
+  {
+   "repo": "pallets/flask",
+   "n_instances": 1,
+   "n_patches": 40,
+   "resolved": 0.825,
+   "mrr": 0.275,
+   "ready_given_resolved": 0.3333,
+   "ready_given_resolved_ci": [
+    0.3333,
+    0.3333
+   ],
+   "gold_ready_rate": 0.759,
+   "gate_fail_rates": {
+    "AR-APPLY": 0,
+    "AR-SYNTAX": 0,
+    "AR-SCRATCH": 0.0909,
+    "AR-TESTS": 0,
+    "AR-DEBUG": 0.0303,
+    "AR-LINT": 0.0303,
+    "AR-SECURITY": 0,
+    "AR-COMPLEXITY": 0.0303,
+    "AR-SCOPE": 0.2424,
+    "AR-CHURN": 0.0303,
+    "AR-STYLE": 0.2727,
+    "AR-API": 0.0909
+   }
+  }
+ ]
+}

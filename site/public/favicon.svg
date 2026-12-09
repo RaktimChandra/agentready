@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .bg { fill: #fbf9f4; } .ink { fill: #1a1915; } .ready { fill: #08709c; }
+    @media (prefers-color-scheme: dark) { .bg { fill: #151513; } .ink { fill: #ece9e1; } .ready { fill: #3c9fd0; } }
+  </style>
+  <rect class="bg" width="32" height="32" rx="3"/>
+  <rect class="ink" x="5" y="9" width="22" height="5"/>
+  <rect class="ready" x="5" y="18" width="9" height="5"/>
+</svg>

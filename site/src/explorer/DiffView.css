@@ -1,0 +1,270 @@
+.diff {
+  min-width: 0;
+}
+
+.diff__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.diff__title {
+  font-size: var(--step-1);
+  font-variation-settings: 'opsz' 18;
+}
+
+.diff__subtitle {
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.diff__stats {
+  margin-left: auto;
+  font-size: var(--step--2);
+  color: var(--ink-2);
+}
+
+.diff__plus {
+  color: var(--syn-string);
+}
+
+.diff__minus {
+  color: var(--block-ink);
+}
+
+.diff__empty {
+  padding: var(--space-4) 0;
+}
+
+.diff__patchnotes {
+  display: grid;
+  gap: 1px;
+  margin-top: var(--space-2);
+}
+
+.diff__file {
+  margin-top: var(--space-4);
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+}
+
+.diff__path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper-sunken);
+  font-size: var(--step--1);
+}
+
+.diff__path code {
+  font-size: 12px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.diff__status {
+  font-size: var(--step--2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.diff__status--added {
+  color: var(--review-ink);
+  font-weight: 600;
+}
+
+.diff__filestats {
+  margin-left: auto;
+  font-size: var(--step--2);
+}
+
+.diff__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  table-layout: fixed;
+}
+
+.diff__col-no {
+  width: 3.4em;
+}
+
+.diff__col-sign {
+  width: 1.4em;
+}
+
+.diff__no {
+  padding: 0 0.5em 0 0;
+  text-align: right;
+  color: var(--ink-3);
+  user-select: none;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+
+.diff__sign {
+  text-align: center;
+  color: var(--ink-3);
+  user-select: none;
+  vertical-align: top;
+}
+
+.diff__code {
+  padding-right: 0.75em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  /* Wrapped lines hang under the code, not under the line numbers. */
+  padding-left: 1.5ch;
+  text-indent: -1.5ch;
+}
+
+.diff__code code {
+  font-size: inherit;
+}
+
+.diff__line--add {
+  background: var(--diff-add);
+}
+
+.diff__line--add .diff__no,
+.diff__line--add .diff__sign {
+  background: var(--diff-add-gutter);
+  color: var(--ink-2);
+}
+
+.diff__line--del {
+  background: var(--diff-del);
+}
+
+.diff__line--del .diff__no,
+.diff__line--del .diff__sign {
+  background: var(--diff-del-gutter);
+  color: var(--ink-2);
+}
+
+.diff__line.is-flagged .diff__code {
+  box-shadow: inset 2px 0 0 var(--ink);
+}
+
+.diff__hunk td {
+  padding: 0.15rem 0.6rem;
+  background: var(--diff-hunk);
+  color: var(--ink-3);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.diff__hunk-section {
+  color: var(--ink-2);
+}
+
+.diff__noterow td {
+  padding: 0;
+}
+
+/* Inline finding */
+.fnote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+  padding: 0.4rem 0.75rem 0.45rem calc(4.3em + 0.75rem);
+  border-left: 3px solid var(--ink-3);
+  background: var(--paper);
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  line-height: 1.4;
+  scroll-margin: 6rem 0;
+  transition: background var(--dur) var(--ease);
+}
+
+.diff__patchnotes .fnote,
+.diff__file > .fnote {
+  padding-left: 0.75rem;
+}
+
+.fnote--block {
+  border-left-color: var(--block);
+}
+
+.fnote--warn {
+  border-left-color: var(--review);
+}
+
+.fnote.is-active,
+.fnote:focus {
+  background: var(--paper-sunken);
+  outline: none;
+}
+
+.fnote__sev {
+  font-size: var(--step--2);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.fnote--block .fnote__sev {
+  color: var(--block-ink);
+}
+
+.fnote--warn .fnote__sev {
+  color: var(--review-ink);
+}
+
+.fnote__gate,
+.fnote__rule {
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+.fnote__msg {
+  flex: 1 1 16rem;
+}
+
+/* Syntax */
+.tk-keyword {
+  color: var(--syn-keyword);
+}
+
+.tk-string {
+  color: var(--syn-string);
+}
+
+.tk-comment {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+
+.tk-number {
+  color: var(--syn-number);
+}
+
+.tk-def {
+  color: var(--syn-def);
+  font-weight: 500;
+}
+
+.tk-builtin {
+  color: var(--syn-builtin);
+}
+
+.tk-decorator {
+  color: var(--syn-decorator);
+}
+
+.tk-self {
+  color: var(--ink-2);
+  font-style: italic;
+}
