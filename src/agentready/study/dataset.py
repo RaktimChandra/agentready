@@ -212,6 +212,50 @@ def choose_base(repo: Repo, head: str, claims: dict[str, str]) -> tuple[str, str
     return commit, strategy, hit, total
 
 
+def gold_applies(repo: Repo, commit: str, gold_patch: str) -> bool:
+    """Whether the gold patch applies cleanly at ``commit``.
+
+    A base that already contains the fix (in full or in part) rejects the gold hunks;
+    a base that merely predates unrelated later edits of the same files still accepts
+    them, which plain blob equality would wrongly reject.
+    """
+    from agentready.context import build_files
+    from agentready.providers import GitTreeProvider
+
+    with GitTreeProvider(repo.path, commit) as provider:
+        files = build_files(gold_patch, provider)
+    return all(f.rejected_hunks == 0 and f.post is not None for f in files if f.status != "deleted")
+
+
+def fix_free_base(
+    repo: Repo,
+    head: str,
+    claims: dict[str, str],
+    gold_patch: str,
+    gold_base: str,
+    base: str,
+    strategy: str,
+    hit: int,
+) -> tuple[str, str, int]:
+    """Re-pick the base so that it does not already contain the fix.
+
+    When a PR landed through a merge or squash commit, the commits on its branch are
+    candidates for the base, and some of them already carry part of the fix. A valid
+    base is one the gold patch applies to; among valid candidates the one that best
+    matches the agents' pre-images wins, and ``gold_base`` (fix-free by construction)
+    wins ties.
+    """
+    if gold_applies(repo, base, gold_patch):
+        return base, strategy, hit
+    best = (score_base(repo, gold_base, claims), gold_base, "gold-base")
+    for commit, how in candidate_bases(repo, head):
+        score = score_base(repo, commit, claims)
+        if score > best[0] and gold_applies(repo, commit, gold_patch):
+            best = (score, commit, how)
+    score, commit, how = best
+    return commit, how, score
+
+
 def gold_range(
     repo: Repo, ref: InstanceRef, head: str, base: str, strategy: str
 ) -> tuple[str, str, str]:
@@ -304,6 +348,8 @@ def build_instance(repo: Repo, ref: InstanceRef, patches: list[str]) -> Instance
             start = repo.git("merge-base", head, f"{merges[0]}^1").strip()
             end, gold_strategy = head, "fork-point"
             gold, test, gold_files = split_diff(repo, start, end)
+    if gold and gold_strategy in {"merge-commit", "squash-commit", "fork-point"}:
+        base, strategy, hit = fix_free_base(repo, head, claims, gold, start, base, strategy, hit)
     created = repo.git("log", "-1", "--format=%cI", head).strip()
     notes = []
     if not gold:
