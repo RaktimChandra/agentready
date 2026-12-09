@@ -130,6 +130,7 @@ class Policy(_Frozen):
     lint_style: list[str]
     lint_style_ignore: list[str] = []
     security_rules: list[str]
+    security_exempt_paths: dict[str, list[str]] = {}
     cc_abs: int = Field(ge=0)
     cc_ceiling: int = Field(ge=1)
     cc_reference_factor: float = Field(ge=0)

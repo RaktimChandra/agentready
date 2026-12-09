@@ -87,3 +87,23 @@ def test_whitespace_findings_remain_style() -> None:
     result = StyleGate().evaluate(ctx, Policy.load())
     assert result.status == "warn"
     assert {f.rule for f in result.findings} == {"W291"}
+
+
+def test_s104_on_a_display_literal_is_not_a_security_finding() -> None:
+    # django__django-16145 (gold) prints "0.0.0.0" in runserver's banner: the requested fix.
+    ctx = audit_context("s104_display_literal")
+    assert SecurityGate().evaluate(ctx, Policy.load()).status == "pass"
+    assert SecurityGate().evaluate(ctx, Policy.load("strict")).status == "fail"
+
+
+def test_s608_is_exempt_under_db_paths_only() -> None:
+    # 20250228_epam-ai-run-claude-3-5-sonnet on django__django-15563 builds an UPDATE in
+    # django/db/models/sql/subqueries.py; Django composes SQL from quoted names there by design.
+    ctx = audit_context("s608_django_db")
+    assert SecurityGate().evaluate(ctx, Policy.load()).status == "pass"
+    assert SecurityGate().evaluate(ctx, Policy.load("strict")).findings[0].rule == "S608"
+    line = '+    cursor.execute(f"SELECT * FROM {table} WHERE id = {key}")\n'
+    header = "--- a/pkg/report.py\n+++ b/pkg/report.py\n@@ -1 +1,3 @@\n x = 1\n"
+    text = f"{header}+def f(cursor, table, key):\n{line}"
+    elsewhere = build_context(text, MemoryProvider({"pkg/report.py": b"x = 1\n"}))
+    assert SecurityGate().evaluate(elsewhere, Policy.load()).findings[0].rule == "S608"

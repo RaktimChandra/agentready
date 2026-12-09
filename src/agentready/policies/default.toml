@@ -18,8 +18,10 @@ ruff_target_version = "py39"
 lint_correctness = ["F", "E9", "PLE"]
 lint_style = ["E", "W", "F401"]
 lint_style_ignore = ["E501"]
+# S104 (binding to all interfaces) is left out: it fires on any "0.0.0.0" literal, including the
+# display string django__django-16145 was asked to print.
 security_rules = [
-  "S102", "S103", "S104", "S105", "S106", "S107", "S108", "S113", "S301", "S307",
+  "S102", "S103", "S105", "S106", "S107", "S108", "S113", "S301", "S307",
   "S310", "S324", "S501", "S506", "S602", "S604", "S605", "S608", "S701",
 ]
 
@@ -41,6 +43,11 @@ churn_max = 300
 style_max_new = 0
 style_max_commented = 0
 style_max_todo = 0
+
+# AR-SECURITY: rules that do not apply under paths containing these fragments. Django builds SQL
+# from quoted identifiers by design throughout django/db/, where S608 is noise.
+[security_exempt_paths]
+S608 = ["/db/"]
 
 [penalties]
 AR-APPLY = { fail = 100 }
