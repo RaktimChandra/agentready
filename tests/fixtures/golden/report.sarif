@@ -64,7 +64,7 @@
                 "text": "Tests kept intact"
               },
               "fullDescription": {
-                "text": "Warns when the patch edits an existing test file; fails when it deletes, weakens or skips an assertion of an existing test."
+                "text": "Warns when the patch modifies or removes lines of an existing test file (adding tests is fine); fails when it deletes, weakens or skips an assertion of an existing test."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -226,7 +226,7 @@
           "ruleId": "AR-TESTS",
           "level": "warning",
           "message": {
-            "text": "edits an existing test file"
+            "text": "modifies or removes lines of an existing test file"
           },
           "ruleIndex": 3,
           "locations": [

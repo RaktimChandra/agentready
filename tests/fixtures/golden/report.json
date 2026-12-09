@@ -44,7 +44,7 @@
         {
           "gate": "AR-TESTS",
           "severity": "warn",
-          "message": "edits an existing test file",
+          "message": "modifies or removes lines of an existing test file",
           "path": "tests/test_core.py",
           "line": null,
           "rule": null

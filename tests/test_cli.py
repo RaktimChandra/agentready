@@ -42,7 +42,7 @@ def test_exit_codes_against_a_git_base(repo: Path, case: str, code: int) -> None
 
 
 def test_fail_on_review(repo: Path) -> None:
-    args = ("check", diff("tests_edit_existing"), "--repo", str(repo), "--base", "HEAD~1")
+    args = ("check", diff("tests_modify_existing"), "--repo", str(repo), "--base", "HEAD~1")
     assert run(*args, "--fail-on", "review")[0] == 1
     assert run("check", diff("debug_print"), "--repo", str(PROJECT), "--fail-on", "review")[0] == 2
 

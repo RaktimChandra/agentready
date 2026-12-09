@@ -37,7 +37,8 @@ def test_clean_patch_is_ready() -> None:
     ("case", "verdict", "failing"),
     [
         ("scratch_reproduce", "block", {"AR-SCRATCH"}),
-        ("tests_edit_existing", "review", {"AR-TESTS"}),
+        ("tests_modify_existing", "review", {"AR-TESTS"}),
+        ("tests_edit_existing", "ready", set()),
         ("lint_undefined_name", "block", {"AR-LINT"}),
         ("apply_empty", "block", {"AR-APPLY"}),
     ],

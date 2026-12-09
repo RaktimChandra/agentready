@@ -1,0 +1,13 @@
+diff --git a/tests/test_core.py b/tests/test_core.py
+index ff4fd20..a886248 100644
+--- a/tests/test_core.py
++++ b/tests/test_core.py
+@@ -13,7 +13,7 @@ def test_clamp():
+ 
+ 
+ def test_store_path():
+-    store = Store("/tmp")
++    store = Store(root="/tmp")
+     assert store.path("x") == "/tmp/x"
+ 
+ 

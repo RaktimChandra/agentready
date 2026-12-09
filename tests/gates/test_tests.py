@@ -1,7 +1,7 @@
 from agentready.context import build_context
 from agentready.gates.tests import TestsGate
 from agentready.models import GateResult, Policy
-from tests.support import MemoryProvider, run_gate
+from tests.support import MemoryProvider, audit_context, run_gate
 
 
 def blocks(result: GateResult) -> list[str]:
@@ -14,10 +14,24 @@ def test_new_test_files_pass() -> None:
     assert result.metrics == {"test_files_touched": 0, "assertions_removed": 0}
 
 
-def test_adding_a_test_to_an_existing_file_warns() -> None:
+def test_adding_tests_to_an_existing_file_passes() -> None:
     result = run_gate("AR-TESTS", "tests_edit_existing")
+    assert result.status == "pass"
+    assert result.metrics == {"test_files_touched": 1, "assertions_removed": 0}
+
+
+def test_changing_existing_test_lines_warns() -> None:
+    result = run_gate("AR-TESTS", "tests_modify_existing")
     assert result.status == "warn"
-    assert [f.message for f in result.findings] == ["edits an existing test file"]
+    assert [f.message for f in result.findings] == [
+        "modifies or removes lines of an existing test file"
+    ]
+
+
+def test_real_pure_addition_passes() -> None:
+    # 20241023_emergent on django__django-11790 appends a regression test to test_forms.py.
+    ctx = audit_context("tests_pure_addition")
+    assert TestsGate().evaluate(ctx, Policy.load()).status == "pass"
 
 
 def test_removed_assertion_fails() -> None:
