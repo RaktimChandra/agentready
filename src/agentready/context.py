@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import difflib
 from collections.abc import Mapping
 from pathlib import PurePosixPath
 
@@ -50,8 +51,66 @@ def build_context(
 
 
 def build_files(patch_text: str, provider: PreImageProvider, max_fuzz: int = 3) -> list[FileChange]:
-    """One `FileChange` per file diff in the patch, with both images materialised."""
-    return [_materialise(patch, provider, max_fuzz) for patch in parse_patch(patch_text)]
+    """One `FileChange` per file in the patch, with both images materialised.
+
+    A patch may hold several diffs of the same file (some agents emit one per edit). Like
+    `git apply`, each later diff applies to the result of the earlier ones, and the file is
+    reported once.
+    """
+    changes: list[FileChange] = []
+    seen: dict[str, int] = {}
+    for patch in parse_patch(patch_text):
+        index = seen.get(patch.path)
+        if index is not None and _continues(changes[index], patch):
+            changes[index] = _apply_again(changes[index], patch, max_fuzz)
+            continue
+        seen[patch.path] = len(changes)
+        changes.append(_materialise(patch, provider, max_fuzz))
+    return changes
+
+
+def _continues(previous: FileChange, patch: FilePatch) -> bool:
+    """Whether `patch` edits the file `previous` produced (rather than replacing it)."""
+    return previous.post is not None and patch.status == "modified" and patch.error is None
+
+
+def _apply_again(previous: FileChange, patch: FilePatch, max_fuzz: int) -> FileChange:
+    """Apply a further diff of the same file on top of `previous`, then re-derive its lines.
+
+    Line numbers from the first diff are stale once the second applies, so added and removed
+    lines are recomputed from the final images.
+    """
+    applied = apply_file(previous.post or "", patch, max_fuzz)
+    added, removed = _line_changes(previous.pre or "", applied.text)
+    issues = [
+        ApplyIssue(message=f"hunk {r.hunk} rejected: {r.reason}", line=r.line)
+        for r in applied.rejections
+    ]
+    return previous.model_copy(
+        update={
+            "post": applied.text,
+            "added": len(added),
+            "removed": len(removed),
+            "added_lines": added,
+            "removed_lines": removed,
+            "hunks": previous.hunks + len(patch.hunks),
+            "rejected_hunks": previous.rejected_hunks + len(applied.rejections),
+            "apply_issues": [*previous.apply_issues, *issues],
+        }
+    )
+
+
+def _line_changes(pre: str, post: str) -> tuple[list[tuple[int, str]], list[tuple[int, str]]]:
+    old, new = pre.split("\n"), post.split("\n")
+    added: list[tuple[int, str]] = []
+    removed: list[tuple[int, str]] = []
+    matcher = difflib.SequenceMatcher(None, old, new, autojunk=False)
+    for tag, old_start, old_end, new_start, new_end in matcher.get_opcodes():
+        if tag in ("replace", "delete"):
+            removed += [(i + 1, old[i].removesuffix("\r")) for i in range(old_start, old_end)]
+        if tag in ("replace", "insert"):
+            added += [(i + 1, new[i].removesuffix("\r")) for i in range(new_start, new_end)]
+    return added, removed
 
 
 def _decode(raw: bytes) -> str | None:

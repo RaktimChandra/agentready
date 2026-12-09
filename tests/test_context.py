@@ -110,3 +110,17 @@ def test_git_tree_provider_gives_the_same_context(make_repo: GitRepo) -> None:
     with GitTreeProvider(repo, "HEAD") as provider:
         from_git = build_context(gate_diff("tests_weaken"), provider)
     assert from_git.files == context("tests_weaken").files
+
+
+def test_repeated_diffs_of_one_file_apply_in_sequence() -> None:
+    first = "--- a/m.py\n+++ b/m.py\n@@ -1,3 +1,3 @@\n a = 1\n-b = 2\n+b = 20\n c = 3\n"
+    second = "--- a/m.py\n+++ b/m.py\n@@ -2,2 +2,3 @@\n b = 20\n c = 3\n+d = 4\n"
+    provider = MemoryProvider({"m.py": b"a = 1\nb = 2\nc = 3\n"})
+    (change,) = build_context(first + second, provider).files
+    assert change.post == "a = 1\nb = 20\nc = 3\nd = 4\n"
+    assert change.added_lines == [(2, "b = 20"), (4, "d = 4")]
+    assert change.removed_lines == [(2, "b = 2")]
+    assert (change.added, change.removed, change.hunks, change.rejected_hunks) == (2, 1, 2, 0)
+    stale = "--- a/m.py\n+++ b/m.py\n@@ -2 +2 @@\n-b = 2\n+b = 200\n"
+    (change,) = build_context(first + stale, provider).files
+    assert change.rejected_hunks == 1 and change.apply_issues
