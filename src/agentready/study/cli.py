@@ -86,6 +86,22 @@ def analyse(raw: Raw = Path("data/raw"), work: Work = Path("data/work")) -> None
     from . import corpus
 
     subs = corpus.load_submissions(raw)
+    sens = work / "sensitivity"
+    full = work / "scores-default.parquet"
+    if (sens / "scores-strict.parquet").exists() and full.exists():
+        # Restrict the full default run to the sensitivity sample so all three
+        # policies are compared on exactly the same instances.
+        sample = set(
+            pd.read_parquet(sens / "scores-strict.parquet", columns=["instance_id"])["instance_id"]
+        )
+        df = pd.read_parquet(full)
+        df[df["instance_id"].isin(sample)].to_parquet(sens / "scores-default.parquet", index=False)
+        for name in POLICIES:
+            path = sens / f"scores-{name}.parquet"
+            if path.exists():
+                a.write(
+                    a.analyse(pd.read_parquet(path), subs, name), sens / f"findings-{name}.json"
+                )
     for name in POLICIES:
         path = work / f"scores-{name}.parquet"
         if path.exists():
@@ -109,9 +125,12 @@ def export(
     from . import export as e
 
     findings = json.loads((work / f"findings-{policy}.json").read_text())
+    # Policy sensitivity is computed on one shared sample of instances (see `score
+    # --sample`); fall back to the full-run findings when no sample run exists.
+    sens_dir = work / "sensitivity" if (work / "sensitivity").is_dir() else work
     sensitivity = []
     for name in POLICIES:
-        path = work / f"findings-{name}.json"
+        path = sens_dir / f"findings-{name}.json"
         if path.exists():
             f = json.loads(path.read_text())
             sensitivity.append(
