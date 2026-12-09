@@ -48,7 +48,7 @@
                 "text": "No scratch files"
               },
               "fullDescription": {
-                "text": "Fails when the patch adds reproduction scripts, debug files, editor or patch leftovers, notebooks, root-level test scripts, or a new top-level file the reference did not add."
+                "text": "Fails when the patch adds reproduction scripts, debug files, editor or patch leftovers, notebooks, compiled files, root-level test scripts, files in a new scratch-like top-level directory, or a new top-level file or directory the reference did not add."
               },
               "defaultConfiguration": {
                 "level": "error"

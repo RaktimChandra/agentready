@@ -53,6 +53,9 @@ class FileChange(_Frozen):
     hunks: int = 0
     rejected_hunks: int = 0
     apply_issues: list[ApplyIssue] = []
+    # For an added file below the root: is its top-level directory new to the repository?
+    # None when the file is at the root, is not added, or the provider cannot tell.
+    new_top_directory: bool | None = None
 
     @property
     def pre_path(self) -> str:
