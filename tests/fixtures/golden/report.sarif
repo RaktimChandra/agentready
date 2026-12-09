@@ -128,7 +128,7 @@
                 "text": "Complexity in check"
               },
               "fullDescription": {
-                "text": "Warns when a touched function gains more decision points than max(cc_abs, factor x the reference's largest increase), or crosses the complexity ceiling."
+                "text": "Warns when an existing touched function gains more decision points than max(cc_abs, factor x the reference's largest increase), or when a touched or new function crosses the complexity ceiling and the reference's version does not."
               },
               "defaultConfiguration": {
                 "level": "warning"
