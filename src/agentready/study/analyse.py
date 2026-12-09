@@ -128,7 +128,6 @@ def analyse(scores: pd.DataFrame, subs: list[corpus.Submission], policy: str) ->
     contrasts = []
     for metric, column, label in (
         ("churn", "s_churn", "Changed non-test lines"),
-        ("files_touched", "s_files", "Non-test files touched"),
         ("cc_delta", "m_complexity_cc_delta_sum", "Cyclomatic-complexity change"),
     ):
         if column not in agents.columns:
@@ -200,6 +199,18 @@ def analyse(scores: pd.DataFrame, subs: list[corpus.Submission], policy: str) ->
             # comparison with gold_ready_rate.
             "ready_given_resolved_abs": float((resolved_rows["verdict_abs"] == "ready").mean()),
             "block_given_resolved": float((resolved_rows["verdict"] == "block").mean()),
+            "not_blocked_given_resolved": float((resolved_rows["verdict"] != "block").mean()),
+            # Counterfactual: the same patches with their scratch files stripped. Other
+            # gates already ignore scratch files, so this is "every other gate passes".
+            "ready_given_resolved_excl_scratch": float(
+                (
+                    ~resolved_rows[[col(g) for g in GATES if g != "AR-SCRATCH"]].isin(
+                        ["warn", "fail"]
+                    )
+                )
+                .all(axis=1)
+                .mean()
+            ),
             "review_given_resolved": float((resolved_rows["verdict"] == "review").mean()),
             "gold_ready_rate": estimate(gold_ready.mean(), *np.percentile(gb, [2.5, 97.5])),
             "kendall_tau": estimate(tau["tau"], tau["lo"], tau["hi"]),
@@ -214,11 +225,30 @@ def analyse(scores: pd.DataFrame, subs: list[corpus.Submission], policy: str) ->
             "largest_fall": _mover(board, fall),
         },
         "trend": trend,
+        "by_period": _by_period(resolved_rows),
         "contrasts": contrasts,
         "leaderboard": board,
         "gates": gate_rows,
         "repos": by_repo,
     }
+
+
+def _by_period(resolved: pd.DataFrame) -> list[dict[str, Any]]:
+    """Readiness and scratch prevalence of resolved patches by half-year of submission."""
+    d = pd.to_datetime(resolved["date"])
+    period = d.dt.year.astype(str) + "H" + ((d.dt.month > 6).astype(int) + 1).astype(str)
+    out = []
+    for name, rows in resolved.groupby(period):
+        out.append(
+            {
+                "period": name,
+                "n_submissions": int(rows["submission"].nunique()),
+                "n_resolved": len(rows),
+                "ready_given_resolved": float((rows["verdict"] == "ready").mean()),
+                "scratch_rate": float(gate_failed(rows, "AR-SCRATCH").mean()),
+            }
+        )
+    return out
 
 
 def _who(board: list[dict[str, Any]], i: int, key: str) -> dict[str, Any]:
@@ -243,12 +273,8 @@ def write(findings: dict[str, Any], path: Path) -> None:
 def key_findings(f: dict[str, Any]) -> list[dict[str, Any]]:
     """The Overview's findings, as templates plus the numbers they quote."""
     h, s, top = f["headline"], f["study"], f["top"]
-    gates = sorted(f["gates"], key=lambda g: g["agent_fail_rate"], reverse=True)
-    hard = [
-        g
-        for g in gates
-        if g["id"] in {"AR-APPLY", "AR-SYNTAX", "AR-SCRATCH", "AR-DEBUG", "AR-LINT", "AR-SECURITY"}
-    ]
+    periods = [p for p in f["by_period"] if p["n_resolved"] >= 500]
+    early, late = periods[0], periods[-1]
     rise = top["largest_rise"]
     return [
         {
@@ -277,13 +303,17 @@ def key_findings(f: dict[str, Any]) -> list[dict[str, Any]]:
             },
         },
         {
-            "id": "top-blocker",
-            "headline": "The most common blocker is {gate}: {rate} of resolved agent patches trip it.",
-            "detail": "On the maintainers' patches the same gate fires {gold} of the time.",
+            "id": "scratch-trend",
+            "headline": "Newer agents leave more behind: readiness of resolved patches fell from {early} to {late}.",
+            "detail": "Between {p0} and {p1} the share of resolved patches that commit a reproduction or scratch script rose from {s0} to {s1}. Strip those files and {cf} of resolved patches would clear every other gate.",
             "values": {
-                "gate": {"format": "text", "value": hard[0]["id"]},
-                "rate": {"format": "percent", "value": hard[0]["agent_fail_rate"]},
-                "gold": {"format": "percent", "value": hard[0]["gold_fail_rate"]},
+                "early": {"format": "percent", "value": early["ready_given_resolved"]},
+                "late": {"format": "percent", "value": late["ready_given_resolved"]},
+                "p0": {"format": "text", "value": early["period"].replace("H", " H")},
+                "p1": {"format": "text", "value": late["period"].replace("H", " H")},
+                "s0": {"format": "percent", "value": early["scratch_rate"]},
+                "s1": {"format": "percent", "value": late["scratch_rate"]},
+                "cf": {"format": "percent", "value": h["ready_given_resolved_excl_scratch"]},
             },
         },
         {
