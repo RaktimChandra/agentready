@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 
 import type { GateInfo, LeaderboardEntry } from '../data/types';
 import { formatInteger, formatPercent, formatPercentNumber } from '../lib/format';
+import { mixOklab, readableInk } from '../lib/color';
+import { useCssVars } from '../lib/useCssVars';
 import { fitText } from '../lib/useWidth';
 import './Heatmap.css';
 
@@ -27,11 +29,12 @@ function scaleMax(values: number[]): number {
   return Math.max(0.1, Math.ceil(p * 20) / 20);
 }
 
-/** Share of the dark end mixed into the light end, 0–100. Square root spreads the low end. */
-function heatMix(rate: number, max: number): number {
-  const t = Math.min(1, Math.max(0, rate / max));
-  return Math.round(Math.sqrt(t) * 100);
+/** Position along the ramp, 0–1. Square root spreads the low end where most cells sit. */
+function heatT(rate: number, max: number): number {
+  return Math.sqrt(Math.min(1, Math.max(0, rate / max)));
 }
+
+const VARS = ['--heat-0', '--heat-1', '--ink', '--paper'] as const;
 
 export function Heatmap({ gates, entries, order, goldThreshold }: Props) {
   const [hover, setHover] = useState<Hover | null>(null);
@@ -52,12 +55,10 @@ export function Heatmap({ gates, entries, order, goldThreshold }: Props) {
     [entries, gates],
   );
 
+  const [heat0, heat1, ink, paper] = useCssVars(VARS);
   const cellStyle = (rate: number) => {
-    const mix = heatMix(rate, max);
-    return {
-      background: `color-mix(in oklab, var(--heat-1) ${mix}%, var(--heat-0))`,
-      color: mix > 60 ? 'var(--paper)' : 'var(--ink)',
-    };
+    const bg = mixOklab(heat0 || '#f3efe6', heat1 || '#1f1b16', heatT(rate, max));
+    return { background: bg, color: readableInk(bg, ink || '#1a1915', paper || '#fbf9f4') };
   };
 
   const hoverGate = gates.find((g) => g.id === hover?.gate);
