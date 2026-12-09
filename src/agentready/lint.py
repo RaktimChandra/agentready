@@ -80,9 +80,11 @@ def _new_findings(ctx: PatchContext, options: list[str]) -> list[LintFinding]:
     raw = _run_ruff(files, options)
     new: list[LintFinding] = []
     for change in files:
-        before = Counter(_key(change.pre, f) for f in raw.get(("pre", change.pre_path), []))
+        pre_lines = _lines(change.pre)
+        post_lines = _lines(change.post)
+        before = Counter(_key(pre_lines, f) for f in raw.get(("pre", change.pre_path), []))
         for finding in raw.get(("post", change.path), []):
-            key = _key(change.post, finding)
+            key = _key(post_lines, finding)
             if before[key] > 0:
                 before[key] -= 1
             else:
@@ -90,8 +92,16 @@ def _new_findings(ctx: PatchContext, options: list[str]) -> list[LintFinding]:
     return sorted(new, key=lambda f: (f.path, f.line, f.rule))
 
 
-def _key(source: str | None, finding: LintFinding) -> tuple[str, str]:
-    lines = _LINE_BREAK.split(source or "")
+def _lines(source: str | None) -> list[str]:
+    return _LINE_BREAK.split(source or "")
+
+
+def _key(lines: list[str], finding: LintFinding) -> tuple[str, str]:
+    """Match key: the rule and the whitespace-normalised source line it points at.
+
+    Takes the file's lines pre-split: splitting per finding was quadratic on large
+    modules with thousands of style findings.
+    """
     text = lines[finding.line - 1] if 0 < finding.line <= len(lines) else ""
     return finding.rule, " ".join(text.split())
 
