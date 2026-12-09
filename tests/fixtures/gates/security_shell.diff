@@ -1,0 +1,10 @@
+diff --git a/pkg/util.py b/pkg/util.py
+index d46cfdd..cdc9001 100644
+--- a/pkg/util.py
++++ b/pkg/util.py
+@@ -9,4 +9,4 @@ def slug(text):
+ 
+ 
+ def run(command):
+-    return subprocess.run(command, check=True)
++    return subprocess.run(command, shell=True, check=True)

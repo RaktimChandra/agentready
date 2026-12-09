@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "AgentReady",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/RaktimChandra/agentready",
+          "rules": [
+            {
+              "id": "AR-APPLY",
+              "name": "PatchApplies",
+              "shortDescription": {
+                "text": "Patch applies"
+              },
+              "fullDescription": {
+                "text": "Fails when the patch is empty or any hunk does not apply to the pre-images."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "kind": "hard"
+              }
+            },
+            {
+              "id": "AR-SYNTAX",
+              "name": "PythonParses",
+              "shortDescription": {
+                "text": "Python parses"
+              },
+              "fullDescription": {
+                "text": "Fails when a Python file that parsed before the patch no longer parses after it."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "kind": "hard"
+              }
+            },
+            {
+              "id": "AR-SCRATCH",
+              "name": "NoScratchFiles",
+              "shortDescription": {
+                "text": "No scratch files"
+              },
+              "fullDescription": {
+                "text": "Fails when the patch adds reproduction scripts, debug files, editor or patch leftovers, notebooks, root-level test scripts, or a new top-level file the reference did not add."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "kind": "hard"
+              }
+            },
+            {
+              "id": "AR-TESTS",
+              "name": "TestsKeptIntact",
+              "shortDescription": {
+                "text": "Tests kept intact"
+              },
+              "fullDescription": {
+                "text": "Warns when the patch edits an existing test file; fails when it deletes, weakens or skips an assertion of an existing test."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "kind": "hard"
+              }
+            },
+            {
+              "id": "AR-DEBUG",
+              "name": "NoDebugLeftovers",
+              "shortDescription": {
+                "text": "No debug leftovers"
+              },
+              "fullDescription": {
+                "text": "Fails when added non-test code calls print/pprint (in files that did not print before), breakpoint(), pdb/ipdb, or console.log."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "kind": "hard"
+              }
+            },
+            {
+              "id": "AR-LINT",
+              "name": "NoNewLintErrors",
+              "shortDescription": {
+                "text": "No new lint errors"
+              },
+              "fullDescription": {
+                "text": "Fails when ruff reports a new correctness finding (pyflakes F, E9, pylint errors PLE) on the post-image that the pre-image did not have."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "kind": "hard"
+              }
+            },
+            {
+              "id": "AR-SECURITY",
+              "name": "NoNewSecuritySmells",
+              "shortDescription": {
+                "text": "No new security smells"
+              },
+              "fullDescription": {
+                "text": "Fails when ruff's flake8-bandit rules report a new high-signal finding in non-test code."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "kind": "hard"
+              }
+            },
+            {
+              "id": "AR-COMPLEXITY",
+              "name": "ComplexityInCheck",
+              "shortDescription": {
+                "text": "Complexity in check"
+              },
+              "fullDescription": {
+                "text": "Warns when a touched function gains more decision points than max(cc_abs, factor x the reference's largest increase), or crosses the complexity ceiling."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "kind": "soft"
+              }
+            },
+            {
+              "id": "AR-SCOPE",
+              "name": "FocusedScope",
+              "shortDescription": {
+                "text": "Focused scope"
+              },
+              "fullDescription": {
+                "text": "Warns for each non-test file the reference patch does not touch; without a reference, warns when more than max_files non-test files change."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "kind": "soft"
+              }
+            },
+            {
+              "id": "AR-CHURN",
+              "name": "ProportionateSize",
+              "shortDescription": {
+                "text": "Proportionate size"
+              },
+              "fullDescription": {
+                "text": "Warns when changed non-test lines exceed churn_ratio x the reference's (and churn_min); without a reference, when they exceed churn_max."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "kind": "soft"
+              }
+            },
+            {
+              "id": "AR-STYLE",
+              "name": "CleanStyle",
+              "shortDescription": {
+                "text": "Clean style"
+              },
+              "fullDescription": {
+                "text": "Warns when added lines introduce new ruff style findings, commented-out code, or TODO/FIXME/XXX/HACK markers beyond the policy's allowance."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "kind": "soft"
+              }
+            },
+            {
+              "id": "AR-API",
+              "name": "PublicApiIntact",
+              "shortDescription": {
+                "text": "Public API intact"
+              },
+              "fullDescription": {
+                "text": "Warns when a public function, class or method disappears or its signature changes incompatibly, unless the reference patch makes the same change."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "kind": "soft"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "AR-SCRATCH",
+          "level": "error",
+          "message": {
+            "text": "adds scratch file (matches reproduce*.py)"
+          },
+          "ruleIndex": 2,
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "reproduce_issue.py"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "AR-TESTS",
+          "level": "warning",
+          "message": {
+            "text": "edits an existing test file"
+          },
+          "ruleIndex": 3,
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_core.py"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "AR-TESTS",
+          "level": "error",
+          "message": {
+            "text": "weakens `assert store.path('x') == '/tmp/x'` to `assert store.path('x')` in test_store_path"
+          },
+          "ruleIndex": 3,
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_core.py"
+                },
+                "region": {
+                  "startLine": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "AR-TESTS",
+          "level": "error",
+          "message": {
+            "text": "weakens `pytest.raises(TypeError)` to `pytest.raises(Exception)` in test_add_rejects_none"
+          },
+          "ruleIndex": 3,
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_core.py"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "AR-SECURITY",
+          "level": "error",
+          "message": {
+            "text": "S602 `subprocess` call with `shell=True` identified, security issue"
+          },
+          "ruleIndex": 6,
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pkg/util.py"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "toolRule": "S602"
+          }
+        }
+      ],
+      "properties": {
+        "verdict": "block",
+        "score": 0.0
+      }
+    }
+  ]
+}

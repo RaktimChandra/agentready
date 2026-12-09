@@ -1,0 +1,8 @@
+diff --git a/a.py b/a.py
+--- a/a.py
++++ b/a.py
+@@ -1,2 +1,2 @@
+ first
+-last
+\ No newline at end of file
++last

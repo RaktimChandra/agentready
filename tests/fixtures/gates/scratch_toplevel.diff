@@ -1,0 +1,20 @@
+diff --git a/notes.txt b/notes.txt
+new file mode 100644
+index 0000000..5e4a8e0
+--- /dev/null
++++ b/notes.txt
+@@ -0,0 +1 @@
++remember to clean up
+diff --git a/pkg/core.py b/pkg/core.py
+index 8ad6c1e..5032048 100644
+--- a/pkg/core.py
++++ b/pkg/core.py
+@@ -4,7 +4,7 @@ import os
+ 
+ 
+ def add(a, b):
+-    return a + b
++    return b + a
+ 
+ 
+ def clamp(value, low, high):

@@ -1,0 +1,26 @@
+diff --git a/pkg/core.py b/pkg/core.py
+index 8ad6c1e..5032048 100644
+--- a/pkg/core.py
++++ b/pkg/core.py
+@@ -4,7 +4,7 @@ import os
+ 
+ 
+ def add(a, b):
+-    return a + b
++    return b + a
+ 
+ 
+ def clamp(value, low, high):
+diff --git a/pkg/util.py b/pkg/util.py
+index d46cfdd..060f1e1 100644
+--- a/pkg/util.py
++++ b/pkg/util.py
+@@ -5,7 +5,7 @@ import subprocess
+ 
+ 
+ def slug(text):
+-    return text.strip().lower().replace(" ", "-")
++    return text.strip(" ").lower().replace(" ", "-")
+ 
+ 
+ def run(command):

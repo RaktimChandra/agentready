@@ -1,0 +1,13 @@
+diff --git a/pkg/core.py b/pkg/core.py
+index 8ad6c1e..5032048 100644
+--- a/pkg/core.py
++++ b/pkg/core.py
+@@ -4,7 +4,7 @@ import os
+ 
+ 
+ def add(a, b):
+-    return a + b
++    return b + a
+ 
+ 
+ def clamp(value, low, high):

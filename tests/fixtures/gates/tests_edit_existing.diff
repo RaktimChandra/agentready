@@ -1,0 +1,15 @@
+diff --git a/tests/test_core.py b/tests/test_core.py
+index ff4fd20..0a32b87 100644
+--- a/tests/test_core.py
++++ b/tests/test_core.py
+@@ -7,6 +7,10 @@ def test_add():
+     assert add(1, 2) == 3
+ 
+ 
++def test_add_negative():
++    assert add(-1, -2) == -3
++
++
+ def test_clamp():
+     assert clamp(5, 0, 3) == 3
+     assert clamp(-1, 0, 3) == 0

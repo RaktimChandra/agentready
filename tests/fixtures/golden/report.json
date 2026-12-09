@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "verdict": "block",
+  "score": 0.0,
+  "gates": [
+    {
+      "gate": "AR-APPLY",
+      "status": "pass",
+      "findings": [],
+      "metrics": {
+        "hunks": 4.0,
+        "rejected_hunks": 0.0
+      }
+    },
+    {
+      "gate": "AR-SYNTAX",
+      "status": "pass",
+      "findings": [],
+      "metrics": {
+        "files_checked": 4.0
+      }
+    },
+    {
+      "gate": "AR-SCRATCH",
+      "status": "fail",
+      "findings": [
+        {
+          "gate": "AR-SCRATCH",
+          "severity": "block",
+          "message": "adds scratch file (matches reproduce*.py)",
+          "path": "reproduce_issue.py",
+          "line": null,
+          "rule": null
+        }
+      ],
+      "metrics": {
+        "scratch_files": 1.0
+      }
+    },
+    {
+      "gate": "AR-TESTS",
+      "status": "fail",
+      "findings": [
+        {
+          "gate": "AR-TESTS",
+          "severity": "warn",
+          "message": "edits an existing test file",
+          "path": "tests/test_core.py",
+          "line": null,
+          "rule": null
+        },
+        {
+          "gate": "AR-TESTS",
+          "severity": "block",
+          "message": "weakens `assert store.path('x') == '/tmp/x'` to `assert store.path('x')` in test_store_path",
+          "path": "tests/test_core.py",
+          "line": 17,
+          "rule": null
+        },
+        {
+          "gate": "AR-TESTS",
+          "severity": "block",
+          "message": "weakens `pytest.raises(TypeError)` to `pytest.raises(Exception)` in test_add_rejects_none",
+          "path": "tests/test_core.py",
+          "line": 21,
+          "rule": null
+        }
+      ],
+      "metrics": {
+        "test_files_touched": 1.0,
+        "assertions_removed": 2.0
+      }
+    },
+    {
+      "gate": "AR-DEBUG",
+      "status": "pass",
+      "findings": [],
+      "metrics": {
+        "debug_statements": 0.0
+      }
+    },
+    {
+      "gate": "AR-LINT",
+      "status": "pass",
+      "findings": [],
+      "metrics": {
+        "new_correctness": 0.0,
+        "new_style": 0.0
+      }
+    },
+    {
+      "gate": "AR-SECURITY",
+      "status": "fail",
+      "findings": [
+        {
+          "gate": "AR-SECURITY",
+          "severity": "block",
+          "message": "S602 `subprocess` call with `shell=True` identified, security issue",
+          "path": "pkg/util.py",
+          "line": 12,
+          "rule": "S602"
+        }
+      ],
+      "metrics": {
+        "new_security": 1.0
+      }
+    },
+    {
+      "gate": "AR-COMPLEXITY",
+      "status": "pass",
+      "findings": [],
+      "metrics": {
+        "cc_delta_max": 0.0,
+        "cc_delta_sum": 0.0,
+        "mi_delta": 0.0
+      }
+    },
+    {
+      "gate": "AR-SCOPE",
+      "status": "pass",
+      "findings": [],
+      "metrics": {
+        "extra_files": 0.0,
+        "files_touched": 3.0
+      }
+    },
+    {
+      "gate": "AR-CHURN",
+      "status": "pass",
+      "findings": [],
+      "metrics": {
+        "churn": 7.0,
+        "churn_ratio": 0.0
+      }
+    },
+    {
+      "gate": "AR-STYLE",
+      "status": "pass",
+      "findings": [],
+      "metrics": {
+        "new_style": 0.0,
+        "commented_code": 0.0,
+        "todo_markers": 0.0
+      }
+    },
+    {
+      "gate": "AR-API",
+      "status": "pass",
+      "findings": [],
+      "metrics": {
+        "public_api_changes": 0.0
+      }
+    }
+  ],
+  "stats": {
+    "files": 4.0,
+    "python_files": 4.0,
+    "test_files": 1.0,
+    "hunks": 4.0,
+    "added": 7.0,
+    "removed": 4.0,
+    "churn": 11.0,
+    "source_churn": 7.0
+  },
+  "meta": {
+    "policy": "default",
+    "instance_id": "golden-1"
+  }
+}
