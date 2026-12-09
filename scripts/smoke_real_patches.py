@@ -82,7 +82,8 @@ class Tally:
         )
         for gate in dict.fromkeys(gate for gate, _ in self.outcomes):
             counts = {s: self.outcomes[gate, s] for s in ("pass", "warn", "fail", "skip")}
-            print(f"  {gate:14} {counts}")
+            flagged = (counts["warn"] + counts["fail"]) / total
+            print(f"  {gate:14} {counts}  flagged {flagged:.1%}")
         for message, count in self.skips.most_common():
             print(f"skip x{count}: {message}")
         reasons = Counter(m.split(" ", 1)[1] for _, _, ms_ in self.unapplied for m in ms_)
@@ -102,11 +103,12 @@ def run(
         instance = instances[instance_id]
         repo = repos / (instance["repo"].replace("/", "_") + ".git")
         base = instance["base_commit"]
-        # Agent patches carry index hashes of their own base; the gold patch is relative to the
-        # reconstructed base commit, so it reads from that tree.
+        # Agent patches carry index hashes of the benchmark's base; the gold patch applies to the
+        # upstream commit it was merged onto, so it reads from that tree.
+        gold_base = instance.get("gold_base") or base
         with (
             BlobProvider(repo, GitTreeProvider(repo, base)) as provider,
-            GitTreeProvider(repo, base) as gold_provider,
+            GitTreeProvider(repo, gold_base) as gold_provider,
         ):
             for submission, row in rows:
                 started = time.perf_counter()
@@ -121,6 +123,20 @@ def run(
     return tally
 
 
+def run_gold(instances: dict[str, dict[str, Any]], repos: Path, policy: Policy) -> Tally:
+    """Score every gold patch on its own base, without a reference, as the study does."""
+    tally = Tally()
+    for instance_id, instance in instances.items():
+        if not instance.get("gold_patch"):
+            continue
+        repo = repos / (instance["repo"].replace("/", "_") + ".git")
+        with GitTreeProvider(repo, instance.get("gold_base") or instance["base_commit"]) as tree:
+            started = time.perf_counter()
+            report = check(instance["gold_patch"], tree, policy=policy)
+            tally.add("gold", instance_id, report, time.perf_counter() - started)
+    return tally
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--preds", type=Path, default=ROOT / "data/raw/preds")
@@ -131,11 +147,15 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--policy", default="default")
     parser.add_argument("--show", type=int, default=0, help="print N non-applying patches")
+    parser.add_argument("--gold", action="store_true", help="score the gold patches instead")
     args = parser.parse_args()
 
     instances = {
         row["instance_id"]: row for row in map(json.loads, args.instances.read_text().splitlines())
     }
+    if args.gold:
+        run_gold(instances, args.repos, Policy.load(args.policy)).print(args.show)
+        return
     all_files = sorted(args.preds.iterdir())
     step = max(1, len(all_files) // args.files)
     predictions = sample(all_files[::step][: args.files], args.per_file, args.seed)
