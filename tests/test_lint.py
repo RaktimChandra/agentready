@@ -3,9 +3,10 @@ from typing import Any
 
 import pytest
 
+from agentready.context import build_context
 from agentready.lint import LintFinding, correctness, matches, new_findings, style
 from agentready.models import Policy
-from tests.support import context
+from tests.support import MemoryProvider, audit_context, context
 
 
 @pytest.mark.parametrize(
@@ -75,3 +76,30 @@ def test_more_specific_selectors_decide_the_family() -> None:
     ]
     assert [f.rule for f in correctness(found, policy)] == ["F821", "E902"]
     assert [f.rule for f in style(found, policy)] == ["F401", "E711"]
+
+
+@pytest.mark.parametrize(
+    ("case", "rule"),
+    [
+        # django__django-15851: the existing Popen(..., shell=True) in version.py was re-indented.
+        ("s602_reindented", "S602"),
+        # django__django-13089 (gold): an existing DELETE FROM %s query was re-wrapped.
+        ("s608_rewrapped", "S608"),
+        # django__django-11276 (gold): the import block's first line changed.
+        ("i001_first_line", "I001"),
+    ],
+)
+def test_editing_an_already_offending_line_is_not_new(case: str, rule: str) -> None:
+    found = new_findings(audit_context(case), Policy.load())
+    assert rule not in {f.rule for f in found}
+
+
+def test_a_count_increase_is_attributed_to_added_lines() -> None:
+    pre = "import os\nos.system('a')\n"
+    post = "import os\nos.system('a')\nx = 1\nos.system('b')\n"
+    text = "--- a/m.py\n+++ b/m.py\n@@ -1,2 +1,4 @@\n import os\n os.system('a')\n+x = 1\n"
+    text += "+os.system('b')\n"
+    ctx = build_context(text, MemoryProvider({"m.py": pre.encode()}))
+    assert ctx.files[0].post == post
+    (finding,) = [f for f in new_findings(ctx, Policy.load()) if f.rule == "S605"]
+    assert finding.line == 4
