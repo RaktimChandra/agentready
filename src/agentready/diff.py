@@ -34,6 +34,7 @@ _EXTENDED_HEADERS = (
 )
 _INDEX_LINE = re.compile(r"^index ([0-9a-f]+)\.\.([0-9a-f]+)")
 _GIT_HEADER_PATHS = re.compile(r"^diff --git a/(.+?) b/(.+)$")
+_MAX_STRIPPED_CONTEXT = 3
 _PLAIN_HEADER_PATH = re.compile(r"^(?:---|\+\+\+) (?:[ab]/)?([^\t\n]+)")
 
 
@@ -88,8 +89,11 @@ def parse_patch(text: str) -> list[FilePatch]:
     starts = _section_starts(lines)
     if not starts:
         return []
-    bounds = zip(starts, [*starts[1:], len(lines)], strict=True)
-    return [file for start, end in bounds for file in _parse_section(lines[start:end])]
+    ends = [*starts[1:], len(lines)]
+    files = []
+    for start, end in zip(starts, ends, strict=True):
+        files += _parse_section(lines[start:end], is_last=end == len(lines))
+    return files
 
 
 def _split_lines(text: str) -> list[str]:
@@ -127,14 +131,33 @@ def _follows_git_header(lines: Sequence[str], i: int) -> bool:
     return j >= 0 and lines[j].startswith("diff --git ")
 
 
-def _parse_section(lines: list[str]) -> list[FilePatch]:
+def _parse_section(lines: list[str], *, is_last: bool) -> list[FilePatch]:
     try:
         patch_set = PatchSet(lines)
     except UnidiffParseError as exc:
-        return [_unparseable(lines, str(exc))]
+        repaired = _restore_stripped_context(lines) if is_last else None
+        if repaired is None:
+            return [_unparseable(lines, str(exc))]
+        patch_set = repaired
     # unidiff stops the header at "GIT binary patch", so the payload marker is found here.
     binary_payload = "GIT binary patch\n" in lines
     return [_convert(patched, binary_payload) for patched in patch_set]
+
+
+def _restore_stripped_context(lines: list[str]) -> PatchSet | None:
+    """Re-parse a patch whose final hunk lost trailing blank context lines.
+
+    Prediction files often store `patch.strip()`, which deletes the last hunk's trailing blank
+    context lines (a lone space each). GNU `patch` accepts such hunks, and so does the SWE-bench
+    harness through it; restoring the blank lines makes the counts add up again. Only the end of
+    the whole patch is repaired: a short hunk anywhere else is genuinely malformed.
+    """
+    for missing in range(1, _MAX_STRIPPED_CONTEXT + 1):
+        try:
+            return PatchSet([*lines, *[" \n"] * missing])
+        except UnidiffParseError:
+            continue
+    return None
 
 
 def _unparseable(lines: list[str], reason: str) -> FilePatch:

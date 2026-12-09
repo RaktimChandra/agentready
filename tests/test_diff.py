@@ -63,6 +63,16 @@ class TestParse:
         assert broken.error is not None and "malformed" in broken.error
         assert fine.path == "pkg/util.py" and fine.error is None
 
+    def test_stripped_trailing_context_is_restored_at_the_end_only(self) -> None:
+        short = "--- a/f.py\n+++ b/f.py\n@@ -1,4 +1,4 @@\n a\n-b\n+c\n"
+        restored = only(short).hunks[0]
+        assert restored.lines[-2:] == ((" ", ""), (" ", ""))
+        assert apply_file("a\nb\n\n\nz\n", only(short)).text == "a\nc\n\n\nz\n"
+        followed = short + "--- a/g.py\n+++ b/g.py\n@@ -1 +1 @@\n-x\n+y\n"
+        assert [f.error is not None for f in parse_patch(followed)] == [True, False]
+        far_too_short = "--- a/f.py\n+++ b/f.py\n@@ -1,9 +1,9 @@\n a\n-b\n+c\n"
+        assert only(far_too_short).error is not None
+
     def test_plain_diff_with_header_lookalikes_inside_a_hunk(self) -> None:
         one, two = parse_patch(fixture("plain_multi.diff"))
         assert (one.path, two.path) == ("one.py", "two.py")
