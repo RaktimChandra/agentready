@@ -117,9 +117,10 @@ def export(
             sensitivity.append(
                 {
                     "policy": name,
-                    "mrr": f["headline"]["mrr"]["value"],
-                    "ready_given_resolved": f["headline"]["ready_given_resolved"]["value"],
-                    "kendall_tau": f["headline"]["kendall_tau"]["value"],
+                    "mrr": f["headline"]["mrr"],
+                    "ready_given_resolved": f["headline"]["ready_given_resolved"],
+                    "kendall_tau": f["headline"]["kendall_tau"],
+                    "n_instances": f["study"]["n_instances"],
                 }
             )
     scores = pd.read_parquet(work / f"scores-{policy}.parquet")
@@ -133,7 +134,7 @@ def export(
     }
     ids = set(instances)
     patches = {(p.submission, p.instance_id): p.patch for p in corpus.load_predictions(raw, ids)}
-    names = {s.id: s.name for s in corpus.load_submissions(raw)}
+    names = a.display_names(corpus.load_submissions(raw))
     e.export(
         findings,
         sensitivity,

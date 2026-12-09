@@ -63,6 +63,7 @@ def analyse(scores: pd.DataFrame, subs: list[corpus.Submission], policy: str) ->
     r_res, r_mrr = stats.ranks(res), stats.ranks(mrr)
 
     resolved_rows = agents[agents["resolved"]]
+    names = display_names(subs)
     board = []
     for i, sub in enumerate(m.submissions):
         rows = resolved_rows[resolved_rows["submission"] == sub]
@@ -71,7 +72,7 @@ def analyse(scores: pd.DataFrame, subs: list[corpus.Submission], policy: str) ->
         board.append(
             {
                 "id": sub,
-                "name": s.name,
+                "name": names[sub],
                 "org": s.org,
                 "date": s.date,
                 "kind": s.kind,
@@ -162,6 +163,7 @@ def analyse(scores: pd.DataFrame, subs: list[corpus.Submission], policy: str) ->
                 "ready_given_resolved": float((rr["verdict"] == "ready").mean())
                 if len(rr)
                 else 0.0,
+                "ready_given_resolved_ci": _instance_ci(rr),
                 "gold_ready_rate": float((gold_r["verdict"] == "ready").mean()),
                 "gate_fail_rates": {
                     g: float(gate_failed(rr, g).mean()) if len(rr) else 0.0 for g in GATES
@@ -231,6 +233,42 @@ def analyse(scores: pd.DataFrame, subs: list[corpus.Submission], policy: str) ->
         "gates": gate_rows,
         "repos": by_repo,
     }
+
+
+def display_names(subs: list[corpus.Submission]) -> dict[str, str]:
+    """Leaderboard names, disambiguated by submission date where two share a name."""
+    by_name: dict[str, list[corpus.Submission]] = {}
+    for s in subs:
+        by_name.setdefault(s.name, []).append(s)
+    names: dict[str, str] = {}
+    for name, group in by_name.items():
+        if len(group) == 1:
+            names[group[0].id] = name
+            continue
+        months = {s.date[:7] for s in group}
+        for k, s in enumerate(sorted(group, key=lambda g: g.id), 1):
+            if len(months) == len(group):
+                tag = s.date[:7]
+            elif len({g.date for g in group}) == len(group):
+                tag = s.date
+            else:
+                tag = f"run {k}"
+            names[s.id] = f"{name} ({tag})"
+    return names
+
+
+def _instance_ci(resolved: pd.DataFrame, n_boot: int = 2000) -> list[float]:
+    """95 % CI of P(ready | resolved), resampling the instances these rows belong to."""
+    if resolved.empty:
+        return [0.0, 0.0]
+    per = resolved.groupby("instance_id")["verdict"].agg(
+        ready=lambda v: int((v == "ready").sum()), n="size"
+    )
+    ready, n = per["ready"].to_numpy(), per["n"].to_numpy()
+    idx = np.random.default_rng(stats.SEED).integers(0, len(per), size=(n_boot, len(per)))
+    boots = ready[idx].sum(axis=1) / n[idx].sum(axis=1)
+    lo, hi = np.percentile(boots, [2.5, 97.5])
+    return [float(lo), float(hi)]
 
 
 def _by_period(resolved: pd.DataFrame) -> list[dict[str, Any]]:
