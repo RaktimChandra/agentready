@@ -64,3 +64,7 @@ addopts = "-q"
 strict = true
 packages = ["agentready"]
 exclude = ["src/agentready/study/"]
+
+[[tool.mypy.overrides]]
+module = ["radon.*", "ruff.*"]
+ignore_missing_imports = true

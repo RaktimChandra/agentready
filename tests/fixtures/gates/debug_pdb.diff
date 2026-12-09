@@ -1,0 +1,12 @@
+diff --git a/pkg/util.py b/pkg/util.py
+index d46cfdd..c1d83c7 100644
+--- a/pkg/util.py
++++ b/pkg/util.py
+@@ -9,4 +9,7 @@ def slug(text):
+ 
+ 
+ def run(command):
++    import pdb
++
++    pdb.set_trace()
+     return subprocess.run(command, check=True)

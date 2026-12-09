@@ -1,0 +1,23 @@
+diff --git a/pkg/_internal.py b/pkg/_internal.py
+index 045cf95..ac553c7 100644
+--- a/pkg/_internal.py
++++ b/pkg/_internal.py
+@@ -1,5 +1,5 @@
+ """Implementation details; not part of the public API."""
+ 
+ 
+-def normalise(value):
+-    return value.strip()
++def normalise(value, chars):
++    return value.strip(chars)
+diff --git a/pkg/core.py b/pkg/core.py
+index 8ad6c1e..e101ce1 100644
+--- a/pkg/core.py
++++ b/pkg/core.py
+@@ -22,5 +22,5 @@ class Store:
+     def path(self, name):
+         return os.path.join(self.root, name)
+ 
+-    def _cache_key(self, name):
++    def _cache_key(self, name, salt):
+         return name.lower()

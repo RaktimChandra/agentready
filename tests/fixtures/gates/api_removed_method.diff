@@ -1,0 +1,13 @@
+diff --git a/pkg/core.py b/pkg/core.py
+index 8ad6c1e..e1f2a8e 100644
+--- a/pkg/core.py
++++ b/pkg/core.py
+@@ -19,8 +19,5 @@ class Store:
+     def __init__(self, root):
+         self.root = root
+ 
+-    def path(self, name):
+-        return os.path.join(self.root, name)
+-
+     def _cache_key(self, name):
+         return name.lower()
