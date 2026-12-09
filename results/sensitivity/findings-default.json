@@ -1,0 +1,4223 @@
+{
+ "policy": "default",
+ "study": {
+  "n_submissions": 76,
+  "n_instances": 150,
+  "n_patches": 11400,
+  "n_patches_nonempty": 11158,
+  "n_resolved_patches": 4909,
+  "n_repos": 11,
+  "date_first": "2023-10-10",
+  "date_last": "2025-05-22",
+  "bootstrap_resamples": 10000,
+  "ci_level": 0.95,
+  "gold_threshold": 0.05,
+  "n_verified_instances": 145,
+  "median_ms_per_patch": 44.952270999829125
+ },
+ "headline": {
+  "resolved_rate": {
+   "value": 0.430614,
+   "ci": [
+    0.380086,
+    0.480623
+   ]
+  },
+  "mrr": {
+   "value": 0.249386,
+   "ci": [
+    0.212537,
+    0.28711
+   ]
+  },
+  "ready_given_resolved": {
+   "value": 0.57914,
+   "ci": [
+    0.541065,
+    0.612847
+   ]
+  },
+  "ready_given_resolved_verified_only": 0.5796311818943839,
+  "ready_given_resolved_abs": 0.650234263597474,
+  "block_given_resolved": 0.20513342839682217,
+  "not_blocked_given_resolved": 0.7948665716031779,
+  "ready_given_resolved_excl_scratch": 0.6901609289060908,
+  "review_given_resolved": 0.2157262171521695,
+  "gold_ready_rate": {
+   "value": 0.94,
+   "ci": [
+    0.9,
+    0.973333
+   ]
+  },
+  "kendall_tau": {
+   "value": 0.355651,
+   "ci": [
+    0.318189,
+    0.387539
+   ]
+  },
+  "n_rank_changes": 75,
+  "median_abs_rank_shift": 13.5,
+  "max_abs_rank_shift": 67
+ },
+ "top": {
+  "by_resolved": {
+   "id": "20250415_openhands",
+   "name": "OpenHands",
+   "value": 0.72
+  },
+  "by_mrr": {
+   "id": "20250516_cortexa_o3",
+   "name": "Nemotron-CORTEXA (2025-05)",
+   "value": 0.6333333333333333
+  },
+  "largest_rise": {
+   "id": "20241028_agentless-1.5_gpt4o",
+   "name": "Agentless-1.5 + GPT 4o (2024-05-13)",
+   "rank_resolved": 46,
+   "rank_mrr": 21
+  },
+  "largest_fall": {
+   "id": "20250117_wandb_programmer_o1_crosscheck5",
+   "name": "W&B Programmer O1 crosscheck5",
+   "rank_resolved": 3,
+   "rank_mrr": 70
+  }
+ },
+ "trend": {
+  "agent_vs_rag": {
+   "value": 0.6863632952407922,
+   "ci": [
+    0.22792443899738182,
+    2.0668892512189547
+   ]
+  },
+  "odds_ratio_per_year": 0.3554174365486324,
+  "or_lo": 0.27358243101996066,
+  "or_hi": 0.46173123665819266,
+  "p": 9.34299762150035e-15,
+  "n": 4909.0
+ },
+ "by_period": [
+  {
+   "period": "2023H2",
+   "n_submissions": 3,
+   "n_resolved": 10,
+   "ready_given_resolved": 0.7,
+   "scratch_rate": 0.0
+  },
+  {
+   "period": "2024H1",
+   "n_submissions": 9,
+   "n_resolved": 329,
+   "ready_given_resolved": 0.8237082066869301,
+   "scratch_rate": 0.04559270516717325
+  },
+  {
+   "period": "2024H2",
+   "n_submissions": 41,
+   "n_resolved": 2622,
+   "ready_given_resolved": 0.6079328756674295,
+   "scratch_rate": 0.19107551487414187
+  },
+  {
+   "period": "2025H1",
+   "n_submissions": 22,
+   "n_resolved": 1948,
+   "ready_given_resolved": 0.4984599589322382,
+   "scratch_rate": 0.22176591375770022
+  }
+ ],
+ "contrasts": [
+  {
+   "metric": "churn",
+   "label": "Changed non-test lines",
+   "agent_median": 10.0,
+   "gold_median": 8.0,
+   "p_value": 0.1051240867896273,
+   "effect_r": 0.14665586985382664,
+   "n": 122
+  },
+  {
+   "metric": "cc_delta",
+   "label": "Cyclomatic-complexity change",
+   "agent_median": 1.0,
+   "gold_median": 0.0,
+   "p_value": 0.000987632765467113,
+   "effect_r": 0.4354694851753042,
+   "n": 56
+  }
+ ],
+ "leaderboard": [
+  {
+   "id": "20231010_rag_claude2",
+   "name": "RAG + Claude 2",
+   "org": "",
+   "date": "2023-10-10",
+   "kind": "rag",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 7,
+   "n_ready_resolved": 5,
+   "resolved": 0.04666666666666667,
+   "resolved_ci": [
+    0.013333333333333334,
+    0.08
+   ],
+   "mrr": 0.03333333333333333,
+   "mrr_ci": [
+    0.006666666666666667,
+    0.06666666666666667
+   ],
+   "ready_given_resolved": 0.7142857142857143,
+   "ready_given_resolved_ci": [
+    0.3333333333333333,
+    1.0
+   ],
+   "rank_resolved": 72,
+   "rank_mrr": 63,
+   "verdicts_resolved": {
+    "ready": 0.7142857142857143,
+    "review": 0.2857142857142857,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.0,
+    "AR-CHURN": 0.0,
+    "AR-STYLE": 0.2857142857142857,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20231010_rag_gpt35",
+   "name": "RAG + ChatGPT 3.5",
+   "org": "SWE-agent",
+   "date": "2023-10-10",
+   "kind": "rag",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 0,
+   "n_ready_resolved": 0,
+   "resolved": 0.0,
+   "resolved_ci": [
+    0.0,
+    0.0
+   ],
+   "mrr": 0.0,
+   "mrr_ci": [
+    0.0,
+    0.0
+   ],
+   "ready_given_resolved": 0.0,
+   "ready_given_resolved_ci": [
+    0.0,
+    0.0
+   ],
+   "rank_resolved": 76,
+   "rank_mrr": 70,
+   "verdicts_resolved": {
+    "ready": 0.0,
+    "review": 0.0,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.0,
+    "AR-CHURN": 0.0,
+    "AR-STYLE": 0.0,
+    "AR-API": 0.0
+   },
+   "median_score": 0.0
+  },
+  {
+   "id": "20231010_rag_swellama13b",
+   "name": "RAG + SWE-Llama 13B",
+   "org": "SWE-agent",
+   "date": "2023-10-10",
+   "kind": "rag",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 1,
+   "n_ready_resolved": 1,
+   "resolved": 0.006666666666666667,
+   "resolved_ci": [
+    0.0,
+    0.02
+   ],
+   "mrr": 0.006666666666666667,
+   "mrr_ci": [
+    0.0,
+    0.02
+   ],
+   "ready_given_resolved": 1.0,
+   "ready_given_resolved_ci": [
+    0.0,
+    1.0
+   ],
+   "rank_resolved": 75,
+   "rank_mrr": 68,
+   "verdicts_resolved": {
+    "ready": 1.0,
+    "review": 0.0,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.0,
+    "AR-CHURN": 0.0,
+    "AR-STYLE": 0.0,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20231010_rag_swellama7b",
+   "name": "RAG + SWE-Llama 7B",
+   "org": "SWE-agent",
+   "date": "2023-10-10",
+   "kind": "rag",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 2,
+   "n_ready_resolved": 1,
+   "resolved": 0.013333333333333334,
+   "resolved_ci": [
+    0.0,
+    0.03333333333333333
+   ],
+   "mrr": 0.006666666666666667,
+   "mrr_ci": [
+    0.0,
+    0.02
+   ],
+   "ready_given_resolved": 0.5,
+   "ready_given_resolved_ci": [
+    0.0,
+    1.0
+   ],
+   "rank_resolved": 74,
+   "rank_mrr": 68,
+   "verdicts_resolved": {
+    "ready": 0.5,
+    "review": 0.0,
+    "block": 0.5
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.5,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.5,
+    "AR-CHURN": 0.0,
+    "AR-STYLE": 0.0,
+    "AR-API": 0.0
+   },
+   "median_score": 80.0
+  },
+  {
+   "id": "20240402_rag_claude3opus",
+   "name": "RAG + Claude 3 Opus",
+   "org": "",
+   "date": "2024-04-02",
+   "kind": "rag",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 12,
+   "n_ready_resolved": 11,
+   "resolved": 0.08,
+   "resolved_ci": [
+    0.04,
+    0.12666666666666668
+   ],
+   "mrr": 0.07333333333333333,
+   "mrr_ci": [
+    0.03333333333333333,
+    0.12
+   ],
+   "ready_given_resolved": 0.9166666666666666,
+   "ready_given_resolved_ci": [
+    0.7142857142857143,
+    1.0
+   ],
+   "rank_resolved": 71,
+   "rank_mrr": 62,
+   "verdicts_resolved": {
+    "ready": 0.9166666666666666,
+    "review": 0.08333333333333333,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.0,
+    "AR-CHURN": 0.0,
+    "AR-STYLE": 0.08333333333333333,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20240402_rag_gpt4",
+   "name": "RAG + GPT 4 (1106)",
+   "org": "",
+   "date": "2024-04-02",
+   "kind": "rag",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 4,
+   "n_ready_resolved": 4,
+   "resolved": 0.02666666666666667,
+   "resolved_ci": [
+    0.006666666666666667,
+    0.05333333333333334
+   ],
+   "mrr": 0.02666666666666667,
+   "mrr_ci": [
+    0.006666666666666667,
+    0.05333333333333334
+   ],
+   "ready_given_resolved": 1.0,
+   "ready_given_resolved_ci": [
+    1.0,
+    1.0
+   ],
+   "rank_resolved": 73,
+   "rank_mrr": 64,
+   "verdicts_resolved": {
+    "ready": 1.0,
+    "review": 0.0,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.0,
+    "AR-CHURN": 0.0,
+    "AR-STYLE": 0.0,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20240402_sweagent_claude3opus",
+   "name": "SWE-agent + Claude 3 Opus",
+   "org": "SWE-agent",
+   "date": "2024-04-02",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 24,
+   "n_ready_resolved": 15,
+   "resolved": 0.16,
+   "resolved_ci": [
+    0.10666666666666667,
+    0.22
+   ],
+   "mrr": 0.1,
+   "mrr_ci": [
+    0.05333333333333334,
+    0.14666666666666667
+   ],
+   "ready_given_resolved": 0.625,
+   "ready_given_resolved_ci": [
+    0.4230769230769231,
+    0.8181818181818182
+   ],
+   "rank_resolved": 69,
+   "rank_mrr": 58,
+   "verdicts_resolved": {
+    "ready": 0.625,
+    "review": 0.041666666666666664,
+    "block": 0.3333333333333333
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.3333333333333333,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.0,
+    "AR-CHURN": 0.0,
+    "AR-STYLE": 0.125,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20240402_sweagent_gpt4",
+   "name": "SWE-agent + GPT 4 (1106)",
+   "org": "SWE-agent",
+   "date": "2024-04-02",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 35,
+   "n_ready_resolved": 27,
+   "resolved": 0.23333333333333334,
+   "resolved_ci": [
+    0.16666666666666666,
+    0.30666666666666664
+   ],
+   "mrr": 0.18,
+   "mrr_ci": [
+    0.12,
+    0.24666666666666667
+   ],
+   "ready_given_resolved": 0.7714285714285715,
+   "ready_given_resolved_ci": [
+    0.6206896551724138,
+    0.9032258064516129
+   ],
+   "rank_resolved": 67,
+   "rank_mrr": 51,
+   "verdicts_resolved": {
+    "ready": 0.7714285714285715,
+    "review": 0.02857142857142857,
+    "block": 0.2
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.2,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.05714285714285714,
+    "AR-CHURN": 0.0,
+    "AR-STYLE": 0.0,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20240509_amazon-q-developer-agent-20240430-dev",
+   "name": "Amazon Q Developer Agent (v20240430-dev)",
+   "org": "AWS",
+   "date": "2024-05-09",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 43,
+   "n_ready_resolved": 36,
+   "resolved": 0.2866666666666667,
+   "resolved_ci": [
+    0.21333333333333335,
+    0.36
+   ],
+   "mrr": 0.24,
+   "mrr_ci": [
+    0.17333333333333334,
+    0.30666666666666664
+   ],
+   "ready_given_resolved": 0.8372093023255814,
+   "ready_given_resolved_ci": [
+    0.72,
+    0.9411764705882353
+   ],
+   "rank_resolved": 58,
+   "rank_mrr": 40,
+   "verdicts_resolved": {
+    "ready": 0.8372093023255814,
+    "review": 0.16279069767441862,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.06976744186046512,
+    "AR-CHURN": 0.023255813953488372,
+    "AR-STYLE": 0.06976744186046512,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20240612_MASAI_gpt4o",
+   "name": "MASAI + GPT 4o (2024-06-12)",
+   "org": "",
+   "date": "2024-06-12",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 50,
+   "n_ready_resolved": 46,
+   "resolved": 0.3333333333333333,
+   "resolved_ci": [
+    0.26,
+    0.41333333333333333
+   ],
+   "mrr": 0.30666666666666664,
+   "mrr_ci": [
+    0.23333333333333334,
+    0.38
+   ],
+   "ready_given_resolved": 0.92,
+   "ready_given_resolved_ci": [
+    0.8367346938775511,
+    0.9818181818181818
+   ],
+   "rank_resolved": 54,
+   "rank_mrr": 31,
+   "verdicts_resolved": {
+    "ready": 0.92,
+    "review": 0.06,
+    "block": 0.02
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.02,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.06,
+    "AR-CHURN": 0.0,
+    "AR-STYLE": 0.02,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20240615_appmap-navie_gpt4o",
+   "name": "AppMap Navie + GPT 4o (2024-05-13)",
+   "org": "",
+   "date": "2024-06-15",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 42,
+   "n_ready_resolved": 30,
+   "resolved": 0.28,
+   "resolved_ci": [
+    0.20666666666666667,
+    0.35333333333333333
+   ],
+   "mrr": 0.2,
+   "mrr_ci": [
+    0.14,
+    0.26666666666666666
+   ],
+   "ready_given_resolved": 0.7142857142857143,
+   "ready_given_resolved_ci": [
+    0.5714285714285714,
+    0.8478260869565217
+   ],
+   "rank_resolved": 59,
+   "rank_mrr": 46,
+   "verdicts_resolved": {
+    "ready": 0.7142857142857143,
+    "review": 0.2619047619047619,
+    "block": 0.023809523809523808
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.023809523809523808,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.14285714285714285,
+    "AR-CHURN": 0.047619047619047616,
+    "AR-STYLE": 0.21428571428571427,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20240617_factory_code_droid",
+   "name": "Factory Code Droid",
+   "org": "",
+   "date": "2024-06-17",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 53,
+   "n_ready_resolved": 49,
+   "resolved": 0.35333333333333333,
+   "resolved_ci": [
+    0.28,
+    0.4266666666666667
+   ],
+   "mrr": 0.32666666666666666,
+   "mrr_ci": [
+    0.25333333333333335,
+    0.4
+   ],
+   "ready_given_resolved": 0.9245283018867925,
+   "ready_given_resolved_ci": [
+    0.8444444444444444,
+    0.9827586206896551
+   ],
+   "rank_resolved": 52,
+   "rank_mrr": 29,
+   "verdicts_resolved": {
+    "ready": 0.9245283018867925,
+    "review": 0.07547169811320754,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.03773584905660377,
+    "AR-SCOPE": 0.03773584905660377,
+    "AR-CHURN": 0.018867924528301886,
+    "AR-STYLE": 0.0,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20240628_autocoderover-v20240620",
+   "name": "AutoCodeRover (v20240620) + GPT 4o (2024-05-13)",
+   "org": "",
+   "date": "2024-06-28",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 66,
+   "n_ready_resolved": 53,
+   "resolved": 0.44,
+   "resolved_ci": [
+    0.36,
+    0.52
+   ],
+   "mrr": 0.35333333333333333,
+   "mrr_ci": [
+    0.28,
+    0.43333333333333335
+   ],
+   "ready_given_resolved": 0.803030303030303,
+   "ready_given_resolved_ci": [
+    0.7,
+    0.8947368421052632
+   ],
+   "rank_resolved": 41,
+   "rank_mrr": 25,
+   "verdicts_resolved": {
+    "ready": 0.803030303030303,
+    "review": 0.18181818181818182,
+    "block": 0.015151515151515152
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.015151515151515152,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.030303030303030304,
+    "AR-SCOPE": 0.07575757575757576,
+    "AR-CHURN": 0.0,
+    "AR-STYLE": 0.09090909090909091,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20240721_amazon-q-developer-agent-20240719-dev",
+   "name": "Amazon Q Developer Agent (v20240719-dev)",
+   "org": "AWS",
+   "date": "2024-07-21",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 56,
+   "n_ready_resolved": 45,
+   "resolved": 0.37333333333333335,
+   "resolved_ci": [
+    0.29333333333333333,
+    0.4533333333333333
+   ],
+   "mrr": 0.3,
+   "mrr_ci": [
+    0.22666666666666666,
+    0.37333333333333335
+   ],
+   "ready_given_resolved": 0.8035714285714286,
+   "ready_given_resolved_ci": [
+    0.6935483870967742,
+    0.9019607843137255
+   ],
+   "rank_resolved": 51,
+   "rank_mrr": 32,
+   "verdicts_resolved": {
+    "ready": 0.8035714285714286,
+    "review": 0.17857142857142858,
+    "block": 0.017857142857142856
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.017857142857142856,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.03571428571428571,
+    "AR-SCOPE": 0.07142857142857142,
+    "AR-CHURN": 0.05357142857142857,
+    "AR-STYLE": 0.05357142857142857,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20240728_sweagent_gpt4o",
+   "name": "SWE-agent + GPT 4o (2024-05-13)",
+   "org": "SWE-agent",
+   "date": "2024-07-28",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 37,
+   "n_ready_resolved": 20,
+   "resolved": 0.24666666666666667,
+   "resolved_ci": [
+    0.18,
+    0.32
+   ],
+   "mrr": 0.13333333333333333,
+   "mrr_ci": [
+    0.08,
+    0.1868333333333309
+   ],
+   "ready_given_resolved": 0.5405405405405406,
+   "ready_given_resolved_ci": [
+    0.37209302325581395,
+    0.7
+   ],
+   "rank_resolved": 65,
+   "rank_mrr": 55,
+   "verdicts_resolved": {
+    "ready": 0.5405405405405406,
+    "review": 0.10810810810810811,
+    "block": 0.35135135135135137
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.21621621621621623,
+    "AR-TESTS": 0.08108108108108109,
+    "AR-DEBUG": 0.05405405405405406,
+    "AR-LINT": 0.05405405405405406,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.02702702702702703,
+    "AR-SCOPE": 0.08108108108108109,
+    "AR-CHURN": 0.0,
+    "AR-STYLE": 0.13513513513513514,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20240820_epam-ai-run-gpt-4o",
+   "name": "EPAM AI/Run Developer Agent + GPT4o (2024-08)",
+   "org": "",
+   "date": "2024-08-20",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 37,
+   "n_ready_resolved": 27,
+   "resolved": 0.24666666666666667,
+   "resolved_ci": [
+    0.18,
+    0.32
+   ],
+   "mrr": 0.18,
+   "mrr_ci": [
+    0.12,
+    0.24
+   ],
+   "ready_given_resolved": 0.7297297297297297,
+   "ready_given_resolved_ci": [
+    0.5777777777777777,
+    0.8648648648648649
+   ],
+   "rank_resolved": 65,
+   "rank_mrr": 51,
+   "verdicts_resolved": {
+    "ready": 0.7297297297297297,
+    "review": 0.2702702702702703,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.10810810810810811,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.05405405405405406,
+    "AR-CHURN": 0.02702702702702703,
+    "AR-STYLE": 0.21621621621621623,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20240820_honeycomb",
+   "name": "Honeycomb",
+   "org": "",
+   "date": "2024-08-20",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 58,
+   "n_ready_resolved": 32,
+   "resolved": 0.38666666666666666,
+   "resolved_ci": [
+    0.31333333333333335,
+    0.4666666666666667
+   ],
+   "mrr": 0.21333333333333335,
+   "mrr_ci": [
+    0.15333333333333332,
+    0.28
+   ],
+   "ready_given_resolved": 0.5517241379310345,
+   "ready_given_resolved_ci": [
+    0.423728813559322,
+    0.6792452830188679
+   ],
+   "rank_resolved": 50,
+   "rank_mrr": 45,
+   "verdicts_resolved": {
+    "ready": 0.5517241379310345,
+    "review": 0.27586206896551724,
+    "block": 0.1724137931034483
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.05172413793103448,
+    "AR-TESTS": 0.13793103448275862,
+    "AR-DEBUG": 0.06896551724137931,
+    "AR-LINT": 0.08620689655172414,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.08620689655172414,
+    "AR-SCOPE": 0.1206896551724138,
+    "AR-CHURN": 0.15517241379310345,
+    "AR-STYLE": 0.1724137931034483,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20240824_gru",
+   "name": "Gru(2024-08-24)",
+   "org": "",
+   "date": "2024-08-24",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 68,
+   "n_ready_resolved": 57,
+   "resolved": 0.4533333333333333,
+   "resolved_ci": [
+    0.37333333333333335,
+    0.5333333333333333
+   ],
+   "mrr": 0.38,
+   "mrr_ci": [
+    0.30666666666666664,
+    0.46
+   ],
+   "ready_given_resolved": 0.8382352941176471,
+   "ready_given_resolved_ci": [
+    0.746031746031746,
+    0.9206349206349206
+   ],
+   "rank_resolved": 39,
+   "rank_mrr": 20,
+   "verdicts_resolved": {
+    "ready": 0.8382352941176471,
+    "review": 0.16176470588235295,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.014705882352941176,
+    "AR-SCOPE": 0.11764705882352941,
+    "AR-CHURN": 0.014705882352941176,
+    "AR-STYLE": 0.058823529411764705,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20240918_lingma-agent_lingma-swe-gpt-72b",
+   "name": "Lingma Agent + Lingma SWE-GPT 72b (v0918)",
+   "org": "Alibaba",
+   "date": "2024-09-18",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 41,
+   "n_ready_resolved": 29,
+   "resolved": 0.2733333333333333,
+   "resolved_ci": [
+    0.2,
+    0.3466666666666667
+   ],
+   "mrr": 0.19333333333333333,
+   "mrr_ci": [
+    0.13333333333333333,
+    0.26
+   ],
+   "ready_given_resolved": 0.7073170731707317,
+   "ready_given_resolved_ci": [
+    0.5641025641025641,
+    0.8431525735294115
+   ],
+   "rank_resolved": 61,
+   "rank_mrr": 48,
+   "verdicts_resolved": {
+    "ready": 0.7073170731707317,
+    "review": 0.21951219512195122,
+    "block": 0.07317073170731707
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.07317073170731707,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.024390243902439025,
+    "AR-SCOPE": 0.12195121951219512,
+    "AR-CHURN": 0.04878048780487805,
+    "AR-STYLE": 0.12195121951219512,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20240918_lingma-agent_lingma-swe-gpt-7b",
+   "name": "Lingma Agent + Lingma SWE-GPT 7b (v0918)",
+   "org": "Alibaba",
+   "date": "2024-09-18",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 18,
+   "n_ready_resolved": 13,
+   "resolved": 0.12,
+   "resolved_ci": [
+    0.07333333333333333,
+    0.17333333333333334
+   ],
+   "mrr": 0.08666666666666667,
+   "mrr_ci": [
+    0.04666666666666667,
+    0.13333333333333333
+   ],
+   "ready_given_resolved": 0.7222222222222222,
+   "ready_given_resolved_ci": [
+    0.5,
+    0.9230769230769231
+   ],
+   "rank_resolved": 70,
+   "rank_mrr": 60,
+   "verdicts_resolved": {
+    "ready": 0.7222222222222222,
+    "review": 0.2222222222222222,
+    "block": 0.05555555555555555
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.05555555555555555,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.05555555555555555,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.05555555555555555,
+    "AR-SCOPE": 0.05555555555555555,
+    "AR-CHURN": 0.16666666666666666,
+    "AR-STYLE": 0.16666666666666666,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20240920_solver",
+   "name": "Solver (2024-09-12) (2024-09-20)",
+   "org": "",
+   "date": "2024-09-20",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 62,
+   "n_ready_resolved": 44,
+   "resolved": 0.41333333333333333,
+   "resolved_ci": [
+    0.3333333333333333,
+    0.49333333333333335
+   ],
+   "mrr": 0.29333333333333333,
+   "mrr_ci": [
+    0.22,
+    0.36666666666666664
+   ],
+   "ready_given_resolved": 0.7096774193548387,
+   "ready_given_resolved_ci": [
+    0.5892857142857143,
+    0.819672131147541
+   ],
+   "rank_resolved": 48,
+   "rank_mrr": 33,
+   "verdicts_resolved": {
+    "ready": 0.7096774193548387,
+    "review": 0.20967741935483872,
+    "block": 0.08064516129032258
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.06451612903225806,
+    "AR-TESTS": 0.016129032258064516,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.016129032258064516,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.016129032258064516,
+    "AR-SCOPE": 0.12903225806451613,
+    "AR-CHURN": 0.03225806451612903,
+    "AR-STYLE": 0.12903225806451613,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20240924_solver",
+   "name": "Solver (2024-09-12) (2024-09-24)",
+   "org": "",
+   "date": "2024-09-24",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 69,
+   "n_ready_resolved": 39,
+   "resolved": 0.46,
+   "resolved_ci": [
+    0.38,
+    0.54
+   ],
+   "mrr": 0.26,
+   "mrr_ci": [
+    0.19333333333333333,
+    0.3333333333333333
+   ],
+   "ready_given_resolved": 0.5652173913043478,
+   "ready_given_resolved_ci": [
+    0.4461538461538462,
+    0.6774193548387096
+   ],
+   "rank_resolved": 35,
+   "rank_mrr": 37,
+   "verdicts_resolved": {
+    "ready": 0.5652173913043478,
+    "review": 0.2463768115942029,
+    "block": 0.18840579710144928
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.14492753623188406,
+    "AR-TESTS": 0.07246376811594203,
+    "AR-DEBUG": 0.014492753623188406,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.014492753623188406,
+    "AR-SCOPE": 0.08695652173913043,
+    "AR-CHURN": 0.057971014492753624,
+    "AR-STYLE": 0.17391304347826086,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241001_nfactorial",
+   "name": "nFactorial (2024-10-01)",
+   "org": "",
+   "date": "2024-10-01",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 38,
+   "n_ready_resolved": 34,
+   "resolved": 0.25333333333333335,
+   "resolved_ci": [
+    0.18666666666666668,
+    0.32666666666666666
+   ],
+   "mrr": 0.22666666666666666,
+   "mrr_ci": [
+    0.16,
+    0.29333333333333333
+   ],
+   "ready_given_resolved": 0.8947368421052632,
+   "ready_given_resolved_ci": [
+    0.7906976744186046,
+    0.9767441860465116
+   ],
+   "rank_resolved": 63,
+   "rank_mrr": 42,
+   "verdicts_resolved": {
+    "ready": 0.8947368421052632,
+    "review": 0.10526315789473684,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.10526315789473684,
+    "AR-CHURN": 0.0,
+    "AR-STYLE": 0.0,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241002_lingma-agent_lingma-swe-gpt-72b",
+   "name": "Lingma Agent + Lingma SWE-GPT 72b (v0925)",
+   "org": "Alibaba",
+   "date": "2024-10-02",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 41,
+   "n_ready_resolved": 33,
+   "resolved": 0.2733333333333333,
+   "resolved_ci": [
+    0.20666666666666667,
+    0.3466666666666667
+   ],
+   "mrr": 0.22,
+   "mrr_ci": [
+    0.15333333333333332,
+    0.2866666666666667
+   ],
+   "ready_given_resolved": 0.8048780487804879,
+   "ready_given_resolved_ci": [
+    0.6744186046511628,
+    0.918918918918919
+   ],
+   "rank_resolved": 61,
+   "rank_mrr": 43,
+   "verdicts_resolved": {
+    "ready": 0.8048780487804879,
+    "review": 0.1951219512195122,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.024390243902439025,
+    "AR-CHURN": 0.04878048780487805,
+    "AR-STYLE": 0.14634146341463414,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241002_lingma-agent_lingma-swe-gpt-7b",
+   "name": "Lingma Agent + Lingma SWE-GPT 7b (v0925)",
+   "org": "Alibaba",
+   "date": "2024-10-02",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 27,
+   "n_ready_resolved": 25,
+   "resolved": 0.18,
+   "resolved_ci": [
+    0.12,
+    0.24666666666666667
+   ],
+   "mrr": 0.16666666666666666,
+   "mrr_ci": [
+    0.11333333333333333,
+    0.22666666666666666
+   ],
+   "ready_given_resolved": 0.9259259259259259,
+   "ready_given_resolved_ci": [
+    0.8125,
+    1.0
+   ],
+   "rank_resolved": 68,
+   "rank_mrr": 53,
+   "verdicts_resolved": {
+    "ready": 0.9259259259259259,
+    "review": 0.07407407407407407,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.037037037037037035,
+    "AR-CHURN": 0.0,
+    "AR-STYLE": 0.037037037037037035,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241007_nfactorial",
+   "name": "nFactorial (2024-10-07)",
+   "org": "",
+   "date": "2024-10-07",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 47,
+   "n_ready_resolved": 20,
+   "resolved": 0.31333333333333335,
+   "resolved_ci": [
+    0.24,
+    0.38666666666666666
+   ],
+   "mrr": 0.13333333333333333,
+   "mrr_ci": [
+    0.08,
+    0.18666666666666668
+   ],
+   "ready_given_resolved": 0.425531914893617,
+   "ready_given_resolved_ci": [
+    0.2857142857142857,
+    0.5681818181818182
+   ],
+   "rank_resolved": 56,
+   "rank_mrr": 55,
+   "verdicts_resolved": {
+    "ready": 0.425531914893617,
+    "review": 0.574468085106383,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.0425531914893617,
+    "AR-CHURN": 0.0851063829787234,
+    "AR-STYLE": 0.5319148936170213,
+    "AR-API": 0.0
+   },
+   "median_score": 95.0
+  },
+  {
+   "id": "20241016_composio_swekit",
+   "name": "Composio SWEkit + Claude 3.5 Sonnet (2024-10-16)",
+   "org": "",
+   "date": "2024-10-16",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 64,
+   "n_ready_resolved": 41,
+   "resolved": 0.4266666666666667,
+   "resolved_ci": [
+    0.3466666666666667,
+    0.5066666666666667
+   ],
+   "mrr": 0.2733333333333333,
+   "mrr_ci": [
+    0.2,
+    0.3466666666666667
+   ],
+   "ready_given_resolved": 0.640625,
+   "ready_given_resolved_ci": [
+    0.5185019841269841,
+    0.7580645161290323
+   ],
+   "rank_resolved": 42,
+   "rank_mrr": 36,
+   "verdicts_resolved": {
+    "ready": 0.640625,
+    "review": 0.28125,
+    "block": 0.078125
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0625,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.03125,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.015625,
+    "AR-SCOPE": 0.125,
+    "AR-CHURN": 0.046875,
+    "AR-STYLE": 0.25,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241016_epam-ai-run-gpt-4o",
+   "name": "EPAM AI/Run Developer Agent + GPT4o (2024-10)",
+   "org": "",
+   "date": "2024-10-16",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 38,
+   "n_ready_resolved": 33,
+   "resolved": 0.25333333333333335,
+   "resolved_ci": [
+    0.18666666666666668,
+    0.32666666666666666
+   ],
+   "mrr": 0.22,
+   "mrr_ci": [
+    0.15333333333333332,
+    0.2866666666666667
+   ],
+   "ready_given_resolved": 0.868421052631579,
+   "ready_given_resolved_ci": [
+    0.75,
+    0.9705882352941176
+   ],
+   "rank_resolved": 63,
+   "rank_mrr": 43,
+   "verdicts_resolved": {
+    "ready": 0.868421052631579,
+    "review": 0.13157894736842105,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.05263157894736842,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.05263157894736842,
+    "AR-CHURN": 0.02631578947368421,
+    "AR-STYLE": 0.02631578947368421,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241022_tools_claude-3-5-haiku",
+   "name": "Tools + Claude 3.5 Haiku",
+   "org": "Anthropic",
+   "date": "2024-10-22",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 64,
+   "n_ready_resolved": 0,
+   "resolved": 0.4266666666666667,
+   "resolved_ci": [
+    0.3466666666666667,
+    0.5066666666666667
+   ],
+   "mrr": 0.0,
+   "mrr_ci": [
+    0.0,
+    0.0
+   ],
+   "ready_given_resolved": 0.0,
+   "ready_given_resolved_ci": [
+    0.0,
+    0.0
+   ],
+   "rank_resolved": 42,
+   "rank_mrr": 70,
+   "verdicts_resolved": {
+    "ready": 0.0,
+    "review": 0.0,
+    "block": 1.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.046875,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 1.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.03125,
+    "AR-SCOPE": 0.15625,
+    "AR-CHURN": 0.09375,
+    "AR-STYLE": 0.25,
+    "AR-API": 0.0
+   },
+   "median_score": 70.0
+  },
+  {
+   "id": "20241022_tools_claude-3-5-sonnet-updated",
+   "name": "Tools + Claude 3.5 Sonnet (2024-10-22)",
+   "org": "Anthropic",
+   "date": "2024-10-22",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 77,
+   "n_ready_resolved": 0,
+   "resolved": 0.5133333333333333,
+   "resolved_ci": [
+    0.43333333333333335,
+    0.5933333333333334
+   ],
+   "mrr": 0.0,
+   "mrr_ci": [
+    0.0,
+    0.0
+   ],
+   "ready_given_resolved": 0.0,
+   "ready_given_resolved_ci": [
+    0.0,
+    0.0
+   ],
+   "rank_resolved": 27,
+   "rank_mrr": 70,
+   "verdicts_resolved": {
+    "ready": 0.0,
+    "review": 0.012987012987012988,
+    "block": 0.987012987012987
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.05194805194805195,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.987012987012987,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.012987012987012988,
+    "AR-LINT": 0.012987012987012988,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.06493506493506493,
+    "AR-SCOPE": 0.2077922077922078,
+    "AR-CHURN": 0.1038961038961039,
+    "AR-STYLE": 0.14285714285714285,
+    "AR-API": 0.0
+   },
+   "median_score": 70.0
+  },
+  {
+   "id": "20241023_emergent",
+   "name": "Emergent E1 (v2024-10-12)",
+   "org": "",
+   "date": "2024-10-23",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 69,
+   "n_ready_resolved": 20,
+   "resolved": 0.46,
+   "resolved_ci": [
+    0.38,
+    0.54
+   ],
+   "mrr": 0.13333333333333333,
+   "mrr_ci": [
+    0.08,
+    0.18666666666666668
+   ],
+   "ready_given_resolved": 0.2898550724637681,
+   "ready_given_resolved_ci": [
+    0.18840579710144928,
+    0.4
+   ],
+   "rank_resolved": 35,
+   "rank_mrr": 55,
+   "verdicts_resolved": {
+    "ready": 0.2898550724637681,
+    "review": 0.4057971014492754,
+    "block": 0.30434782608695654
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.014492753623188406,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.2753623188405797,
+    "AR-TESTS": 0.15942028985507245,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.014492753623188406,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.014492753623188406,
+    "AR-SCOPE": 0.15942028985507245,
+    "AR-CHURN": 0.08695652173913043,
+    "AR-STYLE": 0.34782608695652173,
+    "AR-API": 0.0
+   },
+   "median_score": 90.0
+  },
+  {
+   "id": "20241025_composio_swekit",
+   "name": "Composio SWE-Kit (2024-10-25)",
+   "org": "",
+   "date": "2024-10-25",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 81,
+   "n_ready_resolved": 61,
+   "resolved": 0.54,
+   "resolved_ci": [
+    0.46,
+    0.62
+   ],
+   "mrr": 0.4066666666666667,
+   "mrr_ci": [
+    0.32666666666666666,
+    0.4866666666666667
+   ],
+   "ready_given_resolved": 0.7530864197530864,
+   "ready_given_resolved_ci": [
+    0.654320987654321,
+    0.8450746143527833
+   ],
+   "rank_resolved": 23,
+   "rank_mrr": 16,
+   "verdicts_resolved": {
+    "ready": 0.7530864197530864,
+    "review": 0.2345679012345679,
+    "block": 0.012345679012345678
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.012345679012345678,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.06172839506172839,
+    "AR-SCOPE": 0.04938271604938271,
+    "AR-CHURN": 0.037037037037037035,
+    "AR-STYLE": 0.1728395061728395,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241028_agentless-1.5_gpt4o",
+   "name": "Agentless-1.5 + GPT 4o (2024-05-13)",
+   "org": "Agentless",
+   "date": "2024-10-28",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 63,
+   "n_ready_resolved": 56,
+   "resolved": 0.42,
+   "resolved_ci": [
+    0.34,
+    0.5
+   ],
+   "mrr": 0.37333333333333335,
+   "mrr_ci": [
+    0.29983333333333345,
+    0.4533333333333333
+   ],
+   "ready_given_resolved": 0.8888888888888888,
+   "ready_given_resolved_ci": [
+    0.8064516129032258,
+    0.9607843137254902
+   ],
+   "rank_resolved": 46,
+   "rank_mrr": 21,
+   "verdicts_resolved": {
+    "ready": 0.8888888888888888,
+    "review": 0.1111111111111111,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.031746031746031744,
+    "AR-SCOPE": 0.06349206349206349,
+    "AR-CHURN": 0.015873015873015872,
+    "AR-STYLE": 0.015873015873015872,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241028_solver",
+   "name": "Solver (2024-10-28)",
+   "org": "",
+   "date": "2024-10-28",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 74,
+   "n_ready_resolved": 53,
+   "resolved": 0.49333333333333335,
+   "resolved_ci": [
+    0.41333333333333333,
+    0.5733333333333334
+   ],
+   "mrr": 0.35333333333333333,
+   "mrr_ci": [
+    0.28,
+    0.43333333333333335
+   ],
+   "ready_given_resolved": 0.7162162162162162,
+   "ready_given_resolved_ci": [
+    0.6117483660130719,
+    0.8166725352112675
+   ],
+   "rank_resolved": 33,
+   "rank_mrr": 25,
+   "verdicts_resolved": {
+    "ready": 0.7162162162162162,
+    "review": 0.20270270270270271,
+    "block": 0.08108108108108109
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.08108108108108109,
+    "AR-TESTS": 0.013513513513513514,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.02702702702702703,
+    "AR-SCOPE": 0.0945945945945946,
+    "AR-CHURN": 0.04054054054054054,
+    "AR-STYLE": 0.0945945945945946,
+    "AR-API": 0.013513513513513514
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "name": "OpenHands + CodeAct v2.1 (claude-3-5-sonnet-20241022)",
+   "org": "OpenHands",
+   "date": "2024-10-29",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 78,
+   "n_ready_resolved": 29,
+   "resolved": 0.52,
+   "resolved_ci": [
+    0.44,
+    0.6
+   ],
+   "mrr": 0.19333333333333333,
+   "mrr_ci": [
+    0.13333333333333333,
+    0.26
+   ],
+   "ready_given_resolved": 0.3717948717948718,
+   "ready_given_resolved_ci": [
+    0.26506024096385544,
+    0.48
+   ],
+   "rank_resolved": 26,
+   "rank_mrr": 48,
+   "verdicts_resolved": {
+    "ready": 0.3717948717948718,
+    "review": 0.07692307692307693,
+    "block": 0.5512820512820513
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.05128205128205128,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.5512820512820513,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.05128205128205128,
+    "AR-SCOPE": 0.08974358974358974,
+    "AR-CHURN": 0.07692307692307693,
+    "AR-STYLE": 0.10256410256410256,
+    "AR-API": 0.01282051282051282
+   },
+   "median_score": 70.0
+  },
+  {
+   "id": "20241029_epam-ai-run-claude-3-5-sonnet",
+   "name": "EPAM AI/Run Developer Agent v20241029 + Anthopic Claude 3.5 Sonnet",
+   "org": "",
+   "date": "2024-10-29",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 53,
+   "n_ready_resolved": 39,
+   "resolved": 0.35333333333333333,
+   "resolved_ci": [
+    0.28,
+    0.43333333333333335
+   ],
+   "mrr": 0.26,
+   "mrr_ci": [
+    0.19333333333333333,
+    0.3333333333333333
+   ],
+   "ready_given_resolved": 0.7358490566037735,
+   "ready_given_resolved_ci": [
+    0.6136363636363636,
+    0.8518518518518519
+   ],
+   "rank_resolved": 52,
+   "rank_mrr": 37,
+   "verdicts_resolved": {
+    "ready": 0.7358490566037735,
+    "review": 0.2641509433962264,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.05660377358490566,
+    "AR-SCOPE": 0.018867924528301886,
+    "AR-CHURN": 0.05660377358490566,
+    "AR-STYLE": 0.24528301886792453,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241030_nfactorial",
+   "name": "nFactorial (2024-10-30)",
+   "org": "",
+   "date": "2024-10-30",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 64,
+   "n_ready_resolved": 52,
+   "resolved": 0.4266666666666667,
+   "resolved_ci": [
+    0.3466666666666667,
+    0.5066666666666667
+   ],
+   "mrr": 0.3466666666666667,
+   "mrr_ci": [
+    0.2733333333333333,
+    0.4266666666666667
+   ],
+   "ready_given_resolved": 0.8125,
+   "ready_given_resolved_ci": [
+    0.7142410714285715,
+    0.9047619047619048
+   ],
+   "rank_resolved": 42,
+   "rank_mrr": 27,
+   "verdicts_resolved": {
+    "ready": 0.8125,
+    "review": 0.1875,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.015625,
+    "AR-SCOPE": 0.046875,
+    "AR-CHURN": 0.015625,
+    "AR-STYLE": 0.09375,
+    "AR-API": 0.015625
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241105_nfactorial",
+   "name": "nFactorial (2024-11-05)",
+   "org": "",
+   "date": "2024-11-05",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 71,
+   "n_ready_resolved": 56,
+   "resolved": 0.47333333333333333,
+   "resolved_ci": [
+    0.3933333333333333,
+    0.5533333333333333
+   ],
+   "mrr": 0.37333333333333335,
+   "mrr_ci": [
+    0.3,
+    0.4533333333333333
+   ],
+   "ready_given_resolved": 0.7887323943661971,
+   "ready_given_resolved_ci": [
+    0.6865671641791045,
+    0.881578947368421
+   ],
+   "rank_resolved": 34,
+   "rank_mrr": 21,
+   "verdicts_resolved": {
+    "ready": 0.7887323943661971,
+    "review": 0.2112676056338028,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.08450704225352113,
+    "AR-SCOPE": 0.07042253521126761,
+    "AR-CHURN": 0.14084507042253522,
+    "AR-STYLE": 0.15492957746478872,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241106_navie-2-gpt4o-sonnet",
+   "name": "AppMap Navie v2",
+   "org": "",
+   "date": "2024-11-06",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 76,
+   "n_ready_resolved": 61,
+   "resolved": 0.5066666666666667,
+   "resolved_ci": [
+    0.4266666666666667,
+    0.5866666666666667
+   ],
+   "mrr": 0.4066666666666667,
+   "mrr_ci": [
+    0.32666666666666666,
+    0.4866666666666667
+   ],
+   "ready_given_resolved": 0.8026315789473685,
+   "ready_given_resolved_ci": [
+    0.7088607594936709,
+    0.8888888888888888
+   ],
+   "rank_resolved": 28,
+   "rank_mrr": 16,
+   "verdicts_resolved": {
+    "ready": 0.8026315789473685,
+    "review": 0.19736842105263158,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.02631578947368421,
+    "AR-SCOPE": 0.06578947368421052,
+    "AR-CHURN": 0.05263157894736842,
+    "AR-STYLE": 0.06578947368421052,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241108_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+   "name": "AutoCodeRover-v2.0 (Claude-3.5-Sonnet-20241022)",
+   "org": "",
+   "date": "2024-11-08",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 69,
+   "n_ready_resolved": 55,
+   "resolved": 0.46,
+   "resolved_ci": [
+    0.38,
+    0.54
+   ],
+   "mrr": 0.36666666666666664,
+   "mrr_ci": [
+    0.29333333333333333,
+    0.44666666666666666
+   ],
+   "ready_given_resolved": 0.7971014492753623,
+   "ready_given_resolved_ci": [
+    0.6976667686658506,
+    0.8888888888888888
+   ],
+   "rank_resolved": 35,
+   "rank_mrr": 23,
+   "verdicts_resolved": {
+    "ready": 0.7971014492753623,
+    "review": 0.2028985507246377,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.014492753623188406,
+    "AR-SCOPE": 0.057971014492753624,
+    "AR-CHURN": 0.014492753623188406,
+    "AR-STYLE": 0.15942028985507245,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241108_devlo",
+   "name": "devlo (2024-11)",
+   "org": "",
+   "date": "2024-11-08",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 81,
+   "n_ready_resolved": 48,
+   "resolved": 0.54,
+   "resolved_ci": [
+    0.46,
+    0.62
+   ],
+   "mrr": 0.32,
+   "mrr_ci": [
+    0.24666666666666667,
+    0.3933333333333333
+   ],
+   "ready_given_resolved": 0.5925925925925926,
+   "ready_given_resolved_ci": [
+    0.4838621056362992,
+    0.6986301369863014
+   ],
+   "rank_resolved": 23,
+   "rank_mrr": 30,
+   "verdicts_resolved": {
+    "ready": 0.5925925925925926,
+    "review": 0.20987654320987653,
+    "block": 0.19753086419753085
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.19753086419753085,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.04938271604938271,
+    "AR-SCOPE": 0.1111111111111111,
+    "AR-CHURN": 0.09876543209876543,
+    "AR-STYLE": 0.037037037037037035,
+    "AR-API": 0.012345679012345678
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241113_nebius-search-open-weight-models-11-24",
+   "name": "Nebius AI Qwen 2.5 72B Generator + LLama 3.1 70B Critic",
+   "org": "",
+   "date": "2024-11-13",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 63,
+   "n_ready_resolved": 42,
+   "resolved": 0.42,
+   "resolved_ci": [
+    0.34,
+    0.5
+   ],
+   "mrr": 0.28,
+   "mrr_ci": [
+    0.20666666666666667,
+    0.35333333333333333
+   ],
+   "ready_given_resolved": 0.6666666666666666,
+   "ready_given_resolved_ci": [
+    0.5454545454545454,
+    0.7820652173913042
+   ],
+   "rank_resolved": 46,
+   "rank_mrr": 34,
+   "verdicts_resolved": {
+    "ready": 0.6666666666666666,
+    "review": 0.1111111111111111,
+    "block": 0.2222222222222222
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.015873015873015872,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.20634920634920634,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.015873015873015872,
+    "AR-SECURITY": 0.015873015873015872,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.07936507936507936,
+    "AR-CHURN": 0.031746031746031744,
+    "AR-STYLE": 0.06349206349206349,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241120_artemis_agent",
+   "name": "Artemis Agent v1 (2024-11-20)",
+   "org": "",
+   "date": "2024-11-20",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 50,
+   "n_ready_resolved": 36,
+   "resolved": 0.3333333333333333,
+   "resolved_ci": [
+    0.26,
+    0.41333333333333333
+   ],
+   "mrr": 0.24,
+   "mrr_ci": [
+    0.17333333333333334,
+    0.30666666666666664
+   ],
+   "ready_given_resolved": 0.72,
+   "ready_given_resolved_ci": [
+    0.5869565217391305,
+    0.8409090909090909
+   ],
+   "rank_resolved": 54,
+   "rank_mrr": 40,
+   "verdicts_resolved": {
+    "ready": 0.72,
+    "review": 0.26,
+    "block": 0.02
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.02,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.04,
+    "AR-CHURN": 0.06,
+    "AR-STYLE": 0.2,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241125_enginelabs",
+   "name": "Engine Labs (2024-11-25)",
+   "org": "['Engine Labs']",
+   "date": "2024-11-25",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 76,
+   "n_ready_resolved": 0,
+   "resolved": 0.5066666666666667,
+   "resolved_ci": [
+    0.4266666666666667,
+    0.5866666666666667
+   ],
+   "mrr": 0.0,
+   "mrr_ci": [
+    0.0,
+    0.0
+   ],
+   "ready_given_resolved": 0.0,
+   "ready_given_resolved_ci": [
+    0.0,
+    0.0
+   ],
+   "rank_resolved": 28,
+   "rank_mrr": 70,
+   "verdicts_resolved": {
+    "ready": 0.0,
+    "review": 0.0,
+    "block": 1.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.013157894736842105,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 1.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.039473684210526314,
+    "AR-SCOPE": 0.10526315789473684,
+    "AR-CHURN": 0.09210526315789473,
+    "AR-STYLE": 0.2236842105263158,
+    "AR-API": 0.013157894736842105
+   },
+   "median_score": 70.0
+  },
+  {
+   "id": "20241125_marscode-agent-dev",
+   "name": "Bytedance MarsCode Agent",
+   "org": "Bytedance",
+   "date": "2024-11-25",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 76,
+   "n_ready_resolved": 61,
+   "resolved": 0.5066666666666667,
+   "resolved_ci": [
+    0.4266666666666667,
+    0.5866666666666667
+   ],
+   "mrr": 0.4066666666666667,
+   "mrr_ci": [
+    0.32666666666666666,
+    0.4866666666666667
+   ],
+   "ready_given_resolved": 0.8026315789473685,
+   "ready_given_resolved_ci": [
+    0.7088607594936709,
+    0.8904109589041096
+   ],
+   "rank_resolved": 28,
+   "rank_mrr": 16,
+   "verdicts_resolved": {
+    "ready": 0.8026315789473685,
+    "review": 0.18421052631578946,
+    "block": 0.013157894736842105
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.013157894736842105,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.013157894736842105,
+    "AR-SCOPE": 0.07894736842105263,
+    "AR-CHURN": 0.039473684210526314,
+    "AR-STYLE": 0.11842105263157894,
+    "AR-API": 0.013157894736842105
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128",
+   "name": "SWE-Fixer (Qwen2.5-7b retriever + Qwen2.5-72b editor) 20241128",
+   "org": "",
+   "date": "2024-11-28",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 42,
+   "n_ready_resolved": 39,
+   "resolved": 0.28,
+   "resolved_ci": [
+    0.20666666666666667,
+    0.35333333333333333
+   ],
+   "mrr": 0.26,
+   "mrr_ci": [
+    0.19333333333333333,
+    0.3333333333333333
+   ],
+   "ready_given_resolved": 0.9285714285714286,
+   "ready_given_resolved_ci": [
+    0.8421052631578947,
+    1.0
+   ],
+   "rank_resolved": 59,
+   "rank_mrr": 37,
+   "verdicts_resolved": {
+    "ready": 0.9285714285714286,
+    "review": 0.07142857142857142,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.023809523809523808,
+    "AR-CHURN": 0.047619047619047616,
+    "AR-STYLE": 0.0,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241202_agentless-1.5_claude-3.5-sonnet-20241022",
+   "name": "Agentless-1.5 + Claude-3.5 Sonnet (20241022)",
+   "org": "Agentless",
+   "date": "2024-12-02",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 76,
+   "n_ready_resolved": 69,
+   "resolved": 0.5066666666666667,
+   "resolved_ci": [
+    0.4266666666666667,
+    0.5866666666666667
+   ],
+   "mrr": 0.46,
+   "mrr_ci": [
+    0.38,
+    0.54
+   ],
+   "ready_given_resolved": 0.9078947368421053,
+   "ready_given_resolved_ci": [
+    0.8378378378378378,
+    0.9701492537313433
+   ],
+   "rank_resolved": 28,
+   "rank_mrr": 5,
+   "verdicts_resolved": {
+    "ready": 0.9078947368421053,
+    "review": 0.09210526315789473,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.02631578947368421,
+    "AR-SCOPE": 0.039473684210526314,
+    "AR-CHURN": 0.013157894736842105,
+    "AR-STYLE": 0.05263157894736842,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241202_amazon-q-developer-agent-20241202-dev",
+   "name": "Amazon Q Developer Agent (v20241202-dev)",
+   "org": "AWS",
+   "date": "2024-12-02",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 85,
+   "n_ready_resolved": 62,
+   "resolved": 0.5666666666666667,
+   "resolved_ci": [
+    0.4866666666666667,
+    0.6466666666666666
+   ],
+   "mrr": 0.41333333333333333,
+   "mrr_ci": [
+    0.3333333333333333,
+    0.49333333333333335
+   ],
+   "ready_given_resolved": 0.7294117647058823,
+   "ready_given_resolved_ci": [
+    0.6333333333333333,
+    0.8210526315789474
+   ],
+   "rank_resolved": 20,
+   "rank_mrr": 13,
+   "verdicts_resolved": {
+    "ready": 0.7294117647058823,
+    "review": 0.27058823529411763,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.058823529411764705,
+    "AR-SCOPE": 0.11764705882352941,
+    "AR-CHURN": 0.10588235294117647,
+    "AR-STYLE": 0.17647058823529413,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241208_gru",
+   "name": "Gru(2024-12-08)",
+   "org": "",
+   "date": "2024-12-08",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 88,
+   "n_ready_resolved": 66,
+   "resolved": 0.5866666666666667,
+   "resolved_ci": [
+    0.5066666666666667,
+    0.6666666666666666
+   ],
+   "mrr": 0.44,
+   "mrr_ci": [
+    0.36,
+    0.52
+   ],
+   "ready_given_resolved": 0.75,
+   "ready_given_resolved_ci": [
+    0.6551621510673235,
+    0.8367346938775511
+   ],
+   "rank_resolved": 19,
+   "rank_mrr": 7,
+   "verdicts_resolved": {
+    "ready": 0.75,
+    "review": 0.25,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.022727272727272728,
+    "AR-SCOPE": 0.20454545454545456,
+    "AR-CHURN": 0.045454545454545456,
+    "AR-STYLE": 0.022727272727272728,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241212_epam-ai-run-claude-3-5-sonnet",
+   "name": "EPAM AI/Run Developer Agent v20241212 + Anthopic Claude 3.5 Sonnet",
+   "org": "",
+   "date": "2024-12-12",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 85,
+   "n_ready_resolved": 63,
+   "resolved": 0.5666666666666667,
+   "resolved_ci": [
+    0.4866666666666667,
+    0.6466666666666666
+   ],
+   "mrr": 0.42,
+   "mrr_ci": [
+    0.34,
+    0.5
+   ],
+   "ready_given_resolved": 0.7411764705882353,
+   "ready_given_resolved_ci": [
+    0.6444391025641026,
+    0.8313253012048193
+   ],
+   "rank_resolved": 20,
+   "rank_mrr": 10,
+   "verdicts_resolved": {
+    "ready": 0.7411764705882353,
+    "review": 0.24705882352941178,
+    "block": 0.011764705882352941
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.011764705882352941,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.058823529411764705,
+    "AR-SCOPE": 0.12941176470588237,
+    "AR-CHURN": 0.10588235294117647,
+    "AR-STYLE": 0.12941176470588237,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241212_google_jules_gemini_2.0_flash_experimental",
+   "name": "Google Jules + Gemini 2.0 Flash (v20241212-experimental)",
+   "org": "Google",
+   "date": "2024-12-12",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 81,
+   "n_ready_resolved": 66,
+   "resolved": 0.54,
+   "resolved_ci": [
+    0.46,
+    0.62
+   ],
+   "mrr": 0.44,
+   "mrr_ci": [
+    0.36,
+    0.52
+   ],
+   "ready_given_resolved": 0.8148148148148148,
+   "ready_given_resolved_ci": [
+    0.7272456709956711,
+    0.8961038961038961
+   ],
+   "rank_resolved": 23,
+   "rank_mrr": 7,
+   "verdicts_resolved": {
+    "ready": 0.8148148148148148,
+    "review": 0.1728395061728395,
+    "block": 0.012345679012345678
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.012345679012345678,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.012345679012345678,
+    "AR-SCOPE": 0.14814814814814814,
+    "AR-CHURN": 0.012345679012345678,
+    "AR-STYLE": 0.04938271604938271,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241213_devlo",
+   "name": "devlo (2024-12)",
+   "org": "",
+   "date": "2024-12-13",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 91,
+   "n_ready_resolved": 62,
+   "resolved": 0.6066666666666667,
+   "resolved_ci": [
+    0.5266666666666666,
+    0.6866666666666666
+   ],
+   "mrr": 0.41333333333333333,
+   "mrr_ci": [
+    0.3333333333333333,
+    0.49333333333333335
+   ],
+   "ready_given_resolved": 0.6813186813186813,
+   "ready_given_resolved_ci": [
+    0.5841584158415841,
+    0.7764705882352941
+   ],
+   "rank_resolved": 15,
+   "rank_mrr": 13,
+   "verdicts_resolved": {
+    "ready": 0.6813186813186813,
+    "review": 0.2967032967032967,
+    "block": 0.02197802197802198
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.01098901098901099,
+    "AR-LINT": 0.01098901098901099,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.02197802197802198,
+    "AR-SCOPE": 0.13186813186813187,
+    "AR-CHURN": 0.0989010989010989,
+    "AR-STYLE": 0.24175824175824176,
+    "AR-API": 0.02197802197802198
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20241221_codestory_midwit_claude-3-5-sonnet_swe-search",
+   "name": "CodeStory Midwit Agent + swe-search",
+   "org": "",
+   "date": "2024-12-21",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 99,
+   "n_ready_resolved": 3,
+   "resolved": 0.66,
+   "resolved_ci": [
+    0.5865000000000001,
+    0.7333333333333333
+   ],
+   "mrr": 0.02,
+   "mrr_ci": [
+    0.0,
+    0.04666666666666667
+   ],
+   "ready_given_resolved": 0.030303030303030304,
+   "ready_given_resolved_ci": [
+    0.0,
+    0.0673076923076923
+   ],
+   "rank_resolved": 7,
+   "rank_mrr": 65,
+   "verdicts_resolved": {
+    "ready": 0.030303030303030304,
+    "review": 0.010101010101010102,
+    "block": 0.9595959595959596
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.010101010101010102,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.9494949494949495,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.030303030303030304,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.08080808080808081,
+    "AR-SCOPE": 0.1414141414141414,
+    "AR-CHURN": 0.09090909090909091,
+    "AR-STYLE": 0.20202020202020202,
+    "AR-API": 0.020202020202020204
+   },
+   "median_score": 70.0
+  },
+  {
+   "id": "20241223_emergent",
+   "name": "Emergent E1 (v2024-12-23)",
+   "org": "",
+   "date": "2024-12-23",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 89,
+   "n_ready_resolved": 3,
+   "resolved": 0.5933333333333334,
+   "resolved_ci": [
+    0.5133333333333333,
+    0.6733333333333333
+   ],
+   "mrr": 0.02,
+   "mrr_ci": [
+    0.0,
+    0.04666666666666667
+   ],
+   "ready_given_resolved": 0.033707865168539325,
+   "ready_given_resolved_ci": [
+    0.0,
+    0.07526881720430108
+   ],
+   "rank_resolved": 16,
+   "rank_mrr": 65,
+   "verdicts_resolved": {
+    "ready": 0.033707865168539325,
+    "review": 0.1797752808988764,
+    "block": 0.7865168539325843
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0449438202247191,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.7752808988764045,
+    "AR-TESTS": 0.033707865168539325,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.02247191011235955,
+    "AR-SCOPE": 0.19101123595505617,
+    "AR-CHURN": 0.0449438202247191,
+    "AR-STYLE": 0.2808988764044944,
+    "AR-API": 0.0
+   },
+   "median_score": 70.0
+  },
+  {
+   "id": "20250110_blackboxai_agent_v1.1",
+   "name": "Blackbox AI Agent",
+   "org": "",
+   "date": "2025-01-10",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 96,
+   "n_ready_resolved": 0,
+   "resolved": 0.64,
+   "resolved_ci": [
+    0.56,
+    0.72
+   ],
+   "mrr": 0.0,
+   "mrr_ci": [
+    0.0,
+    0.0
+   ],
+   "ready_given_resolved": 0.0,
+   "ready_given_resolved_ci": [
+    0.0,
+    0.0
+   ],
+   "rank_resolved": 11,
+   "rank_mrr": 70,
+   "verdicts_resolved": {
+    "ready": 0.0,
+    "review": 0.96875,
+    "block": 0.03125
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.010416666666666666,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.03125,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.08333333333333333,
+    "AR-SCOPE": 1.0,
+    "AR-CHURN": 0.10416666666666667,
+    "AR-STYLE": 0.22916666666666666,
+    "AR-API": 0.0
+   },
+   "median_score": 90.0
+  },
+  {
+   "id": "20250110_learn_by_interact_claude3.5",
+   "name": "Learn-by-interact",
+   "org": "Google",
+   "date": "2025-01-10",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 95,
+   "n_ready_resolved": 12,
+   "resolved": 0.6333333333333333,
+   "resolved_ci": [
+    0.5533333333333333,
+    0.7066666666666667
+   ],
+   "mrr": 0.08,
+   "mrr_ci": [
+    0.04,
+    0.12666666666666668
+   ],
+   "ready_given_resolved": 0.12631578947368421,
+   "ready_given_resolved_ci": [
+    0.06315789473684211,
+    0.19607843137254902
+   ],
+   "rank_resolved": 12,
+   "rank_mrr": 61,
+   "verdicts_resolved": {
+    "ready": 0.12631578947368421,
+    "review": 0.042105263157894736,
+    "block": 0.8315789473684211
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.8315789473684211,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.010526315789473684,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.042105263157894736,
+    "AR-SCOPE": 0.07368421052631578,
+    "AR-CHURN": 0.07368421052631578,
+    "AR-STYLE": 0.11578947368421053,
+    "AR-API": 0.010526315789473684
+   },
+   "median_score": 70.0
+  },
+  {
+   "id": "20250112_ugaiforge",
+   "name": "ugaiforge",
+   "org": "",
+   "date": "2025-01-12",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 68,
+   "n_ready_resolved": 55,
+   "resolved": 0.4533333333333333,
+   "resolved_ci": [
+    0.37333333333333335,
+    0.5333333333333333
+   ],
+   "mrr": 0.36666666666666664,
+   "mrr_ci": [
+    0.2866666666666667,
+    0.44666666666666666
+   ],
+   "ready_given_resolved": 0.8088235294117647,
+   "ready_given_resolved_ci": [
+    0.7101332398316971,
+    0.8970588235294118
+   ],
+   "rank_resolved": 39,
+   "rank_mrr": 23,
+   "verdicts_resolved": {
+    "ready": 0.8088235294117647,
+    "review": 0.19117647058823528,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.07352941176470588,
+    "AR-CHURN": 0.014705882352941176,
+    "AR-STYLE": 0.10294117647058823,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20250117_wandb_programmer_o1_crosscheck5",
+   "name": "W&B Programmer O1 crosscheck5",
+   "org": "",
+   "date": "2025-01-17",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 104,
+   "n_ready_resolved": 0,
+   "resolved": 0.6933333333333334,
+   "resolved_ci": [
+    0.62,
+    0.7666666666666667
+   ],
+   "mrr": 0.0,
+   "mrr_ci": [
+    0.0,
+    0.0
+   ],
+   "ready_given_resolved": 0.0,
+   "ready_given_resolved_ci": [
+    0.0,
+    0.0
+   ],
+   "rank_resolved": 3,
+   "rank_mrr": 70,
+   "verdicts_resolved": {
+    "ready": 0.0,
+    "review": 0.057692307692307696,
+    "block": 0.9423076923076923
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.09615384615384616,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.9423076923076923,
+    "AR-TESTS": 0.08653846153846154,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.057692307692307696,
+    "AR-SCOPE": 0.08653846153846154,
+    "AR-CHURN": 0.38461538461538464,
+    "AR-STYLE": 0.7884615384615384,
+    "AR-API": 0.009615384615384616
+   },
+   "median_score": 60.0
+  },
+  {
+   "id": "20250118_codeshellagent_gemini_2.0_flash_experimental",
+   "name": "CodeShellAgent + Gemini 2.0 Flash (Experimental)",
+   "org": "",
+   "date": "2025-01-18",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 61,
+   "n_ready_resolved": 25,
+   "resolved": 0.4066666666666667,
+   "resolved_ci": [
+    0.32666666666666666,
+    0.4866666666666667
+   ],
+   "mrr": 0.16666666666666666,
+   "mrr_ci": [
+    0.10666666666666667,
+    0.22666666666666666
+   ],
+   "ready_given_resolved": 0.4098360655737705,
+   "ready_given_resolved_ci": [
+    0.288135593220339,
+    0.5352238430583499
+   ],
+   "rank_resolved": 49,
+   "rank_mrr": 53,
+   "verdicts_resolved": {
+    "ready": 0.4098360655737705,
+    "review": 0.08196721311475409,
+    "block": 0.5081967213114754
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.01639344262295082,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.5081967213114754,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.09836065573770492,
+    "AR-CHURN": 0.03278688524590164,
+    "AR-STYLE": 0.13114754098360656,
+    "AR-API": 0.01639344262295082
+   },
+   "median_score": 70.0
+  },
+  {
+   "id": "20250120_Bracket",
+   "name": "Bracket.sh",
+   "org": "",
+   "date": "2025-01-20",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 85,
+   "n_ready_resolved": 63,
+   "resolved": 0.5666666666666667,
+   "resolved_ci": [
+    0.4866666666666667,
+    0.6466666666666666
+   ],
+   "mrr": 0.42,
+   "mrr_ci": [
+    0.34,
+    0.5
+   ],
+   "ready_given_resolved": 0.7411764705882353,
+   "ready_given_resolved_ci": [
+    0.6421020142949968,
+    0.8311727429197309
+   ],
+   "rank_resolved": 20,
+   "rank_mrr": 10,
+   "verdicts_resolved": {
+    "ready": 0.7411764705882353,
+    "review": 0.23529411764705882,
+    "block": 0.023529411764705882
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.023529411764705882,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.047058823529411764,
+    "AR-SCOPE": 0.16470588235294117,
+    "AR-CHURN": 0.07058823529411765,
+    "AR-STYLE": 0.03529411764705882,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20250122_autocoderover-v2.1-claude-3-5-sonnet-20241022",
+   "name": "AutoCodeRover-v2.1 (Claude-3.5-Sonnet-20241022)",
+   "org": "",
+   "date": "2025-01-22",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 76,
+   "n_ready_resolved": 65,
+   "resolved": 0.5066666666666667,
+   "resolved_ci": [
+    0.4266666666666667,
+    0.5866666666666667
+   ],
+   "mrr": 0.43333333333333335,
+   "mrr_ci": [
+    0.35333333333333333,
+    0.5133333333333333
+   ],
+   "ready_given_resolved": 0.8552631578947368,
+   "ready_given_resolved_ci": [
+    0.7733333333333333,
+    0.9315068493150684
+   ],
+   "rank_resolved": 28,
+   "rank_mrr": 9,
+   "verdicts_resolved": {
+    "ready": 0.8552631578947368,
+    "review": 0.14473684210526316,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.039473684210526314,
+    "AR-SCOPE": 0.06578947368421052,
+    "AR-CHURN": 0.02631578947368421,
+    "AR-STYLE": 0.06578947368421052,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20250203_openhands_4x_scaled",
+   "name": "OpenHands + 4x Scaled (2024-02-03)",
+   "org": "OpenHands",
+   "date": "2025-02-03",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 89,
+   "n_ready_resolved": 14,
+   "resolved": 0.5933333333333334,
+   "resolved_ci": [
+    0.5133333333333333,
+    0.6733333333333333
+   ],
+   "mrr": 0.09333333333333334,
+   "mrr_ci": [
+    0.05333333333333334,
+    0.14
+   ],
+   "ready_given_resolved": 0.15730337078651685,
+   "ready_given_resolved_ci": [
+    0.08695652173913043,
+    0.23809523809523808
+   ],
+   "rank_resolved": 16,
+   "rank_mrr": 59,
+   "verdicts_resolved": {
+    "ready": 0.15730337078651685,
+    "review": 0.056179775280898875,
+    "block": 0.7865168539325843
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.06741573033707865,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.7865168539325843,
+    "AR-TESTS": 0.011235955056179775,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.011235955056179775,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.02247191011235955,
+    "AR-SCOPE": 0.07865168539325842,
+    "AR-CHURN": 0.06741573033707865,
+    "AR-STYLE": 0.056179775280898875,
+    "AR-API": 0.0
+   },
+   "median_score": 70.0
+  },
+  {
+   "id": "20250206_agentscope",
+   "name": "AgentScope",
+   "org": "Alibaba",
+   "date": "2025-02-06",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 95,
+   "n_ready_resolved": 75,
+   "resolved": 0.6333333333333333,
+   "resolved_ci": [
+    0.56,
+    0.7066666666666667
+   ],
+   "mrr": 0.5,
+   "mrr_ci": [
+    0.42,
+    0.58
+   ],
+   "ready_given_resolved": 0.7894736842105263,
+   "ready_given_resolved_ci": [
+    0.7058668730650155,
+    0.8679297117976362
+   ],
+   "rank_resolved": 12,
+   "rank_mrr": 3,
+   "verdicts_resolved": {
+    "ready": 0.7894736842105263,
+    "review": 0.21052631578947367,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.010526315789473684,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.042105263157894736,
+    "AR-SCOPE": 0.10526315789473684,
+    "AR-CHURN": 0.010526315789473684,
+    "AR-STYLE": 0.08421052631578947,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20250214_agentless_lite_o3_mini",
+   "name": "Agentless Lite + O3 Mini (20250214)",
+   "org": "Agentless",
+   "date": "2025-02-14",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 64,
+   "n_ready_resolved": 60,
+   "resolved": 0.4266666666666667,
+   "resolved_ci": [
+    0.3466666666666667,
+    0.5066666666666667
+   ],
+   "mrr": 0.4,
+   "mrr_ci": [
+    0.32,
+    0.48
+   ],
+   "ready_given_resolved": 0.9375,
+   "ready_given_resolved_ci": [
+    0.873015873015873,
+    0.9855072463768116
+   ],
+   "rank_resolved": 42,
+   "rank_mrr": 19,
+   "verdicts_resolved": {
+    "ready": 0.9375,
+    "review": 0.0625,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.03125,
+    "AR-CHURN": 0.015625,
+    "AR-STYLE": 0.015625,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20250224_tools_claude-3-7-sonnet",
+   "name": "Tools + Claude 3.7 Sonnet (2025-02-24)",
+   "org": "Anthropic",
+   "date": "2025-02-24",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 99,
+   "n_ready_resolved": 3,
+   "resolved": 0.66,
+   "resolved_ci": [
+    0.58,
+    0.7333333333333333
+   ],
+   "mrr": 0.02,
+   "mrr_ci": [
+    0.0,
+    0.04666666666666667
+   ],
+   "ready_given_resolved": 0.030303030303030304,
+   "ready_given_resolved_ci": [
+    0.0,
+    0.06930693069306931
+   ],
+   "rank_resolved": 7,
+   "rank_mrr": 65,
+   "verdicts_resolved": {
+    "ready": 0.030303030303030304,
+    "review": 0.18181818181818182,
+    "block": 0.7878787878787878
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.050505050505050504,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.7878787878787878,
+    "AR-TESTS": 0.12121212121212122,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.030303030303030304,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.06060606060606061,
+    "AR-SCOPE": 0.1414141414141414,
+    "AR-CHURN": 0.08080808080808081,
+    "AR-STYLE": 0.7777777777777778,
+    "AR-API": 0.010101010101010102
+   },
+   "median_score": 65.0
+  },
+  {
+   "id": "20250225_sweagent_claude-3-7-sonnet",
+   "name": "SWE-agent + Claude 3.7 Sonnet w/ Review Heavy",
+   "org": "SWE-agent",
+   "date": "2025-02-25",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 93,
+   "n_ready_resolved": 52,
+   "resolved": 0.62,
+   "resolved_ci": [
+    0.54,
+    0.6933333333333334
+   ],
+   "mrr": 0.3466666666666667,
+   "mrr_ci": [
+    0.2733333333333333,
+    0.4266666666666667
+   ],
+   "ready_given_resolved": 0.5591397849462365,
+   "ready_given_resolved_ci": [
+    0.45652173913043476,
+    0.6595744680851063
+   ],
+   "rank_resolved": 14,
+   "rank_mrr": 27,
+   "verdicts_resolved": {
+    "ready": 0.5591397849462365,
+    "review": 0.41935483870967744,
+    "block": 0.021505376344086023
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.010752688172043012,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.010752688172043012,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.043010752688172046,
+    "AR-SCOPE": 0.10752688172043011,
+    "AR-CHURN": 0.07526881720430108,
+    "AR-STYLE": 0.3655913978494624,
+    "AR-API": 0.010752688172043012
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20250228_epam-ai-run-claude-3-5-sonnet",
+   "name": "EPAM AI/Run Developer Agent v20250219 + Anthopic Claude 3.5 Sonnet",
+   "org": "",
+   "date": "2025-02-28",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 98,
+   "n_ready_resolved": 69,
+   "resolved": 0.6533333333333333,
+   "resolved_ci": [
+    0.58,
+    0.7266666666666667
+   ],
+   "mrr": 0.46,
+   "mrr_ci": [
+    0.38,
+    0.54
+   ],
+   "ready_given_resolved": 0.7040816326530612,
+   "ready_given_resolved_ci": [
+    0.6095238095238096,
+    0.7916666666666666
+   ],
+   "rank_resolved": 9,
+   "rank_mrr": 5,
+   "verdicts_resolved": {
+    "ready": 0.7040816326530612,
+    "review": 0.2857142857142857,
+    "block": 0.01020408163265306
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.01020408163265306,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.07142857142857142,
+    "AR-SCOPE": 0.16326530612244897,
+    "AR-CHURN": 0.10204081632653061,
+    "AR-STYLE": 0.14285714285714285,
+    "AR-API": 0.01020408163265306
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20250306_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor",
+   "name": "SWE-Fixer (Qwen2.5-7b retriever + Qwen2.5-72b editor)",
+   "org": "",
+   "date": "2025-03-06",
+   "kind": "agent",
+   "open_weights": true,
+   "n_instances": 150,
+   "n_resolved": 46,
+   "n_ready_resolved": 42,
+   "resolved": 0.30666666666666664,
+   "resolved_ci": [
+    0.23333333333333334,
+    0.38
+   ],
+   "mrr": 0.28,
+   "mrr_ci": [
+    0.20666666666666667,
+    0.35333333333333333
+   ],
+   "ready_given_resolved": 0.9130434782608695,
+   "ready_given_resolved_ci": [
+    0.8222222222222222,
+    0.9803921568627451
+   ],
+   "rank_resolved": 57,
+   "rank_mrr": 34,
+   "verdicts_resolved": {
+    "ready": 0.9130434782608695,
+    "review": 0.08695652173913043,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.043478260869565216,
+    "AR-CHURN": 0.043478260869565216,
+    "AR-STYLE": 0.0,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20250316_augment_agent_v0",
+   "name": "Augment Agent v0",
+   "org": "",
+   "date": "2025-03-16",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 98,
+   "n_ready_resolved": 62,
+   "resolved": 0.6533333333333333,
+   "resolved_ci": [
+    0.5733333333333334,
+    0.7266666666666667
+   ],
+   "mrr": 0.41333333333333333,
+   "mrr_ci": [
+    0.3333333333333333,
+    0.49333333333333335
+   ],
+   "ready_given_resolved": 0.6326530612244898,
+   "ready_given_resolved_ci": [
+    0.5368356867779204,
+    0.7272727272727273
+   ],
+   "rank_resolved": 9,
+   "rank_mrr": 13,
+   "verdicts_resolved": {
+    "ready": 0.6326530612244898,
+    "review": 0.2755102040816326,
+    "block": 0.09183673469387756
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.09183673469387756,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.030612244897959183,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.030612244897959183,
+    "AR-SCOPE": 0.15306122448979592,
+    "AR-CHURN": 0.05102040816326531,
+    "AR-STYLE": 0.22448979591836735,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20250405_amazon-q-developer-agent-20250405-dev",
+   "name": "Amazon Q Developer Agent (v20250405-dev)",
+   "org": "AWS",
+   "date": "2025-04-05",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 103,
+   "n_ready_resolved": 0,
+   "resolved": 0.6866666666666666,
+   "resolved_ci": [
+    0.6133333333333333,
+    0.76
+   ],
+   "mrr": 0.0,
+   "mrr_ci": [
+    0.0,
+    0.0
+   ],
+   "ready_given_resolved": 0.0,
+   "ready_given_resolved_ci": [
+    0.0,
+    0.0
+   ],
+   "rank_resolved": 4,
+   "rank_mrr": 70,
+   "verdicts_resolved": {
+    "ready": 0.0,
+    "review": 1.0,
+    "block": 0.0
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.04854368932038835,
+    "AR-SCOPE": 0.06796116504854369,
+    "AR-CHURN": 0.06796116504854369,
+    "AR-STYLE": 1.0,
+    "AR-API": 0.009708737864077669
+   },
+   "median_score": 95.0
+  },
+  {
+   "id": "20250410_cortexa",
+   "name": "Nemotron-CORTEXA (2025-04)",
+   "org": "NVIDIA",
+   "date": "2025-04-10",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 89,
+   "n_ready_resolved": 72,
+   "resolved": 0.5933333333333334,
+   "resolved_ci": [
+    0.5133333333333333,
+    0.6733333333333333
+   ],
+   "mrr": 0.48,
+   "mrr_ci": [
+    0.4,
+    0.56
+   ],
+   "ready_given_resolved": 0.8089887640449438,
+   "ready_given_resolved_ci": [
+    0.7241379310344828,
+    0.885424107142857
+   ],
+   "rank_resolved": 16,
+   "rank_mrr": 4,
+   "verdicts_resolved": {
+    "ready": 0.8089887640449438,
+    "review": 0.1797752808988764,
+    "block": 0.011235955056179775
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.011235955056179775,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.033707865168539325,
+    "AR-SCOPE": 0.07865168539325842,
+    "AR-CHURN": 0.02247191011235955,
+    "AR-STYLE": 0.07865168539325842,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20250415_openhands",
+   "name": "OpenHands",
+   "org": "OpenHands",
+   "date": "2025-04-15",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 108,
+   "n_ready_resolved": 29,
+   "resolved": 0.72,
+   "resolved_ci": [
+    0.6466666666666666,
+    0.7866666666666666
+   ],
+   "mrr": 0.19333333333333333,
+   "mrr_ci": [
+    0.13333333333333333,
+    0.26
+   ],
+   "ready_given_resolved": 0.26851851851851855,
+   "ready_given_resolved_ci": [
+    0.1858338655232187,
+    0.35294117647058826
+   ],
+   "rank_resolved": 1,
+   "rank_mrr": 48,
+   "verdicts_resolved": {
+    "ready": 0.26851851851851855,
+    "review": 0.3333333333333333,
+    "block": 0.39814814814814814
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.39814814814814814,
+    "AR-TESTS": 0.06481481481481481,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.10185185185185185,
+    "AR-SCOPE": 0.09259259259259259,
+    "AR-CHURN": 0.1111111111111111,
+    "AR-STYLE": 0.5,
+    "AR-API": 0.009259259259259259
+   },
+   "median_score": 85.0
+  },
+  {
+   "id": "20250503_patchpilot-v1.1-o4-mini",
+   "name": "PatchPilot-v1.1",
+   "org": "",
+   "date": "2025-05-03",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 102,
+   "n_ready_resolved": 85,
+   "resolved": 0.68,
+   "resolved_ci": [
+    0.6066666666666667,
+    0.7533333333333333
+   ],
+   "mrr": 0.5666666666666667,
+   "mrr_ci": [
+    0.4866666666666667,
+    0.6466666666666666
+   ],
+   "ready_given_resolved": 0.8333333333333334,
+   "ready_given_resolved_ci": [
+    0.7578867623604466,
+    0.9038461538461539
+   ],
+   "rank_resolved": 5,
+   "rank_mrr": 2,
+   "verdicts_resolved": {
+    "ready": 0.8333333333333334,
+    "review": 0.14705882352941177,
+    "block": 0.0196078431372549
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.00980392156862745,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.00980392156862745,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.00980392156862745,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0196078431372549,
+    "AR-SCOPE": 0.10784313725490197,
+    "AR-CHURN": 0.0196078431372549,
+    "AR-STYLE": 0.00980392156862745,
+    "AR-API": 0.00980392156862745
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20250516_cortexa_o3",
+   "name": "Nemotron-CORTEXA (2025-05)",
+   "org": "NVIDIA",
+   "date": "2025-05-16",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 108,
+   "n_ready_resolved": 95,
+   "resolved": 0.72,
+   "resolved_ci": [
+    0.6466666666666666,
+    0.7933333333333333
+   ],
+   "mrr": 0.6333333333333333,
+   "mrr_ci": [
+    0.5533333333333333,
+    0.7066666666666667
+   ],
+   "ready_given_resolved": 0.8796296296296297,
+   "ready_given_resolved_ci": [
+    0.8141592920353983,
+    0.9357895764200663
+   ],
+   "rank_resolved": 1,
+   "rank_mrr": 1,
+   "verdicts_resolved": {
+    "ready": 0.8796296296296297,
+    "review": 0.1111111111111111,
+    "block": 0.009259259259259259
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.009259259259259259,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.009259259259259259,
+    "AR-SCOPE": 0.09259259259259259,
+    "AR-CHURN": 0.027777777777777776,
+    "AR-STYLE": 0.018518518518518517,
+    "AR-API": 0.009259259259259259
+   },
+   "median_score": 100.0
+  },
+  {
+   "id": "20250520_openhands_devstral_small",
+   "name": "OpenHands + DevStral Small 2505",
+   "org": "['OpenHands', 'Mistral']",
+   "date": "2025-05-20",
+   "kind": "agent",
+   "open_weights": true,
+   "n_instances": 150,
+   "n_resolved": 69,
+   "n_ready_resolved": 30,
+   "resolved": 0.46,
+   "resolved_ci": [
+    0.38,
+    0.54
+   ],
+   "mrr": 0.2,
+   "mrr_ci": [
+    0.14,
+    0.26666666666666666
+   ],
+   "ready_given_resolved": 0.43478260869565216,
+   "ready_given_resolved_ci": [
+    0.31943705673758865,
+    0.5507246376811594
+   ],
+   "rank_resolved": 35,
+   "rank_mrr": 46,
+   "verdicts_resolved": {
+    "ready": 0.43478260869565216,
+    "review": 0.17391304347826086,
+    "block": 0.391304347826087
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.391304347826087,
+    "AR-TESTS": 0.057971014492753624,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.014492753623188406,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.057971014492753624,
+    "AR-SCOPE": 0.10144927536231885,
+    "AR-CHURN": 0.057971014492753624,
+    "AR-STYLE": 0.13043478260869565,
+    "AR-API": 0.0
+   },
+   "median_score": 90.0
+  },
+  {
+   "id": "20250522_sweagent_claude-4-sonnet-20250514",
+   "name": "SWE-agent + Claude 4 Sonnet",
+   "org": "SWE-agent",
+   "date": "2025-05-22",
+   "kind": "agent",
+   "open_weights": false,
+   "n_instances": 150,
+   "n_resolved": 102,
+   "n_ready_resolved": 63,
+   "resolved": 0.68,
+   "resolved_ci": [
+    0.6066666666666667,
+    0.7533333333333333
+   ],
+   "mrr": 0.42,
+   "mrr_ci": [
+    0.34,
+    0.5
+   ],
+   "ready_given_resolved": 0.6176470588235294,
+   "ready_given_resolved_ci": [
+    0.5229357798165137,
+    0.711340206185567
+   ],
+   "rank_resolved": 5,
+   "rank_mrr": 10,
+   "verdicts_resolved": {
+    "ready": 0.6176470588235294,
+    "review": 0.3627450980392157,
+    "block": 0.0196078431372549
+   },
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.0196078431372549,
+    "AR-TESTS": 0.0392156862745098,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.029411764705882353,
+    "AR-SCOPE": 0.14705882352941177,
+    "AR-CHURN": 0.0392156862745098,
+    "AR-STYLE": 0.2647058823529412,
+    "AR-API": 0.0
+   },
+   "median_score": 100.0
+  }
+ ],
+ "gates": [
+  {
+   "id": "AR-APPLY",
+   "gold_fail_rate": 0.0,
+   "gold_fail_ci": [
+    0.0,
+    0.0
+   ],
+   "gold_n": 150,
+   "agent_fail_rate": 0.011000203707476064
+  },
+  {
+   "id": "AR-SYNTAX",
+   "gold_fail_rate": 0.0,
+   "gold_fail_ci": [
+    0.0,
+    0.0
+   ],
+   "gold_n": 150,
+   "agent_fail_rate": 0.00020370747606437156
+  },
+  {
+   "id": "AR-SCRATCH",
+   "gold_fail_rate": 0.0,
+   "gold_fail_ci": [
+    0.0,
+    0.0
+   ],
+   "gold_n": 150,
+   "agent_fail_rate": 0.19311468730902423
+  },
+  {
+   "id": "AR-TESTS",
+   "gold_fail_rate": 0.0,
+   "gold_fail_ci": [
+    0.0,
+    0.0
+   ],
+   "gold_n": 150,
+   "agent_fail_rate": 0.017315135465471584
+  },
+  {
+   "id": "AR-DEBUG",
+   "gold_fail_rate": 0.0,
+   "gold_fail_ci": [
+    0.0,
+    0.0
+   ],
+   "gold_n": 150,
+   "agent_fail_rate": 0.0022407822367080873
+  },
+  {
+   "id": "AR-LINT",
+   "gold_fail_rate": 0.0,
+   "gold_fail_ci": [
+    0.0,
+    0.0
+   ],
+   "gold_n": 150,
+   "agent_fail_rate": 0.00794459156651049
+  },
+  {
+   "id": "AR-SECURITY",
+   "gold_fail_rate": 0.0,
+   "gold_fail_ci": [
+    0.0,
+    0.0
+   ],
+   "gold_n": 150,
+   "agent_fail_rate": 0.00020370747606437156
+  },
+  {
+   "id": "AR-COMPLEXITY",
+   "gold_fail_rate": 0.02,
+   "gold_fail_ci": [
+    0.0,
+    0.04666666666666667
+   ],
+   "gold_n": 150,
+   "agent_fail_rate": 0.03401914850275005
+  },
+  {
+   "id": "AR-SCOPE",
+   "gold_fail_rate": 0.013333333333333334,
+   "gold_fail_ci": [
+    0.0,
+    0.03333333333333333
+   ],
+   "gold_n": 150,
+   "agent_fail_rate": 0.11692809126094927
+  },
+  {
+   "id": "AR-CHURN",
+   "gold_fail_rate": 0.0,
+   "gold_fail_ci": [
+    0.0,
+    0.0
+   ],
+   "gold_n": 150,
+   "agent_fail_rate": 0.061927072723568954
+  },
+  {
+   "id": "AR-STYLE",
+   "gold_fail_rate": 0.013333333333333334,
+   "gold_fail_ci": [
+    0.0,
+    0.03333333333333333
+   ],
+   "gold_n": 150,
+   "agent_fail_rate": 0.18476268079038502
+  },
+  {
+   "id": "AR-API",
+   "gold_fail_rate": 0.02,
+   "gold_fail_ci": [
+    0.0,
+    0.04666666666666667
+   ],
+   "gold_n": 150,
+   "agent_fail_rate": 0.004074149521287432
+  }
+ ],
+ "repos": [
+  {
+   "repo": "astropy/astropy",
+   "n_instances": 4,
+   "n_patches": 304,
+   "resolved": 0.19736842105263158,
+   "mrr": 0.08223684210526316,
+   "ready_given_resolved": 0.4166666666666667,
+   "ready_given_resolved_ci": [
+    0.25,
+    0.75
+   ],
+   "gold_ready_rate": 1.0,
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.18333333333333332,
+    "AR-TESTS": 0.0,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.08333333333333333,
+    "AR-SCOPE": 0.18333333333333332,
+    "AR-CHURN": 0.03333333333333333,
+    "AR-STYLE": 0.4166666666666667,
+    "AR-API": 0.016666666666666666
+   }
+  },
+  {
+   "repo": "django/django",
+   "n_instances": 72,
+   "n_patches": 5472,
+   "resolved": 0.4409722222222222,
+   "mrr": 0.2733918128654971,
+   "ready_given_resolved": 0.6199751346871115,
+   "ready_given_resolved_ci": [
+    0.5704639590952538,
+    0.658367563411612
+   ],
+   "gold_ready_rate": 0.9444444444444444,
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0074595938665561546,
+    "AR-SYNTAX": 0.0004144218814753419,
+    "AR-SCRATCH": 0.1798590965602984,
+    "AR-TESTS": 0.014504765851636967,
+    "AR-DEBUG": 0.002900953170327393,
+    "AR-LINT": 0.00663075010360547,
+    "AR-SECURITY": 0.0004144218814753419,
+    "AR-COMPLEXITY": 0.048901782014090345,
+    "AR-SCOPE": 0.09448818897637795,
+    "AR-CHURN": 0.04475756319933692,
+    "AR-STYLE": 0.16369664318276006,
+    "AR-API": 0.0004144218814753419
+   }
+  },
+  {
+   "repo": "matplotlib/matplotlib",
+   "n_instances": 7,
+   "n_patches": 532,
+   "resolved": 0.37593984962406013,
+   "mrr": 0.10338345864661654,
+   "ready_given_resolved": 0.275,
+   "ready_given_resolved_ci": [
+    0.061224489795918366,
+    0.5521739130434783
+   ],
+   "gold_ready_rate": 0.8571428571428571,
+   "gate_fail_rates": {
+    "AR-APPLY": 0.055,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.18,
+    "AR-TESTS": 0.005,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.015,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.035,
+    "AR-SCOPE": 0.555,
+    "AR-CHURN": 0.15,
+    "AR-STYLE": 0.245,
+    "AR-API": 0.0
+   }
+  },
+  {
+   "repo": "pallets/flask",
+   "n_instances": 1,
+   "n_patches": 76,
+   "resolved": 0.868421052631579,
+   "mrr": 0.631578947368421,
+   "ready_given_resolved": 0.7272727272727273,
+   "ready_given_resolved_ci": [
+    0.7272727272727273,
+    0.7272727272727273
+   ],
+   "gold_ready_rate": 1.0,
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.18181818181818182,
+    "AR-TESTS": 0.015151515151515152,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.015151515151515152,
+    "AR-CHURN": 0.0,
+    "AR-STYLE": 0.09090909090909091,
+    "AR-API": 0.0
+   }
+  },
+  {
+   "repo": "psf/requests",
+   "n_instances": 2,
+   "n_patches": 152,
+   "resolved": 0.3223684210526316,
+   "mrr": 0.08552631578947369,
+   "ready_given_resolved": 0.2653061224489796,
+   "ready_given_resolved_ci": [
+    0.15625,
+    0.47058823529411764
+   ],
+   "gold_ready_rate": 1.0,
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.30612244897959184,
+    "AR-TESTS": 0.02040816326530612,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.04081632653061224,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.061224489795918366,
+    "AR-SCOPE": 0.3877551020408163,
+    "AR-CHURN": 0.22448979591836735,
+    "AR-STYLE": 0.42857142857142855,
+    "AR-API": 0.0
+   }
+  },
+  {
+   "repo": "pydata/xarray",
+   "n_instances": 6,
+   "n_patches": 456,
+   "resolved": 0.3706140350877193,
+   "mrr": 0.1425438596491228,
+   "ready_given_resolved": 0.38461538461538464,
+   "ready_given_resolved_ci": [
+    0.14465408805031446,
+    0.5977653631284916
+   ],
+   "gold_ready_rate": 1.0,
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.25443786982248523,
+    "AR-TESTS": 0.005917159763313609,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.01775147928994083,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.011834319526627219,
+    "AR-SCOPE": 0.21301775147928995,
+    "AR-CHURN": 0.03550295857988166,
+    "AR-STYLE": 0.26627218934911245,
+    "AR-API": 0.10650887573964497
+   }
+  },
+  {
+   "repo": "pylint-dev/pylint",
+   "n_instances": 5,
+   "n_patches": 380,
+   "resolved": 0.22894736842105262,
+   "mrr": 0.15526315789473685,
+   "ready_given_resolved": 0.6781609195402298,
+   "ready_given_resolved_ci": [
+    0.6,
+    0.6901408450704225
+   ],
+   "gold_ready_rate": 0.8,
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.21839080459770116,
+    "AR-TESTS": 0.011494252873563218,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.011494252873563218,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0,
+    "AR-SCOPE": 0.034482758620689655,
+    "AR-CHURN": 0.011494252873563218,
+    "AR-STYLE": 0.09195402298850575,
+    "AR-API": 0.0
+   }
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "n_instances": 3,
+   "n_patches": 228,
+   "resolved": 0.47368421052631576,
+   "mrr": 0.2719298245614035,
+   "ready_given_resolved": 0.5740740740740741,
+   "ready_given_resolved_ci": [
+    0.25,
+    0.6857142857142857
+   ],
+   "gold_ready_rate": 1.0,
+   "gate_fail_rates": {
+    "AR-APPLY": 0.009259259259259259,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.2037037037037037,
+    "AR-TESTS": 0.07407407407407407,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.018518518518518517,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.018518518518518517,
+    "AR-SCOPE": 0.06481481481481481,
+    "AR-CHURN": 0.0,
+    "AR-STYLE": 0.17592592592592593,
+    "AR-API": 0.0
+   }
+  },
+  {
+   "repo": "scikit-learn/scikit-learn",
+   "n_instances": 12,
+   "n_patches": 912,
+   "resolved": 0.6458333333333334,
+   "mrr": 0.375,
+   "ready_given_resolved": 0.5806451612903226,
+   "ready_given_resolved_ci": [
+    0.4754412380430932,
+    0.6637169505271694
+   ],
+   "gold_ready_rate": 1.0,
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.200339558573854,
+    "AR-TESTS": 0.015280135823429542,
+    "AR-DEBUG": 0.0050933786078098476,
+    "AR-LINT": 0.010186757215619695,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.0050933786078098476,
+    "AR-SCOPE": 0.07809847198641766,
+    "AR-CHURN": 0.06621392190152801,
+    "AR-STYLE": 0.21561969439728354,
+    "AR-API": 0.0
+   }
+  },
+  {
+   "repo": "sphinx-doc/sphinx",
+   "n_instances": 16,
+   "n_patches": 1216,
+   "resolved": 0.3034539473684211,
+   "mrr": 0.15625,
+   "ready_given_resolved": 0.5149051490514905,
+   "ready_given_resolved_ci": [
+    0.4190346873573711,
+    0.5945448674274684
+   ],
+   "gold_ready_rate": 0.875,
+   "gate_fail_rates": {
+    "AR-APPLY": 0.06233062330623306,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.18699186991869918,
+    "AR-TESTS": 0.024390243902439025,
+    "AR-DEBUG": 0.0027100271002710027,
+    "AR-LINT": 0.0,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.04065040650406504,
+    "AR-SCOPE": 0.15989159891598917,
+    "AR-CHURN": 0.12466124661246612,
+    "AR-STYLE": 0.23306233062330622,
+    "AR-API": 0.0
+   }
+  },
+  {
+   "repo": "sympy/sympy",
+   "n_instances": 22,
+   "n_patches": 1672,
+   "resolved": 0.47787081339712917,
+   "mrr": 0.291866028708134,
+   "ready_given_resolved": 0.6107634543178974,
+   "ready_given_resolved_ci": [
+    0.5412160925351278,
+    0.6654766096579476
+   ],
+   "gold_ready_rate": 0.9545454545454546,
+   "gate_fail_rates": {
+    "AR-APPLY": 0.0012515644555694619,
+    "AR-SYNTAX": 0.0,
+    "AR-SCRATCH": 0.21151439299123906,
+    "AR-TESTS": 0.023779724655819776,
+    "AR-DEBUG": 0.0,
+    "AR-LINT": 0.007509386733416771,
+    "AR-SECURITY": 0.0,
+    "AR-COMPLEXITY": 0.015018773466833541,
+    "AR-SCOPE": 0.06633291614518148,
+    "AR-CHURN": 0.07634543178973717,
+    "AR-STYLE": 0.15769712140175218,
+    "AR-API": 0.0
+   }
+  }
+ ]
+}
