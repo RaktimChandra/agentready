@@ -60,10 +60,8 @@ export default function Gates() {
             {commonest && (
               <>
                 {' '}
-                The most common problem overall is <strong>
-                  {commonest.title.toLowerCase()}
-                </strong>{' '}
-                ({commonest.id}), on{' '}
+                The gate that fires most often is <strong>“{commonest.title}”</strong> (
+                {commonest.id}), on{' '}
                 <strong className="num">{formatPercent(commonest.agent_fail_rate)}</strong> of
                 resolved patches.
               </>

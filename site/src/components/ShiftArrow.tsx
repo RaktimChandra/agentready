@@ -6,6 +6,7 @@ export function ShiftArrow({ shift }: { shift: number }) {
   return (
     <span
       className={`shift shift--${dir}`}
+      role="img"
       aria-label={describeShift(shift)}
       title={describeShift(shift)}
     >

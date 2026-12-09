@@ -5,7 +5,7 @@ export function PreviewRibbon() {
   const summary = useSummary();
   if (summary.status !== 'ready' || !summary.data.synthetic) return null;
   return (
-    <div className="ribbon" role="note">
+    <aside className="ribbon" aria-label="Preview data notice">
       <div className="wrap ribbon__inner">
         <span className="ribbon__tag">Preview data</span>
         <span className="ribbon__text">
@@ -13,6 +13,6 @@ export function PreviewRibbon() {
           fixtures. Submission names are invented.
         </span>
       </div>
-    </div>
+    </aside>
   );
 }
