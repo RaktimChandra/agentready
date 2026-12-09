@@ -207,7 +207,9 @@ def _convert_hunk(hunk: UnidiffHunk) -> Hunk:
             previous = lines[-1][0] if lines else " "
             source_missing |= previous in " -"
             target_missing |= previous in " +"
-        else:
+        elif line.line_type in (" ", "-", "+"):
+            # unidiff keeps a blank line that follows a complete hunk as type "", which is
+            # separator whitespace between file diffs, not content.
             lines.append((line.line_type, line.value.removesuffix("\n")))
     return Hunk(
         source_start=hunk.source_start,

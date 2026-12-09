@@ -63,6 +63,12 @@ class TestParse:
         assert broken.error is not None and "malformed" in broken.error
         assert fine.path == "pkg/util.py" and fine.error is None
 
+    def test_blank_lines_between_file_diffs_are_not_content(self) -> None:
+        one = "diff --git a/a.py b/a.py\n--- a/a.py\n+++ b/a.py\n@@ -1 +1 @@\n-x\n+y\n\n"
+        two = "diff --git a/b.py b/b.py\n--- a/b.py\n+++ b/b.py\n@@ -1 +1 @@\n-p\n+q\n"
+        first, _ = parse_patch(one + two)
+        assert first.hunks[0].lines == (("-", "x"), ("+", "y"))
+
     def test_stripped_trailing_context_is_restored_at_the_end_only(self) -> None:
         short = "--- a/f.py\n+++ b/f.py\n@@ -1,4 +1,4 @@\n a\n-b\n+c\n"
         restored = only(short).hunks[0]
