@@ -11,9 +11,9 @@ dist/
 build/
 
 # Data: raw inputs are reproducible from public sources (see docs/DATA.md)
-data/raw/
-data/work/
-data/repos/
+data/raw
+data/work
+data/repos
 
 # Site
 site/node_modules/
