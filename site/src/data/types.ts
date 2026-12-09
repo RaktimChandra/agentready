@@ -67,10 +67,12 @@ export type ValueFormat =
   | 'integer' // "38,012"
   | 'number' // "1.7"
   | 'ratio' // "3.1×"
-  | 'tau'; // "0.58"
+  | 'tau' // "0.58"
+  | 'text'; // a string shown verbatim; a gate id is shown as its title from gates.json
 
 export interface FindingValue {
-  value: number;
+  /** A number for numeric formats; a string (a name, a gate id) for `text`. */
+  value: number | string;
   format: ValueFormat;
   ci?: CI;
 }

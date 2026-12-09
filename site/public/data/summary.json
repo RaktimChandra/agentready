@@ -198,7 +198,7 @@
   {
    "id": "resolved-not-ready",
    "headline": "Only {rgr} of patches that pass the hidden tests would clear review untouched.",
-   "detail": "Of {n_resolved} resolved patches, {block} carry something a maintainer would refuse outright, most often a reproduction script left in the repository.",
+   "detail": "Of {n_resolved} resolved patches, {block} carry something a maintainer would refuse outright. The gate they fail most often is “{top_gate}”.",
    "values": {
     "rgr": {
      "value": 0.3535,
@@ -215,13 +215,17 @@
     "block": {
      "value": 0.3286,
      "format": "percent"
+    },
+    "top_gate": {
+     "value": "AR-SCRATCH",
+     "format": "text"
     }
    }
   },
   {
    "id": "ranks-move",
    "headline": "Ranking by merge-readiness reshuffles the table: {moved} of {n} submissions change place.",
-   "detail": "The two rankings still agree broadly (Kendall τ = {tau}), but the biggest mover climbs {rise} places and another falls {fall}.",
+   "detail": "The two rankings still agree broadly (Kendall τ = {tau}), but {rise_name} climbs {rise} places and {fall_name} falls {fall}.",
    "values": {
     "moved": {
      "value": 36,
@@ -242,6 +246,14 @@
     "rise": {
      "value": 13,
      "format": "integer"
+    },
+    "rise_name": {
+     "value": "Wren 2.0 + Lyra 1.5",
+     "format": "text"
+    },
+    "fall_name": {
+     "value": "Osprey 3.2 + Atlas 4",
+     "format": "text"
     },
     "fall": {
      "value": 20,

@@ -80,16 +80,19 @@ A **KeyFinding** carries its own numbers so the site never hard-codes them:
 }
 ```
 
-`{name}` in `headline`/`detail` is replaced by `values[name]`, formatted by `format`:
+`{name}` in `headline`/`detail` is replaced by `values[name]`, formatted by `format`.
+`value` is a number for every format except `text`, where it is a string (a submission
+name, a repository, a gate id):
 
-| `format`  | Input                   | Rendered                       |
-| --------- | ----------------------- | ------------------------------ |
-| `percent` | fraction                | `41%` (one decimal below 10 %) |
-| `pp`      | difference of fractions | `12 points`                    |
-| `integer` | count                   | `15,020`                       |
-| `number`  | any                     | `1.7`                          |
-| `ratio`   | multiplier              | `3.1×`                         |
-| `tau`     | correlation             | `0.58`                         |
+| `format`  | Input                   | Rendered                                                                                                                        |
+| --------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `percent` | fraction                | `41%` (one decimal below 10 %)                                                                                                  |
+| `pp`      | difference of fractions | `12 points`                                                                                                                     |
+| `integer` | count                   | `15,020`                                                                                                                        |
+| `number`  | any                     | `1.7`                                                                                                                           |
+| `ratio`   | multiplier              | `3.1×`                                                                                                                          |
+| `tau`     | correlation             | `0.58`                                                                                                                          |
+| `text`    | string                  | shown verbatim; a gate id (`"AR-SCRATCH"`) is shown as its title from `gates.json` (`No scratch files`), falling back to the id |
 
 ### `leaderboard.json`
 

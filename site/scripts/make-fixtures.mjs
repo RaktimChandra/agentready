@@ -843,6 +843,7 @@ const pooledBlock =
   main.pooled.nResolved;
 const flagged = gates.filter((g) => g.gold_fail_rate > 0.05);
 const churnC = contrasts[0];
+const topGate = Object.entries(pooledGateRates).reduce((a, b) => (b[1] > a[1] ? b : a))[0];
 
 const summary = {
   schema_version: '1.0',
@@ -892,11 +893,12 @@ const summary = {
       id: 'resolved-not-ready',
       headline: 'Only {rgr} of patches that pass the hidden tests would clear review untouched.',
       detail:
-        'Of {n_resolved} resolved patches, {block} carry something a maintainer would refuse outright, most often a reproduction script left in the repository.',
+        'Of {n_resolved} resolved patches, {block} carry something a maintainer would refuse outright. The gate they fail most often is “{top_gate}”.',
       values: {
         rgr: { value: main.pooled.rgr.value, format: 'percent', ci: main.pooled.rgr.ci },
         n_resolved: { value: main.pooled.nResolved, format: 'integer' },
         block: { value: round(pooledBlock), format: 'percent' },
+        top_gate: { value: topGate, format: 'text' },
       },
     },
     {
@@ -904,12 +906,14 @@ const summary = {
       headline:
         'Ranking by merge-readiness reshuffles the table: {moved} of {n} submissions change place.',
       detail:
-        'The two rankings still agree broadly (Kendall τ = {tau}), but the biggest mover climbs {rise} places and another falls {fall}.',
+        'The two rankings still agree broadly (Kendall τ = {tau}), but {rise_name} climbs {rise} places and {fall_name} falls {fall}.',
       values: {
         moved: { value: leaderboard.filter((e) => shift(e) !== 0).length, format: 'integer' },
         n: { value: S, format: 'integer' },
         tau: { value: main.pooled.tau.value, format: 'tau', ci: main.pooled.tau.ci },
         rise: { value: shift(rise), format: 'integer' },
+        rise_name: { value: rise.name, format: 'text' },
+        fall_name: { value: fall.name, format: 'text' },
         fall: { value: -shift(fall), format: 'integer' },
       },
     },

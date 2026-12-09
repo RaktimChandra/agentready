@@ -62,7 +62,27 @@ export function formatValue(value: number, format: ValueFormat): string {
       return `${formatNumber(value, 1)}×`;
     case 'tau':
       return formatNumber(value, 2).replace(/^(-?)0?\./, '$10.');
+    case 'text':
+      return String(value);
   }
+}
+
+/** Context for rendering finding values that name things. */
+export interface TemplateContext {
+  /** Gate id to display title, from gates.json. */
+  gateTitles?: Readonly<Record<string, string>>;
+}
+
+/**
+ * Format one finding value. `text` values (and any string value) are shown verbatim, except
+ * that a known gate id is replaced by the gate's title.
+ */
+export function formatFindingValue(v: FindingValue, ctx: TemplateContext = {}): string {
+  if (v.format === 'text' || typeof v.value === 'string') {
+    const text = String(v.value);
+    return ctx.gateTitles?.[text] ?? text;
+  }
+  return formatValue(v.value, v.format);
 }
 
 /** "38–44%" for percentages, "0.58–0.71" otherwise. */
@@ -110,6 +130,7 @@ export type TemplatePart =
 export function renderTemplate(
   template: string,
   values: Record<string, FindingValue>,
+  ctx: TemplateContext = {},
 ): TemplatePart[] {
   const parts: TemplatePart[] = [];
   const re = /\{(\w+)\}/g;
@@ -118,8 +139,7 @@ export function renderTemplate(
     const name = m[1] ?? '';
     const value = values[name];
     if (m.index > last) parts.push({ kind: 'text', text: template.slice(last, m.index) });
-    if (value)
-      parts.push({ kind: 'value', name, text: formatValue(value.value, value.format), value });
+    if (value) parts.push({ kind: 'value', name, text: formatFindingValue(value, ctx), value });
     else parts.push({ kind: 'text', text: m[0] });
     last = m.index + m[0].length;
   }
@@ -127,8 +147,12 @@ export function renderTemplate(
   return parts;
 }
 
-export function templateToString(template: string, values: Record<string, FindingValue>): string {
-  return renderTemplate(template, values)
+export function templateToString(
+  template: string,
+  values: Record<string, FindingValue>,
+  ctx: TemplateContext = {},
+): string {
+  return renderTemplate(template, values, ctx)
     .map((p) => p.text)
     .join('');
 }

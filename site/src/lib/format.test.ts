@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   formatCI,
   formatDate,
+  formatFindingValue,
   formatInteger,
   formatNumber,
   formatP,
@@ -101,5 +102,36 @@ describe('renderTemplate', () => {
 
   it('handles templates with no placeholders', () => {
     expect(renderTemplate('Plain text.', values)).toEqual([{ kind: 'text', text: 'Plain text.' }]);
+  });
+});
+
+describe('text values', () => {
+  const values = {
+    gate: { value: 'AR-SCRATCH', format: 'text' as const },
+    who: { value: 'Kestrel 2.0 + Lyra 1.5', format: 'text' as const },
+    other: { value: 'AR-NOT-A-GATE', format: 'text' as const },
+    n: { value: 3, format: 'integer' as const },
+  };
+
+  it('renders strings verbatim', () => {
+    expect(formatFindingValue(values.who)).toBe('Kestrel 2.0 + Lyra 1.5');
+    expect(templateToString('{who} climbs {n} places.', values)).toBe(
+      'Kestrel 2.0 + Lyra 1.5 climbs 3 places.',
+    );
+  });
+
+  it('shows a gate id as its title when gates.json supplies one, else the id', () => {
+    const ctx = { gateTitles: { 'AR-SCRATCH': 'No scratch files' } };
+    expect(templateToString('Most often: {gate}.', values, ctx)).toBe(
+      'Most often: No scratch files.',
+    );
+    expect(templateToString('Most often: {gate}.', values)).toBe('Most often: AR-SCRATCH.');
+    expect(formatFindingValue(values.other, ctx)).toBe('AR-NOT-A-GATE');
+  });
+
+  it('marks the part as a value so it can be styled', () => {
+    const parts = renderTemplate('{who}', values);
+    expect(parts).toHaveLength(1);
+    expect(parts[0]).toMatchObject({ kind: 'value', name: 'who', text: 'Kestrel 2.0 + Lyra 1.5' });
   });
 });

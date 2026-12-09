@@ -6,15 +6,15 @@ import { VerdictBar } from '../charts/VerdictBar';
 import { ResourceStatus } from '../components/Status';
 import { StatFigure } from '../components/StatFigure';
 import { Template } from '../components/Template';
-import { all, useLeaderboard, useSummary } from '../data/load';
-import type { LeaderboardEntry, Summary, Verdict } from '../data/types';
+import { all, useGates, useLeaderboard, useSummary } from '../data/load';
+import type { GateInfo, LeaderboardEntry, Summary, Verdict } from '../data/types';
 import { formatCI, formatInteger, formatPercent, formatValue } from '../lib/format';
 import { describeShift, rankShift } from '../lib/rank';
 import { numberWord, ordinal } from '../lib/words';
 import './Overview.css';
 
 export function Overview() {
-  const res = all(useSummary(), useLeaderboard());
+  const res = all(useSummary(), useLeaderboard(), useGates());
   if (res.status !== 'ready') {
     return (
       <div className="wrap">
@@ -22,8 +22,8 @@ export function Overview() {
       </div>
     );
   }
-  const [summary, board] = res.data;
-  return <OverviewBody summary={summary} entries={board.submissions} />;
+  const [summary, board, gates] = res.data;
+  return <OverviewBody summary={summary} entries={board.submissions} gates={gates.gates} />;
 }
 
 function pooledVerdicts(entries: LeaderboardEntry[]): Record<Verdict, number> {
@@ -33,7 +33,16 @@ function pooledVerdicts(entries: LeaderboardEntry[]): Record<Verdict, number> {
   return { ready: sum('ready'), review: sum('review'), block: sum('block') };
 }
 
-function OverviewBody({ summary, entries }: { summary: Summary; entries: LeaderboardEntry[] }) {
+function OverviewBody({
+  summary,
+  entries,
+  gates,
+}: {
+  summary: Summary;
+  entries: LeaderboardEntry[];
+  gates: GateInfo[];
+}) {
+  const gateTitles = Object.fromEntries(gates.map((g) => [g.id, g.title]));
   const { study, headline, top } = summary;
   const nGates = Object.keys(entries[0]?.gate_fail_rates ?? {}).length;
   const shifts = entries.map((e) => Math.abs(rankShift(e)));
@@ -171,11 +180,11 @@ function OverviewBody({ summary, entries }: { summary: Summary; entries: Leaderb
                 {String(i + 1).padStart(2, '0')}
               </span>
               <p className="finding__head">
-                <Template template={f.headline} values={f.values} />
+                <Template template={f.headline} values={f.values} context={{ gateTitles }} />
               </p>
               {f.detail && (
                 <p className="finding__detail">
-                  <Template template={f.detail} values={f.values} />
+                  <Template template={f.detail} values={f.values} context={{ gateTitles }} />
                 </p>
               )}
             </li>

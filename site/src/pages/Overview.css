@@ -194,3 +194,7 @@
     font-size: var(--step-2);
   }
 }
+
+.finding .tvalue {
+  font-weight: 500;
+}
