@@ -302,11 +302,19 @@ def own_files(repo: Repo, start: str, end: str) -> set[str] | None:
     return {f for f in out.splitlines() if f}
 
 
-def split_diff(repo: Repo, start: str, end: str) -> tuple[str, str, list[str]]:
+def split_diff(
+    repo: Repo, start: str, end: str, branch_range: bool = False
+) -> tuple[str, str, list[str]]:
+    """Gold and test diffs for ``start..end``.
+
+    ``branch_range`` marks a range that walks the PR branch itself (merge-base or fork
+    point to head), where branches merged *into* the PR must be filtered out. A range
+    ending in the landing merge commit is already exactly the PR's change.
+    """
     files = [
         f for f in repo.git("diff", "--name-only", "--no-renames", start, end).splitlines() if f
     ]
-    own = own_files(repo, start, end)
+    own = own_files(repo, start, end) if branch_range else None
     if own is not None:
         files = [f for f in files if f in own]
     gold_files = [f for f in files if not is_test_path(f)]
@@ -327,7 +335,7 @@ def build_instance(repo: Repo, ref: InstanceRef, patches: list[str]) -> Instance
     claims = preimage_claims(patches)
     base, strategy, hit, total = choose_base(repo, head, claims)
     start, end, gold_strategy = gold_range(repo, ref, head, base, strategy)
-    gold, test, gold_files = split_diff(repo, start, end)
+    gold, test, gold_files = split_diff(repo, start, end, gold_strategy == "merge-base")
     if not gold and strategy == "head-ancestor":
         # The PR's last commit only added tests (Django's "Refs #…" commits); the
         # fix sits one or two commits earlier on the same rebased branch.
@@ -347,7 +355,7 @@ def build_instance(repo: Repo, ref: InstanceRef, patches: list[str]) -> Instance
         if merges:
             start = repo.git("merge-base", head, f"{merges[0]}^1").strip()
             end, gold_strategy = head, "fork-point"
-            gold, test, gold_files = split_diff(repo, start, end)
+            gold, test, gold_files = split_diff(repo, start, end, branch_range=True)
     if gold and gold_strategy in {"merge-commit", "squash-commit", "fork-point"}:
         base, strategy, hit = fix_free_base(repo, head, claims, gold, start, base, strategy, hit)
     created = repo.git("log", "-1", "--format=%cI", head).strip()
