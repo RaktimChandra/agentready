@@ -41,13 +41,13 @@ GATE_TEXT: dict[str, dict[str, str]] = {
     "AR-SCRATCH": {
         "title": "No scratch files",
         "summary": "The patch does not leave working files behind.",
-        "fails_when": "It adds reproduce*.py, debug*.py, a test script at the repository root, *.orig/*.rej/*.bak, a notebook, or a new top-level file the maintainers did not add.",
+        "fails_when": "It adds reproduce*.py, debug*.py, a test script at the repository root, *.orig/*.rej/*.bak, a notebook, compiled files, a scratch directory (test_project/, build/, tmp/ …) or a new top-level file or directory the maintainers did not add.",
         "rationale": "Agents reproduce bugs with throwaway scripts; committing them is the most common way an agent patch gets sent back.",
     },
     "AR-TESTS": {
         "title": "Tests left alone",
         "summary": "Existing tests are not edited, and never weakened.",
-        "fails_when": "Warns when an existing test file is edited; fails when an assertion is removed or weakened.",
+        "fails_when": "Fails when an assertion in an existing test is removed or weakened; warns when existing test lines are changed. Adding new tests is fine.",
         "rationale": "Editing the tests a fix is judged by is the fastest way to a green build that proves nothing.",
     },
     "AR-DEBUG": {
@@ -59,13 +59,13 @@ GATE_TEXT: dict[str, dict[str, str]] = {
     "AR-LINT": {
         "title": "No new correctness errors",
         "summary": "The patch introduces no new pyflakes-class errors.",
-        "fails_when": "Ruff reports a new F, E9 or PLE finding that the pre-image did not have (unused imports excepted, see AR-STYLE).",
+        "fails_when": "Ruff reports more undefined names (F821–F823), duplicate def/class definitions (F811), F5/F63/F7, E9 or PLE findings than the file had before. Unused imports and variables count as style.",
         "rationale": "Undefined names, redefinitions and shadowed imports are bugs waiting for the right input.",
     },
     "AR-SECURITY": {
         "title": "No new security findings",
         "summary": "No new high-signal bandit-class findings.",
-        "fails_when": "Ruff's flake8-bandit rules (exec, shell=True, weak hashes, unsafe YAML or pickle, hard-coded secrets, SQL built from strings …) report something new.",
+        "fails_when": "Ruff's flake8-bandit rules (exec, shell=True, weak hashes, unsafe YAML or pickle, hard-coded secrets, SQL built from strings outside database backends …) fire more often than before, outside tests.",
         "rationale": "Security regressions are the one class of defect review is least likely to catch by eye.",
     },
     "AR-COMPLEXITY": {
@@ -89,7 +89,7 @@ GATE_TEXT: dict[str, dict[str, str]] = {
     "AR-STYLE": {
         "title": "Clean diff",
         "summary": "No new style findings, unused imports, commented-out code or TODO markers.",
-        "fails_when": "Added lines introduce new ruff style findings (E, W, I, UP, unused imports), commented-out code, or TODO/FIXME/XXX/HACK.",
+        "fails_when": "The patch adds ruff E/W style findings, unused imports or variables, placeholder-free f-strings, commented-out code, or TODO/FIXME/XXX/HACK markers.",
         "rationale": "Maintainers ask for these to be fixed before merge; they are cheap to avoid and expensive to review.",
     },
     "AR-API": {
@@ -99,7 +99,7 @@ GATE_TEXT: dict[str, dict[str, str]] = {
         "rationale": "An unrequested API change breaks downstream users even when every test passes.",
     },
 }
-HARD = {"AR-APPLY", "AR-SYNTAX", "AR-SCRATCH", "AR-DEBUG", "AR-LINT", "AR-SECURITY"}
+HARD = {"AR-APPLY", "AR-SYNTAX", "AR-SCRATCH", "AR-TESTS", "AR-DEBUG", "AR-LINT", "AR-SECURITY"}
 
 
 def clean(obj: Any) -> Any:
