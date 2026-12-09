@@ -43,7 +43,7 @@ Intervals are 95 % paired bootstrap CIs over the 500 tasks.
   53rd to 27th: 92 % of its resolved patches are ready. Amazon Q Developer Agent (v20250405-dev)
   falls from 4th to 73rd: 326 of the 327 patches it resolves strip the final newline from the files
   they edit, so none clears the style gate. All of them would still be merged after a trivial fix,
-  which is why the site also reports the not-blocked rate.
+  which is why the site shows each submission's ready / review / block mix next to its rank.
 * **The gates are not simply strict.** No hard gate fails on any of the 500 human patches. The
   soft gates fire on 0.2–2.4 % of them.
 
