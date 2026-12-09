@@ -235,3 +235,65 @@ def _mover(board: list[dict[str, Any]], i: int) -> dict[str, Any]:
 def write(findings: dict[str, Any], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(findings, indent=1, default=float))
+
+
+def key_findings(f: dict[str, Any]) -> list[dict[str, Any]]:
+    """The Overview's findings, as templates plus the numbers they quote."""
+    h, s, top = f["headline"], f["study"], f["top"]
+    gates = sorted(f["gates"], key=lambda g: g["agent_fail_rate"], reverse=True)
+    hard = [
+        g
+        for g in gates
+        if g["id"] in {"AR-APPLY", "AR-SYNTAX", "AR-SCRATCH", "AR-DEBUG", "AR-LINT", "AR-SECURITY"}
+    ]
+    rise = top["largest_rise"]
+    return [
+        {
+            "id": "resolved-not-ready",
+            "headline": "Only {rgr} of patches that pass the hidden tests would clear review untouched.",
+            "detail": "Across {n} resolved patches from {subs} submissions, {block} would be blocked outright and {review} sent back for review.",
+            "values": {
+                "rgr": {"format": "percent", **h["ready_given_resolved"]},
+                "n": {"format": "integer", "value": s["n_resolved_patches"]},
+                "subs": {"format": "integer", "value": s["n_submissions"]},
+                "block": {"format": "percent", "value": h["block_given_resolved"]},
+                "review": {"format": "percent", "value": h["review_given_resolved"]},
+            },
+        },
+        {
+            "id": "gold-calibration",
+            "headline": "The maintainers' own patches clear the same gates {gold} of the time.",
+            "detail": "Every gate is checked against the {n} human patches that were actually merged; that gap of {gap} is the distance between passing tests and being mergeable.",
+            "values": {
+                "gold": {"format": "percent", **h["gold_ready_rate"]},
+                "n": {"format": "integer", "value": s["n_instances"]},
+                "gap": {
+                    "format": "pp",
+                    "value": h["gold_ready_rate"]["value"] - h["ready_given_resolved"]["value"],
+                },
+            },
+        },
+        {
+            "id": "top-blocker",
+            "headline": "The most common blocker is {gate}: {rate} of resolved agent patches trip it.",
+            "detail": "On the maintainers' patches the same gate fires {gold} of the time.",
+            "values": {
+                "gate": {"format": "text", "value": hard[0]["id"]},
+                "rate": {"format": "percent", "value": hard[0]["agent_fail_rate"]},
+                "gold": {"format": "percent", "value": hard[0]["gold_fail_rate"]},
+            },
+        },
+        {
+            "id": "rankings-disagree",
+            "headline": "Ranked by merge-readiness, {moved} of {subs} submissions change place.",
+            "detail": "Kendall's τ between the two rankings is {tau}. {name} moves from #{from} to #{to}.",
+            "values": {
+                "moved": {"format": "integer", "value": h["n_rank_changes"]},
+                "subs": {"format": "integer", "value": s["n_submissions"]},
+                "tau": {"format": "tau", **h["kendall_tau"]},
+                "name": {"format": "text", "value": rise["name"]},
+                "from": {"format": "integer", "value": rise["rank_resolved"]},
+                "to": {"format": "integer", "value": rise["rank_mrr"]},
+            },
+        },
+    ]

@@ -54,6 +54,7 @@ ignore = ["PLR0913", "PLR2004", "PLR0911", "PLR0912"]
 "src/agentready/study/*" = ["PLR0917", "PLC0415", "RUF001", "RUF002"]
 # Gate prose for the site reads better as unbroken sentences.
 "src/agentready/study/export.py" = ["E501"]
+"src/agentready/study/analyse.py" = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
