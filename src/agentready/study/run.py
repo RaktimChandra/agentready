@@ -93,7 +93,9 @@ def score_task(
         gold = check(
             inst["gold_patch"], gold_provider, None, policy, {"instance_id": inst["instance_id"]}
         )
-        rows.append(_row("gold", inst, True, True, gold, (time.perf_counter() - t) * 1000))
+        gold_row = _row("gold", inst, True, True, gold, (time.perf_counter() - t) * 1000)
+        gold_row["verdict_abs"], gold_row["score_abs"] = gold.verdict, gold.score
+        rows.append(gold_row)
         finds.append(_findings("gold", inst["instance_id"], gold))
 
         jobs = [
@@ -111,9 +113,15 @@ def score_task(
             task.predictions, check_many(jobs, policy), strict=True
         ):
             now = time.perf_counter()
-            rows.append(_row(sub, inst, resolved, bool(patch.strip()), rep, (now - t) * 1000))
+            row = _row(sub, inst, resolved, bool(patch.strip()), rep, (now - t) * 1000)
+            if resolved:
+                # Gold has no reference of its own, so the gold-vs-agent comparison scores
+                # resolved agent patches the same way: absolute thresholds, no reference.
+                alone = check(patch, provider, None, policy, {"instance_id": inst["instance_id"]})
+                row["verdict_abs"], row["score_abs"] = alone.verdict, alone.score
+            rows.append(row)
             finds.append(_findings(sub, inst["instance_id"], rep))
-            t = now
+            t = time.perf_counter()
     finally:
         for p in (provider, base_tree, gold_provider):
             p.close()
@@ -148,35 +156,73 @@ def run(
     limit: int | None = None,
     sample: int | None = None,
 ) -> pd.DataFrame:
+    """Score all tasks, checkpointing after every instance.
+
+    Rows and findings are appended to ``rows-<policy>.jsonl`` and
+    ``gate-findings-<policy>.jsonl`` as each instance finishes, so an interrupted run
+    resumes where it stopped; the parquet table is written once everything is scored.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
     workers = workers or max(1, (os.cpu_count() or 2))
-    rows: list[dict[str, Any]] = []
+    rows_path = out_dir / f"rows-{policy_name}.jsonl"
     findings_path = out_dir / f"gate-findings-{policy_name}.jsonl"
-    started = time.perf_counter()
-    with ProcessPoolExecutor(max_workers=workers) as pool, findings_path.open("w") as fh:
+    done = _done_instances(rows_path)
+    todo = [
+        t
+        for t in tasks(raw, instances_path, limit, sample)
+        if t.instance["instance_id"] not in done
+    ]
+    failed: list[str] = []
+    started, scored = time.perf_counter(), 0
+    with (
+        ProcessPoolExecutor(max_workers=workers) as pool,
+        rows_path.open("a") as rows_fh,
+        findings_path.open("a") as find_fh,
+    ):
         futures = {
             pool.submit(score_task, t, str(repos_root), policy_name): t.instance["instance_id"]
-            for t in tasks(raw, instances_path, limit, sample)
+            for t in todo
         }
-        failed: list[str] = []
-        for done, fut in enumerate(as_completed(futures), 1):
+        for n, fut in enumerate(as_completed(futures), 1):
             try:
-                r, f = fut.result()
-            except Exception as exc:  # one bad instance must not lose the other 499
+                rows, finds = fut.result()
+            except Exception as exc:  # one bad instance must not lose the others
                 failed.append(f"{futures[fut]}: {exc!r}")
                 continue
-            rows += r
-            for item in f:
-                fh.write(json.dumps(item) + "\n")
-            if done % 25 == 0:
-                rate = len(rows) / (time.perf_counter() - started)
+            find_fh.writelines(json.dumps(item) + "\n" for item in finds)
+            # Gold goes last: its presence marks the instance complete on resume.
+            rows.sort(key=lambda r: r["submission"] == "gold")
+            rows_fh.writelines(json.dumps(row) + "\n" for row in rows)
+            rows_fh.flush()
+            find_fh.flush()
+            scored += len(rows)
+            if n % 25 == 0:
+                rate = scored / (time.perf_counter() - started)
                 print(
-                    f"{done}/{len(futures)} instances · {len(rows)} patches · {rate:.1f} patches/s",
+                    f"{len(done) + n}/{len(done) + len(todo)} instances · {rate:.1f} patches/s",
                     flush=True,
                 )
     if failed:
         (out_dir / f"failed-{policy_name}.txt").write_text("\n".join(failed) + "\n")
         print(f"{len(failed)} instances failed; see failed-{policy_name}.txt", flush=True)
-    df = pd.DataFrame(rows).sort_values(["submission", "instance_id"]).reset_index(drop=True)
+    df = pd.read_json(rows_path, lines=True)
+    df = df.drop_duplicates(["submission", "instance_id"], keep="last")
+    df = df.sort_values(["submission", "instance_id"]).reset_index(drop=True)
     df.to_parquet(out_dir / f"scores-{policy_name}.parquet", index=False)
     return df
+
+
+def _done_instances(rows_path: Path) -> set[str]:
+    """Instances whose gold row was written: their submission rows were written with it."""
+    if not rows_path.exists():
+        return set()
+    done = set()
+    with rows_path.open() as fh:
+        for line in fh:
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:  # a line cut short by an interruption
+                continue
+            if row.get("submission") == "gold":
+                done.add(row["instance_id"])
+    return done
