@@ -3,7 +3,7 @@ from agentready.gates.lint import LintGate
 from agentready.gates.security import SecurityGate
 from agentready.gates.style import StyleGate
 from agentready.models import Policy
-from tests.support import MemoryProvider, run_gate
+from tests.support import MemoryProvider, audit_context, run_gate
 
 
 def test_new_undefined_name_fails_lint() -> None:
@@ -72,3 +72,18 @@ def test_unused_import_is_style_not_a_lint_failure() -> None:
     styled = StyleGate().evaluate(ctx, Policy.load())
     assert styled.status == "warn"
     assert "F401" in {finding.rule for finding in styled.findings}
+
+
+def test_house_style_rewrites_are_not_style_findings() -> None:
+    # django__django-11138 (gold) adds %-formatted SQL, Django's house style (UP031).
+    result = StyleGate().evaluate(audit_context("up031_house_style"), Policy.load())
+    assert result.status == "pass"
+    assert result.metrics["new_style"] == 0
+
+
+def test_whitespace_findings_remain_style() -> None:
+    text = "--- a/a.py\n+++ b/a.py\n@@ -1 +1,2 @@\n x = 1\n+y = 2   \n"
+    ctx = build_context(text, MemoryProvider({"a.py": b"x = 1\n"}))
+    result = StyleGate().evaluate(ctx, Policy.load())
+    assert result.status == "warn"
+    assert {f.rule for f in result.findings} == {"W291"}
