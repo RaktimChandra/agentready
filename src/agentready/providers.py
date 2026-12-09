@@ -87,10 +87,17 @@ class _CatFile:
         stdin, stdout = self._pipes()
         stdin.write(name.encode("utf-8", "surrogateescape") + b"\n")
         stdin.flush()
-        header = stdout.readline().split()
-        if len(header) != 3:
-            if not header:
-                raise ProviderError("git cat-file exited unexpectedly")
+        line = stdout.readline()
+        if not line:
+            raise ProviderError("git cat-file exited unexpectedly")
+        # "<name> missing" echoes the name, which may contain spaces; a hit is always
+        # "<sha> <type> <size>".
+        header = line.split()
+        if (
+            line.rstrip().endswith((b" missing", b" ambiguous"))
+            or len(header) != 3
+            or not header[2].isdigit()
+        ):
             return None
         content = stdout.read(int(header[2]) + 1)[:-1]
         return content if header[1] == b"blob" else None
