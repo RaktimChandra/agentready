@@ -6,8 +6,8 @@ max_fuzz = 3
 flag_new_toplevel = false
 
 ruff_target_version = "py39"
-lint_correctness = ["F", "E9", "PLE"]
-lint_style = ["E", "W", "F401"]
+lint_correctness = ["F821", "F822", "F823", "F811", "F5", "F63", "F7", "E9", "PLE"]
+lint_style = ["E", "W", "F"]
 lint_style_ignore = ["E501"]
 security_rules = [
   "S102", "S103", "S105", "S106", "S107", "S108", "S113", "S301", "S307",

@@ -20,7 +20,7 @@ import shutil
 import subprocess
 import tempfile
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cache
 from pathlib import Path
 
@@ -29,6 +29,8 @@ from ruff.__main__ import find_ruff_bin
 from agentready.models import FileChange, PatchContext, Policy
 
 COMMENTED_OUT_CODE = "ERA001"
+REDEFINITION = "F811"
+_DEFINITION = re.compile(r"(?:async\s+def|def|class)\s")
 _LINE_BREAK = re.compile(r"\r\n|\r|\n")
 _CODE = re.compile(r"([A-Z]+)(\d*)")
 
@@ -39,6 +41,7 @@ class LintFinding:
     line: int
     rule: str
     message: str
+    code: str = ""  # the stripped post-image line, filled in for introduced findings
 
 
 def new_findings(ctx: PatchContext, policy: Policy) -> list[LintFinding]:
@@ -115,7 +118,7 @@ def _introduced(
                 f.line,
             ),
         )
-        introduced += ranked[:excess]
+        introduced += [replace(f, code=_text(post_lines, f.line)) for f in ranked[:excess]]
     return introduced
 
 
@@ -129,8 +132,11 @@ def _key(lines: list[str], finding: LintFinding) -> tuple[str, str]:
     Takes the file's lines pre-split: splitting per finding was quadratic on large
     modules with thousands of style findings.
     """
-    text = lines[finding.line - 1] if 0 < finding.line <= len(lines) else ""
-    return finding.rule, " ".join(text.split())
+    return finding.rule, " ".join(_text(lines, finding.line).split())
+
+
+def _text(lines: list[str], line: int) -> str:
+    return lines[line - 1].strip() if 0 < line <= len(lines) else ""
 
 
 def _run_ruff(
@@ -196,14 +202,23 @@ def _ruff_binary() -> str:
 
 
 def correctness(findings: list[LintFinding], policy: Policy) -> list[LintFinding]:
-    return [f for f in findings if _family(f.rule, policy) == "correctness"]
+    return [f for f in findings if _family(f, policy) == "correctness"]
 
 
 def style(findings: list[LintFinding], policy: Policy) -> list[LintFinding]:
-    return [f for f in findings if _family(f.rule, policy) == "style"]
+    return [f for f in findings if _family(f, policy) == "style"]
 
 
-def _family(rule: str, policy: Policy) -> str | None:
+def _family(finding: LintFinding, policy: Policy) -> str | None:
+    family = _selected_family(finding.rule, policy)
+    if family == "correctness" and finding.rule == REDEFINITION:
+        # A duplicate def/class silently discards the first definition; a repeated import
+        # (a local `import re` shadowing the module-level one) is merely redundant.
+        return "correctness" if _DEFINITION.match(finding.code) else "style"
+    return family
+
+
+def _selected_family(rule: str, policy: Policy) -> str | None:
     """The family whose most specific selector claims `rule`, as ruff resolves select lists:
     `E9` (correctness) beats `E` (style) for `E902`, and `F401` (style) beats `F` for `F401`.
     Ties go to correctness."""

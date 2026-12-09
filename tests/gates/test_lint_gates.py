@@ -1,3 +1,5 @@
+import pytest
+
 from agentready.context import build_context
 from agentready.gates.lint import LintGate
 from agentready.gates.security import SecurityGate
@@ -107,3 +109,26 @@ def test_s608_is_exempt_under_db_paths_only() -> None:
     text = f"{header}+def f(cursor, table, key):\n{line}"
     elsewhere = build_context(text, MemoryProvider({"pkg/report.py": b"x = 1\n"}))
     assert SecurityGate().evaluate(elsewhere, Policy.load()).findings[0].rule == "S608"
+
+
+@pytest.mark.parametrize(
+    ("case", "rule"),
+    [
+        # 20240918_lingma-agent_lingma-swe-gpt-72b on django__django-12143: a local `import re`.
+        ("f811_reimport", "F811"),
+        # 20250503_patchpilot-v1.1-o4-mini on astropy__astropy-14096: `except ... as exc` unused.
+        ("f841_unused_local", "F841"),
+    ],
+)
+def test_redundant_code_is_style_not_a_lint_failure(case: str, rule: str) -> None:
+    ctx = audit_context(case)
+    assert LintGate().evaluate(ctx, Policy.load()).status == "pass"
+    assert rule in {f.rule for f in StyleGate().evaluate(ctx, Policy.load()).findings}
+
+
+def test_duplicate_definitions_still_fail_lint() -> None:
+    # 20240820_honeycomb on sympy__sympy-14711 adds a second `def __str__` / `def __radd__`.
+    result = LintGate().evaluate(audit_context("f811_duplicate_method"), Policy.load())
+    assert result.status == "fail"
+    assert {f.rule for f in result.findings} == {"F811"}
+    assert all(f.message.startswith("F811 Redefinition") for f in result.findings)
