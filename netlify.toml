@@ -1,0 +1,9 @@
+# Netlify: link this repository to a Netlify project and it builds the study site from site/.
+[build]
+  base = "site"
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  SITE_BASE = "/"
+  NODE_VERSION = "22"
