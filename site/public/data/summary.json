@@ -1,0 +1,307 @@
+{
+ "schema_version": "1.0",
+ "synthetic": true,
+ "generated_at": "2026-12-08",
+ "policy": "default",
+ "study": {
+  "n_submissions": 40,
+  "n_instances": 500,
+  "n_patches": 20000,
+  "n_repos": 12,
+  "date_first": "2023-11-01",
+  "date_last": "2025-05-12",
+  "bootstrap_resamples": 1000,
+  "ci_level": 0.95,
+  "gold_threshold": 0.05
+ },
+ "headline": {
+  "resolved_rate": {
+   "value": 0.455,
+   "ci": [
+    0.4357,
+    0.4728
+   ]
+  },
+  "mrr": {
+   "value": 0.1609,
+   "ci": [
+    0.1524,
+    0.169
+   ]
+  },
+  "ready_given_resolved": {
+   "value": 0.3535,
+   "ci": [
+    0.3427,
+    0.3638
+   ]
+  },
+  "gold_ready_rate": {
+   "value": 0.763,
+   "ci": [
+    0.727,
+    0.797
+   ]
+  },
+  "kendall_tau": {
+   "value": 0.644,
+   "ci": [
+    0.586,
+    0.68
+   ]
+  },
+  "n_rank_changes": 36,
+  "median_abs_rank_shift": 5
+ },
+ "top": {
+  "by_resolved": {
+   "id": "20250425_halyard_3_2_lyra_2",
+   "name": "Halyard 3.2 + Lyra 2",
+   "value": 0.776
+  },
+  "by_mrr": {
+   "id": "20241127_quill_3_3_corvus_3",
+   "name": "Quill 3.3 + Corvus 3",
+   "value": 0.328
+  },
+  "largest_rise": {
+   "id": "20241001_wren_2_0_lyra_1_5",
+   "name": "Wren 2.0 + Lyra 1.5",
+   "rank_resolved": 24,
+   "rank_mrr": 11
+  },
+  "largest_fall": {
+   "id": "20250216_osprey_3_2_atlas_4",
+   "name": "Osprey 3.2 + Atlas 4",
+   "rank_resolved": 9,
+   "rank_mrr": 29
+  }
+ },
+ "trend": {
+  "odds_ratio_per_year": {
+   "value": 0.84,
+   "ci": [
+    0.739,
+    0.954
+   ]
+  },
+  "p_value": 0.0075,
+  "odds_ratio_agent_vs_rag": {
+   "value": 0.522,
+   "ci": [
+    0.328,
+    0.831
+   ]
+  }
+ },
+ "contrasts": [
+  {
+   "metric": "churn",
+   "label": "Changed lines",
+   "agent_median": 13,
+   "gold_median": 8,
+   "p_value": 1e-12,
+   "effect_r": 0.67
+  },
+  {
+   "metric": "files_touched",
+   "label": "Files touched",
+   "agent_median": 1,
+   "gold_median": 1,
+   "p_value": 1e-12,
+   "effect_r": 0.87
+  },
+  {
+   "metric": "cc_delta",
+   "label": "Complexity added",
+   "agent_median": 1,
+   "gold_median": 0,
+   "p_value": 1e-12,
+   "effect_r": 0.87
+  }
+ ],
+ "policies": [
+  {
+   "policy": "lenient",
+   "mrr": {
+    "value": 0.2216,
+    "ci": [
+     0.211,
+     0.2329
+    ]
+   },
+   "ready_given_resolved": {
+    "value": 0.487,
+    "ci": [
+     0.4755,
+     0.4989
+    ]
+   },
+   "kendall_tau": {
+    "value": 0.737,
+    "ci": [
+     0.687,
+     0.77
+    ]
+   }
+  },
+  {
+   "policy": "default",
+   "mrr": {
+    "value": 0.1609,
+    "ci": [
+     0.1524,
+     0.169
+    ]
+   },
+   "ready_given_resolved": {
+    "value": 0.3535,
+    "ci": [
+     0.3427,
+     0.3638
+    ]
+   },
+   "kendall_tau": {
+    "value": 0.644,
+    "ci": [
+     0.586,
+     0.68
+    ]
+   }
+  },
+  {
+   "policy": "strict",
+   "mrr": {
+    "value": 0.1112,
+    "ci": [
+     0.1048,
+     0.1179
+    ]
+   },
+   "ready_given_resolved": {
+    "value": 0.2443,
+    "ci": [
+     0.2352,
+     0.2537
+    ]
+   },
+   "kendall_tau": {
+    "value": 0.562,
+    "ci": [
+     0.492,
+     0.6
+    ]
+   }
+  }
+ ],
+ "findings": [
+  {
+   "id": "resolved-not-ready",
+   "headline": "Only {rgr} of patches that pass the hidden tests would clear review untouched.",
+   "detail": "Of {n_resolved} resolved patches, {block} carry something a maintainer would refuse outright. The gate they fail most often is “{top_gate}”.",
+   "values": {
+    "rgr": {
+     "value": 0.3535,
+     "format": "percent",
+     "ci": [
+      0.3427,
+      0.3638
+     ]
+    },
+    "n_resolved": {
+     "value": 9100,
+     "format": "integer"
+    },
+    "block": {
+     "value": 0.3286,
+     "format": "percent"
+    },
+    "top_gate": {
+     "value": "AR-SCRATCH",
+     "format": "text"
+    }
+   }
+  },
+  {
+   "id": "ranks-move",
+   "headline": "Ranking by merge-readiness reshuffles the table: {moved} of {n} submissions change place.",
+   "detail": "The two rankings still agree broadly (Kendall τ = {tau}), but {rise_name} climbs {rise} places and {fall_name} falls {fall}.",
+   "values": {
+    "moved": {
+     "value": 36,
+     "format": "integer"
+    },
+    "n": {
+     "value": 40,
+     "format": "integer"
+    },
+    "tau": {
+     "value": 0.644,
+     "format": "tau",
+     "ci": [
+      0.586,
+      0.68
+     ]
+    },
+    "rise": {
+     "value": 13,
+     "format": "integer"
+    },
+    "rise_name": {
+     "value": "Wren 2.0 + Lyra 1.5",
+     "format": "text"
+    },
+    "fall_name": {
+     "value": "Osprey 3.2 + Atlas 4",
+     "format": "text"
+    },
+    "fall": {
+     "value": 20,
+     "format": "integer"
+    }
+   }
+  },
+  {
+   "id": "bigger-diffs",
+   "headline": "Resolved agent patches change a median of {agent} lines where the maintainers changed {gold}.",
+   "detail": "The gap holds instance by instance (paired Wilcoxon, effect size r = {r}).",
+   "values": {
+    "agent": {
+     "value": 13,
+     "format": "integer"
+    },
+    "gold": {
+     "value": 8,
+     "format": "integer"
+    },
+    "r": {
+     "value": 0.67,
+     "format": "number"
+    }
+   }
+  },
+  {
+   "id": "gold-calibration",
+   "headline": "The gates are not simply strict: they pass {gold} of the patches maintainers merged.",
+   "detail": "{flagged} of {gates} gates fire on more than {threshold} of gold patches; they are reported as noisy rather than tuned on agent data.",
+   "values": {
+    "gold": {
+     "value": 0.763,
+     "format": "percent"
+    },
+    "flagged": {
+     "value": 2,
+     "format": "integer"
+    },
+    "gates": {
+     "value": 12,
+     "format": "integer"
+    },
+    "threshold": {
+     "value": 0.05,
+     "format": "percent"
+    }
+   }
+  }
+ ]
+}

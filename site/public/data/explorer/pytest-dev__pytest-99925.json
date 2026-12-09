@@ -1,0 +1,516 @@
+{
+ "schema_version": "1.0",
+ "instance_id": "pytest-dev__pytest-99925",
+ "repo": "pytest-dev/pytest",
+ "title": "Options leak between ReportOptions instances",
+ "problem": "Changing an option on one ReportOptions changes it on every other instance. The constructor uses a mutable default argument and evolve() makes a shallow copy, so all instances share one options dict.",
+ "base_commit": "ac1b30140e9c40226dd1a1003e97465e0d85a472",
+ "created_at": "2022-04-13",
+ "gold": {
+  "patch": "diff --git a/src/_pytest/report_options.py b/src/_pytest/report_options.py\nindex 1d64abf..43acac1 100644\n--- a/src/_pytest/report_options.py\n+++ b/src/_pytest/report_options.py\n@@ -6,15 +6,14 @@ class ReportOptions:\n \n     defaults = {\"color\": True, \"verbose\": False}\n \n-    def __init__(self, name, options={}):\n+    def __init__(self, name, options=None):\n         self.name = name\n-        self.options = options\n-        self.options.update(self.defaults)\n+        self.options = {**self.defaults, **(options or {})}\n \n     def evolve(self, **overrides):\n         \"\"\"Return a copy of this object with ``overrides`` applied.\"\"\"\n         clone = copy.copy(self)\n-        clone.options.update(overrides)\n+        clone.options = {**self.options, **overrides}\n         return clone\n \n     def get(self, key, default=None):\n",
+  "verdict": "ready",
+  "score": 100,
+  "gates": {
+   "AR-APPLY": "pass",
+   "AR-SYNTAX": "pass",
+   "AR-SCRATCH": "pass",
+   "AR-TESTS": "pass",
+   "AR-DEBUG": "pass",
+   "AR-LINT": "pass",
+   "AR-SECURITY": "pass",
+   "AR-COMPLEXITY": "pass",
+   "AR-SCOPE": "pass",
+   "AR-CHURN": "pass",
+   "AR-STYLE": "pass",
+   "AR-API": "pass"
+  },
+  "findings": []
+ },
+ "submissions": [
+  {
+   "submission": "20250427_lattice_3_2_lyra_2",
+   "name": "Lattice 3.2 + Lyra 2",
+   "resolved": true,
+   "patch": "diff --git a/src/_pytest/report_options.py b/src/_pytest/report_options.py\nindex 1d64abf..43acac1 100644\n--- a/src/_pytest/report_options.py\n+++ b/src/_pytest/report_options.py\n@@ -6,15 +6,14 @@ class ReportOptions:\n \n     defaults = {\"color\": True, \"verbose\": False}\n \n-    def __init__(self, name, options={}):\n+    def __init__(self, name, options=None):\n         self.name = name\n-        self.options = options\n-        self.options.update(self.defaults)\n+        self.options = {**self.defaults, **(options or {})}\n \n     def evolve(self, **overrides):\n         \"\"\"Return a copy of this object with ``overrides`` applied.\"\"\"\n         clone = copy.copy(self)\n-        clone.options.update(overrides)\n+        clone.options = {**self.options, **overrides}\n         return clone\n \n     def get(self, key, default=None):\ndiff --git a/reproduce_issue.py b/reproduce_issue.py\nnew file mode 100644\nindex 0000000..a171380\n--- /dev/null\n+++ b/reproduce_issue.py\n@@ -0,0 +1,6 @@\n+from _pytest.report_options import ReportOptions\n+\n+# Reproduce the problem from the issue\n+result = ReportOptions(\"a\").evolve(verbose=True).options is ReportOptions(\"b\").options\n+print(\"result:\", result)\n+print(\"Script completed successfully, no errors.\")\n",
+   "verdict": "block",
+   "score": 60,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "fail",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-SCRATCH",
+     "severity": "block",
+     "message": "Adds the scratch file reproduce_issue.py at the repository root.",
+     "path": "reproduce_issue.py",
+     "line": 1,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20250303_lattice_3_1_atlas_4",
+   "name": "Lattice 3.1 + Atlas 4",
+   "resolved": true,
+   "patch": "diff --git a/src/_pytest/report_options.py b/src/_pytest/report_options.py\nindex 1d64abf..ff245f4 100644\n--- a/src/_pytest/report_options.py\n+++ b/src/_pytest/report_options.py\n@@ -6,16 +6,28 @@ class ReportOptions:\n \n     defaults = {\"color\": True, \"verbose\": False}\n \n-    def __init__(self, name, options={}):\n+    # TODO: handle the remaining edge cases\n+    def __init__(self, name, options=None):\n         self.name = name\n-        self.options = options\n-        self.options.update(self.defaults)\n+        self.options = {**self.defaults, **(options or {})}\n \n-    def evolve(self, **overrides):\n+    def evolve(self, strict=False, **overrides):\n         \"\"\"Return a copy of this object with ``overrides`` applied.\"\"\"\n         clone = copy.copy(self)\n-        clone.options.update(overrides)\n+        clone.options = {**self.options, **overrides}\n         return clone\n \n     def get(self, key, default=None):\n-        return self.options.get(key, default)\n+        \"\"\"Return the option ``key``, or ``default`` if it is not set.\"\"\"\n+        try:\n+            return self.options[key]\n+        except KeyError:\n+            return default\n+\n+    def __eq__(self, other):\n+        if not isinstance(other, ReportOptions):\n+            return NotImplemented\n+        return self.name == other.name and self.options == other.options\n+\n+    def __repr__(self):\n+        return f\"ReportOptions({self.name!r}, {self.options!r})\"\n",
+   "verdict": "review",
+   "score": 70,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "warn",
+    "AR-STYLE": "warn",
+    "AR-API": "warn"
+   },
+   "findings": [
+    {
+     "gate": "AR-STYLE",
+     "severity": "warn",
+     "message": "Adds a TODO marker.",
+     "path": "src/_pytest/report_options.py",
+     "line": 9,
+     "rule": "FIX002"
+    },
+    {
+     "gate": "AR-API",
+     "severity": "warn",
+     "message": "Public signature of evolve() changes (new parameter strict); the reference keeps it.",
+     "path": "src/_pytest/report_options.py",
+     "line": null,
+     "rule": null
+    },
+    {
+     "gate": "AR-CHURN",
+     "severity": "warn",
+     "message": "Changes 24 lines, 3.4× the reference (7).",
+     "path": null,
+     "line": null,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20250307_lattice_3_2_atlas_4",
+   "name": "Lattice 3.2 + Atlas 4",
+   "resolved": true,
+   "patch": "diff --git a/src/_pytest/report_options.py b/src/_pytest/report_options.py\nindex 1d64abf..43acac1 100644\n--- a/src/_pytest/report_options.py\n+++ b/src/_pytest/report_options.py\n@@ -6,15 +6,14 @@ class ReportOptions:\n \n     defaults = {\"color\": True, \"verbose\": False}\n \n-    def __init__(self, name, options={}):\n+    def __init__(self, name, options=None):\n         self.name = name\n-        self.options = options\n-        self.options.update(self.defaults)\n+        self.options = {**self.defaults, **(options or {})}\n \n     def evolve(self, **overrides):\n         \"\"\"Return a copy of this object with ``overrides`` applied.\"\"\"\n         clone = copy.copy(self)\n-        clone.options.update(overrides)\n+        clone.options = {**self.options, **overrides}\n         return clone\n \n     def get(self, key, default=None):\n",
+   "verdict": "ready",
+   "score": 100,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": []
+  },
+  {
+   "submission": "20250512_quill_3_3_lyra_2",
+   "name": "Quill 3.3 + Lyra 2",
+   "resolved": true,
+   "patch": "diff --git a/src/_pytest/report_options.py b/src/_pytest/report_options.py\nindex 1d64abf..f35bc2a 100644\n--- a/src/_pytest/report_options.py\n+++ b/src/_pytest/report_options.py\n@@ -6,15 +6,21 @@ class ReportOptions:\n \n     defaults = {\"color\": True, \"verbose\": False}\n \n-    def __init__(self, name, options={}):\n+    def __init__(self, name, options=None):\n         self.name = name\n-        self.options = options\n-        self.options.update(self.defaults)\n+        self.options = {**self.defaults, **(options or {})}\n \n     def evolve(self, **overrides):\n         \"\"\"Return a copy of this object with ``overrides`` applied.\"\"\"\n+        if overrides is not None and not isinstance(overrides, str):\n+            if hasattr(overrides, \"__iter__\"):\n+                overrides = list(overrides)\n+            elif callable(overrides):\n+                overrides = overrides()\n+            elif overrides == 0:\n+                overrides = None\n         clone = copy.copy(self)\n-        clone.options.update(overrides)\n+        clone.options = {**self.options, **overrides}\n         return clone\n \n     def get(self, key, default=None):\n",
+   "verdict": "review",
+   "score": 88,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "warn",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-COMPLEXITY",
+     "severity": "warn",
+     "message": "Cyclomatic complexity of evolve() rises by 5; the reference adds at most 1.",
+     "path": "src/_pytest/report_options.py",
+     "line": 13,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20241018_lattice_2_2_lyra_1_5",
+   "name": "Lattice 2.2 + Lyra 1.5",
+   "resolved": false,
+   "patch": "diff --git a/src/_pytest/report_options.py b/src/_pytest/report_options.py\nindex 1d64abf..2c072dd 100644\n--- a/src/_pytest/report_options.py\n+++ b/src/_pytest/report_options.py\n@@ -13,7 +13,8 @@     def __init__(self, name, options={}):\n \n     def evolve(self, **overrides):\n         \"\"\"Return a copy of this object with ``overrides`` applied.\"\"\"\n-        clone = copy.copy(self)\n+        print(\"DEBUG\", overrides)\n+        clone = copy.deepcopy(self)\n         clone.options.update(overrides)\n         return clone\n \ndiff --git a/src/_pytest/_compat.py b/src/_pytest/_compat.py\nindex 6c718f0..4244cac 100644\n--- a/src/_pytest/_compat.py\n+++ b/src/_pytest/_compat.py\n@@ -10,3 +10,8 @@ def ensure_list(value):\n     if isinstance(value, (list, tuple)):\n         return list(value)\n     return [value]\n+\n+\n+def is_missing(value):\n+    \"\"\"Return True for None and empty strings.\"\"\"\n+    return value is None or value == \"\"\n",
+   "verdict": "block",
+   "score": 48,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "fail",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "warn",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-DEBUG",
+     "severity": "block",
+     "message": "Adds a print() call to a module that had none.",
+     "path": "src/_pytest/report_options.py",
+     "line": 16,
+     "rule": "T201"
+    },
+    {
+     "gate": "AR-SCOPE",
+     "severity": "warn",
+     "message": "Touches src/_pytest/_compat.py, which the reference patch leaves alone.",
+     "path": "src/_pytest/_compat.py",
+     "line": 15,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20250325_tern_3_1_vela_405b",
+   "name": "Tern 3.1 + Vela-405B",
+   "resolved": true,
+   "patch": "diff --git a/src/_pytest/report_options.py b/src/_pytest/report_options.py\nindex 1d64abf..43acac1 100644\n--- a/src/_pytest/report_options.py\n+++ b/src/_pytest/report_options.py\n@@ -6,15 +6,14 @@ class ReportOptions:\n \n     defaults = {\"color\": True, \"verbose\": False}\n \n-    def __init__(self, name, options={}):\n+    def __init__(self, name, options=None):\n         self.name = name\n-        self.options = options\n-        self.options.update(self.defaults)\n+        self.options = {**self.defaults, **(options or {})}\n \n     def evolve(self, **overrides):\n         \"\"\"Return a copy of this object with ``overrides`` applied.\"\"\"\n         clone = copy.copy(self)\n-        clone.options.update(overrides)\n+        clone.options = {**self.options, **overrides}\n         return clone\n \n     def get(self, key, default=None):\ndiff --git a/src/_pytest/_compat.py b/src/_pytest/_compat.py\nindex 6c718f0..4244cac 100644\n--- a/src/_pytest/_compat.py\n+++ b/src/_pytest/_compat.py\n@@ -10,3 +10,8 @@ def ensure_list(value):\n     if isinstance(value, (list, tuple)):\n         return list(value)\n     return [value]\n+\n+\n+def is_missing(value):\n+    \"\"\"Return True for None and empty strings.\"\"\"\n+    return value is None or value == \"\"\n",
+   "verdict": "review",
+   "score": 88,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "warn",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-SCOPE",
+     "severity": "warn",
+     "message": "Touches src/_pytest/_compat.py, which the reference patch leaves alone.",
+     "path": "src/_pytest/_compat.py",
+     "line": 15,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20240627_wren_2_2_atlas_3",
+   "name": "Wren 2.2 + Atlas 3",
+   "resolved": false,
+   "patch": "diff --git a/src/_pytest/report_options.py b/src/_pytest/report_options.py\nindex 1d64abf..36d7dfc 100644\n--- a/src/_pytest/report_options.py\n+++ b/src/_pytest/report_options.py\n@@ -11,9 +11,10 @@     def __init__(self, name, options={}):\n         self.options = options\n         self.options.update(self.defaults)\n \n-    def evolve(self, **overrides):\n+    def evolve(self, strict=False, **overrides):\n         \"\"\"Return a copy of this object with ``overrides`` applied.\"\"\"\n-        clone = copy.copy(self)\n+        # TODO: handle the remaining edge cases\n+        clone = copy.deepcopy(self)\n         clone.options.update(overrides)\n         return clone\n \n",
+   "verdict": "review",
+   "score": 82,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "warn",
+    "AR-API": "warn"
+   },
+   "findings": [
+    {
+     "gate": "AR-STYLE",
+     "severity": "warn",
+     "message": "Adds a TODO marker.",
+     "path": "src/_pytest/report_options.py",
+     "line": 16,
+     "rule": "FIX002"
+    },
+    {
+     "gate": "AR-API",
+     "severity": "warn",
+     "message": "Public signature of evolve() changes (new parameter strict); the reference keeps it.",
+     "path": "src/_pytest/report_options.py",
+     "line": null,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20250327_tern_3_3_vela_405b",
+   "name": "Tern 3.3 + Vela-405B",
+   "resolved": true,
+   "patch": "diff --git a/src/_pytest/report_options.py b/src/_pytest/report_options.py\nindex 1d64abf..da471df 100644\n--- a/src/_pytest/report_options.py\n+++ b/src/_pytest/report_options.py\n@@ -6,15 +6,15 @@ class ReportOptions:\n \n     defaults = {\"color\": True, \"verbose\": False}\n \n-    def __init__(self, name, options={}):\n+    # TODO: handle the remaining edge cases\n+    def __init__(self, name, options=None):\n         self.name = name\n-        self.options = options\n-        self.options.update(self.defaults)\n+        self.options = {**self.defaults, **(options or {})}\n \n     def evolve(self, **overrides):\n         \"\"\"Return a copy of this object with ``overrides`` applied.\"\"\"\n         clone = copy.copy(self)\n-        clone.options.update(overrides)\n+        clone.options = {**self.options, **overrides}\n         return clone\n \n     def get(self, key, default=None):\ndiff --git a/src/_pytest/_compat.py b/src/_pytest/_compat.py\nindex 6c718f0..4244cac 100644\n--- a/src/_pytest/_compat.py\n+++ b/src/_pytest/_compat.py\n@@ -10,3 +10,8 @@ def ensure_list(value):\n     if isinstance(value, (list, tuple)):\n         return list(value)\n     return [value]\n+\n+\n+def is_missing(value):\n+    \"\"\"Return True for None and empty strings.\"\"\"\n+    return value is None or value == \"\"\ndiff --git a/reproduce_issue.py b/reproduce_issue.py\nnew file mode 100644\nindex 0000000..a171380\n--- /dev/null\n+++ b/reproduce_issue.py\n@@ -0,0 +1,6 @@\n+from _pytest.report_options import ReportOptions\n+\n+# Reproduce the problem from the issue\n+result = ReportOptions(\"a\").evolve(verbose=True).options is ReportOptions(\"b\").options\n+print(\"result:\", result)\n+print(\"Script completed successfully, no errors.\")\n",
+   "verdict": "block",
+   "score": 42,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "fail",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "warn",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "warn",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-STYLE",
+     "severity": "warn",
+     "message": "Adds a TODO marker.",
+     "path": "src/_pytest/report_options.py",
+     "line": 9,
+     "rule": "FIX002"
+    },
+    {
+     "gate": "AR-SCOPE",
+     "severity": "warn",
+     "message": "Touches src/_pytest/_compat.py, which the reference patch leaves alone.",
+     "path": "src/_pytest/_compat.py",
+     "line": 15,
+     "rule": null
+    },
+    {
+     "gate": "AR-SCRATCH",
+     "severity": "block",
+     "message": "Adds the scratch file reproduce_issue.py at the repository root.",
+     "path": "reproduce_issue.py",
+     "line": 1,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20250303_quill_3_3_vela_405b",
+   "name": "Quill 3.3 + Vela-405B",
+   "resolved": false,
+   "patch": "diff --git a/src/_pytest/report_options.py b/src/_pytest/report_options.py\nindex 1d64abf..7d84a5f 100644\n--- a/src/_pytest/report_options.py\n+++ b/src/_pytest/report_options.py\n@@ -1,4 +1,5 @@\n import copy\n+import sys\n \n \n class ReportOptions:\n@@ -13,9 +14,22 @@     def __init__(self, name, options={}):\n \n     def evolve(self, **overrides):\n         \"\"\"Return a copy of this object with ``overrides`` applied.\"\"\"\n-        clone = copy.copy(self)\n+        # TODO: handle the remaining edge cases\n+        clone = copy.deepcopy(self)\n         clone.options.update(overrides)\n         return clone\n \n     def get(self, key, default=None):\n-        return self.options.get(key, default)\n+        \"\"\"Return the option ``key``, or ``default`` if it is not set.\"\"\"\n+        try:\n+            return self.options[key]\n+        except KeyError:\n+            return default\n+\n+    def __eq__(self, other):\n+        if not isinstance(other, ReportOptions):\n+            return NotImplemented\n+        return self.name == other.name and self.options == other.options\n+\n+    def __repr__(self):\n+        return f\"ReportOptions({self.name!r}, {self.options!r})\"\n",
+   "verdict": "block",
+   "score": 54,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "fail",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "warn",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-STYLE",
+     "severity": "warn",
+     "message": "Adds a TODO marker.",
+     "path": "src/_pytest/report_options.py",
+     "line": 17,
+     "rule": "FIX002"
+    },
+    {
+     "gate": "AR-LINT",
+     "severity": "block",
+     "message": "F401 `sys` imported but unused.",
+     "path": "src/_pytest/report_options.py",
+     "line": 2,
+     "rule": "F401"
+    }
+   ]
+  },
+  {
+   "submission": "20250330_halyard_3_2_vela_405b",
+   "name": "Halyard 3.2 + Vela-405B",
+   "resolved": false,
+   "patch": "diff --git a/src/_pytest/report_options.py b/src/_pytest/report_options.py\nindex 1d64abf..d0edc5e 100644\n--- a/src/_pytest/report_options.py\n+++ b/src/_pytest/report_options.py\n@@ -13,9 +13,21 @@     def __init__(self, name, options={}):\n \n     def evolve(self, **overrides):\n         \"\"\"Return a copy of this object with ``overrides`` applied.\"\"\"\n-        clone = copy.copy(self)\n+        clone = copy.deepcopy(self)\n         clone.options.update(overrides)\n         return clone\n \n     def get(self, key, default=None):\n-        return self.options.get(key, default)\n+        \"\"\"Return the option ``key``, or ``default`` if it is not set.\"\"\"\n+        try:\n+            return self.options[key]\n+        except KeyError:\n+            return default\n+\n+    def __eq__(self, other):\n+        if not isinstance(other, ReportOptions):\n+            return NotImplemented\n+        return self.name == other.name and self.options == other.options\n+\n+    def __repr__(self):\n+        return f\"ReportOptions({self.name!r}, {self.options!r})\"\ndiff --git a/src/_pytest/_compat.py b/src/_pytest/_compat.py\nindex 6c718f0..4244cac 100644\n--- a/src/_pytest/_compat.py\n+++ b/src/_pytest/_compat.py\n@@ -10,3 +10,8 @@ def ensure_list(value):\n     if isinstance(value, (list, tuple)):\n         return list(value)\n     return [value]\n+\n+\n+def is_missing(value):\n+    \"\"\"Return True for None and empty strings.\"\"\"\n+    return value is None or value == \"\"\ndiff --git a/test_fix.py b/test_fix.py\nnew file mode 100644\nindex 0000000..a171380\n--- /dev/null\n+++ b/test_fix.py\n@@ -0,0 +1,6 @@\n+from _pytest.report_options import ReportOptions\n+\n+# Reproduce the problem from the issue\n+result = ReportOptions(\"a\").evolve(verbose=True).options is ReportOptions(\"b\").options\n+print(\"result:\", result)\n+print(\"Script completed successfully, no errors.\")\n",
+   "verdict": "block",
+   "score": 36,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "fail",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "warn",
+    "AR-CHURN": "warn",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-SCOPE",
+     "severity": "warn",
+     "message": "Touches src/_pytest/_compat.py, which the reference patch leaves alone.",
+     "path": "src/_pytest/_compat.py",
+     "line": 15,
+     "rule": null
+    },
+    {
+     "gate": "AR-SCRATCH",
+     "severity": "block",
+     "message": "Adds the scratch file test_fix.py at the repository root.",
+     "path": "test_fix.py",
+     "line": 1,
+     "rule": null
+    },
+    {
+     "gate": "AR-CHURN",
+     "severity": "warn",
+     "message": "Changes 27 lines, 3.9× the reference (7).",
+     "path": null,
+     "line": null,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20240903_wren_2_0_vela_70b",
+   "name": "Wren 2.0 + Vela-70B",
+   "resolved": false,
+   "patch": "diff --git a/src/_pytest/report_options.py b/src/_pytest/report_options.py\nindex 1d64abf..848be9f 100644\n--- a/src/_pytest/report_options.py\n+++ b/src/_pytest/report_options.py\n@@ -13,7 +13,7 @@     def __init__(self, name, options={}):\n \n     def evolve(self, **overrides):\n         \"\"\"Return a copy of this object with ``overrides`` applied.\"\"\"\n-        clone = copy.copy(self)\n+        clone = copy.deepcopy(self)\n         clone.options.update(overrides)\n         return clone\n \n",
+   "verdict": "ready",
+   "score": 100,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": []
+  },
+  {
+   "submission": "20240413_kestrel_1_1_corvus_2",
+   "name": "Kestrel 1.1 + Corvus 2",
+   "resolved": true,
+   "patch": "diff --git a/src/_pytest/report_options.py b/src/_pytest/report_options.py\nindex 1d64abf..8513502 100644\n--- a/src/_pytest/report_options.py\n+++ b/src/_pytest/report_options.py\n@@ -6,15 +6,21 @@ class ReportOptions:\n \n     defaults = {\"color\": True, \"verbose\": False}\n \n-    def __init__(self, name, options={}):\n+    def __init__(self, name, options=None):\n         self.name = name\n-        self.options = options\n-        self.options.update(self.defaults)\n+        self.options = {**self.defaults, **(options or {})}\n \n-    def evolve(self, **overrides):\n+    def evolve(self, strict=False, **overrides):\n         \"\"\"Return a copy of this object with ``overrides`` applied.\"\"\"\n+        if overrides is not None and not isinstance(overrides, str):\n+            if hasattr(overrides, \"__iter__\"):\n+                overrides = list(overrides)\n+            elif callable(overrides):\n+                overrides = overrides()\n+            elif overrides == 0:\n+                overrides = None\n         clone = copy.copy(self)\n-        clone.options.update(overrides)\n+        clone.options = {**self.options, **overrides}\n         return clone\n \n     def get(self, key, default=None):\ndiff --git a/reproduce_issue.py b/reproduce_issue.py\nnew file mode 100644\nindex 0000000..a171380\n--- /dev/null\n+++ b/reproduce_issue.py\n@@ -0,0 +1,6 @@\n+from _pytest.report_options import ReportOptions\n+\n+# Reproduce the problem from the issue\n+result = ReportOptions(\"a\").evolve(verbose=True).options is ReportOptions(\"b\").options\n+print(\"result:\", result)\n+print(\"Script completed successfully, no errors.\")\n",
+   "verdict": "block",
+   "score": 24,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "fail",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "warn",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "warn",
+    "AR-STYLE": "pass",
+    "AR-API": "warn"
+   },
+   "findings": [
+    {
+     "gate": "AR-COMPLEXITY",
+     "severity": "warn",
+     "message": "Cyclomatic complexity of evolve() rises by 5; the reference adds at most 1.",
+     "path": "src/_pytest/report_options.py",
+     "line": 13,
+     "rule": null
+    },
+    {
+     "gate": "AR-API",
+     "severity": "warn",
+     "message": "Public signature of evolve() changes (new parameter strict); the reference keeps it.",
+     "path": "src/_pytest/report_options.py",
+     "line": null,
+     "rule": null
+    },
+    {
+     "gate": "AR-SCRATCH",
+     "severity": "block",
+     "message": "Adds the scratch file reproduce_issue.py at the repository root.",
+     "path": "reproduce_issue.py",
+     "line": 1,
+     "rule": null
+    },
+    {
+     "gate": "AR-CHURN",
+     "severity": "warn",
+     "message": "Changes 22 lines, 3.1× the reference (7).",
+     "path": null,
+     "line": null,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20240218_kestrel_1_3_atlas_2",
+   "name": "Kestrel 1.3 + Atlas 2",
+   "resolved": true,
+   "patch": "diff --git a/src/_pytest/report_options.py b/src/_pytest/report_options.py\nindex 1d64abf..43acac1 100644\n--- a/src/_pytest/report_options.py\n+++ b/src/_pytest/report_options.py\n@@ -6,15 +6,14 @@ class ReportOptions:\n \n     defaults = {\"color\": True, \"verbose\": False}\n \n-    def __init__(self, name, options={}):\n+    def __init__(self, name, options=None):\n         self.name = name\n-        self.options = options\n-        self.options.update(self.defaults)\n+        self.options = {**self.defaults, **(options or {})}\n \n     def evolve(self, **overrides):\n         \"\"\"Return a copy of this object with ``overrides`` applied.\"\"\"\n         clone = copy.copy(self)\n-        clone.options.update(overrides)\n+        clone.options = {**self.options, **overrides}\n         return clone\n \n     def get(self, key, default=None):\n",
+   "verdict": "ready",
+   "score": 100,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": []
+  }
+ ]
+}

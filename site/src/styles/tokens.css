@@ -1,0 +1,173 @@
+/*
+ * Design tokens.
+ *
+ * Status colours were checked with a colour-vision-deficiency validator (OKLab ΔE under
+ * protan/deutan simulation): ready (blue) / review (amber) / block (red) stay separable
+ * because amber is markedly lighter than red. Amber marks fall below 3:1 on paper, so
+ * every status mark also carries a text label; text uses the darker *-ink variants.
+ */
+:root {
+  color-scheme: light;
+
+  --paper: #fbf9f4;
+  --paper-sunken: #f2eee5;
+  --paper-raised: #ffffff;
+  --ink: #1a1915;
+  --ink-2: #4a463e;
+  --ink-3: #6b665d;
+  --rule: #d9d4c8;
+  --rule-soft: #e8e4da;
+  --rule-strong: #1a1915;
+
+  --ready: #08709c;
+  --ready-ink: #08709c;
+  --ready-wash: #e2eef3;
+  --review: #c0912a;
+  --review-ink: #7a5a12;
+  --review-wash: #f6eedb;
+  --block: #a33327;
+  --block-ink: #a33327;
+  --block-wash: #f6e4e0;
+
+  /* Diff backgrounds: quiet, so findings and syntax stay legible. */
+  --diff-add: #e6f0e8;
+  --diff-add-gutter: #d3e6d7;
+  --diff-del: #f7e6e2;
+  --diff-del-gutter: #efd2cb;
+  --diff-hunk: #eeebe3;
+
+  /* Syntax: muted, ink-led. */
+  --syn-keyword: #7b2d6b;
+  --syn-string: #1f6b3a;
+  --syn-comment: #6b665d;
+  --syn-number: #8a4b0f;
+  --syn-def: #0b5a7c;
+  --syn-builtin: #6a3d9a;
+  --syn-decorator: #8a4b0f;
+
+  /* Sequential ramp for gate failure rates (warm grey to ink). */
+  --heat-0: #f3efe6;
+  --heat-1: #1f1b16;
+
+  --focus: #08709c;
+
+  --font-serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans:
+    'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Type scale (1.25 minor third-ish, fluid at the top end). */
+  --step--2: 0.75rem;
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: clamp(1.35rem, 1.2rem + 0.6vw, 1.6rem);
+  --step-3: clamp(1.7rem, 1.4rem + 1.2vw, 2.25rem);
+  --step-4: clamp(2.1rem, 1.6rem + 2.4vw, 3.4rem);
+  --step-5: clamp(2.6rem, 1.8rem + 3.6vw, 4.6rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  --measure: 40rem;
+  --wide: 76rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 260ms;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --paper: #151513;
+  --paper-sunken: #1c1c19;
+  --paper-raised: #1e1e1b;
+  --ink: #ece9e1;
+  --ink-2: #b8b3a8;
+  --ink-3: #99948a;
+  --rule: #3a3833;
+  --rule-soft: #2a2926;
+  --rule-strong: #ece9e1;
+
+  --ready: #3c9fd0;
+  --ready-ink: #5cb2dd;
+  --ready-wash: #16303c;
+  --review: #c49433;
+  --review-ink: #d9a94a;
+  --review-wash: #352a14;
+  --block: #d2503f;
+  --block-ink: #e07a6b;
+  --block-wash: #3a1d18;
+
+  --diff-add: #18291d;
+  --diff-add-gutter: #1f3826;
+  --diff-del: #2e1a17;
+  --diff-del-gutter: #42211c;
+  --diff-hunk: #22221f;
+
+  --syn-keyword: #d79bd0;
+  --syn-string: #9fcf9f;
+  --syn-comment: #9d988e;
+  --syn-number: #e3a868;
+  --syn-def: #7cc0e6;
+  --syn-builtin: #b9a3e8;
+  --syn-decorator: #e3a868;
+
+  --heat-0: #23221f;
+  --heat-1: #f0ebe0;
+
+  --focus: #5cb2dd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --paper: #151513;
+    --paper-sunken: #1c1c19;
+    --paper-raised: #1e1e1b;
+    --ink: #ece9e1;
+    --ink-2: #b8b3a8;
+    --ink-3: #99948a;
+    --rule: #3a3833;
+    --rule-soft: #2a2926;
+    --rule-strong: #ece9e1;
+
+    --ready: #3c9fd0;
+    --ready-ink: #5cb2dd;
+    --ready-wash: #16303c;
+    --review: #c49433;
+    --review-ink: #d9a94a;
+    --review-wash: #352a14;
+    --block: #d2503f;
+    --block-ink: #e07a6b;
+    --block-wash: #3a1d18;
+
+    --diff-add: #18291d;
+    --diff-add-gutter: #1f3826;
+    --diff-del: #2e1a17;
+    --diff-del-gutter: #42211c;
+    --diff-hunk: #22221f;
+
+    --syn-keyword: #d79bd0;
+    --syn-string: #9fcf9f;
+    --syn-comment: #9d988e;
+    --syn-number: #e3a868;
+    --syn-def: #7cc0e6;
+    --syn-builtin: #b9a3e8;
+    --syn-decorator: #e3a868;
+
+    --heat-0: #23221f;
+    --heat-1: #f0ebe0;
+
+    --focus: #5cb2dd;
+  }
+}

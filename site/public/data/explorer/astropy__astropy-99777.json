@@ -1,0 +1,446 @@
+{
+ "schema_version": "1.0",
+ "instance_id": "astropy__astropy-99777",
+ "repo": "astropy/astropy",
+ "title": "Errors raised inside a backend are reported as \"not available\"",
+ "problem": "load_reader() catches every exception while importing a backend. A backend that is installed but has a bug (an ImportError of one of its own dependencies, a NameError at import time) is silently skipped, and users see \"backend not available\" instead of the real traceback.",
+ "base_commit": "679d87207162944fb792d34588ee852e6df16b2c",
+ "created_at": "2019-09-15",
+ "gold": {
+  "patch": "diff --git a/astropy/io/reader_lookup.py b/astropy/io/reader_lookup.py\nindex 30a1a2b..d286caf 100644\n--- a/astropy/io/reader_lookup.py\n+++ b/astropy/io/reader_lookup.py\n@@ -12,7 +12,9 @@ def load_reader(name):\n         return _cache[name]\n     try:\n         module = importlib.import_module(f\"astropy.io.backends.{name}\")\n-    except Exception:\n+    except ModuleNotFoundError as exc:\n+        if exc.name != f\"astropy.io.backends.{name}\":\n+            raise\n         logger.debug(\"backend %s not available\", name)\n         return None\n     _cache[name] = module\n",
+  "verdict": "ready",
+  "score": 100,
+  "gates": {
+   "AR-APPLY": "pass",
+   "AR-SYNTAX": "pass",
+   "AR-SCRATCH": "pass",
+   "AR-TESTS": "pass",
+   "AR-DEBUG": "pass",
+   "AR-LINT": "pass",
+   "AR-SECURITY": "pass",
+   "AR-COMPLEXITY": "pass",
+   "AR-SCOPE": "pass",
+   "AR-CHURN": "pass",
+   "AR-STYLE": "pass",
+   "AR-API": "pass"
+  },
+  "findings": []
+ },
+ "submissions": [
+  {
+   "submission": "20250417_halyard_3_3_lyra_2",
+   "name": "Halyard 3.3 + Lyra 2",
+   "resolved": true,
+   "patch": "diff --git a/astropy/io/reader_lookup.py b/astropy/io/reader_lookup.py\nindex 30a1a2b..f51f185 100644\n--- a/astropy/io/reader_lookup.py\n+++ b/astropy/io/reader_lookup.py\n@@ -12,7 +12,10 @@ def load_reader(name):\n         return _cache[name]\n     try:\n         module = importlib.import_module(f\"astropy.io.backends.{name}\")\n-    except Exception:\n+    # TODO: handle the remaining edge cases\n+    except ModuleNotFoundError as exc:\n+        if exc.name != f\"astropy.io.backends.{name}\":\n+            raise\n         logger.debug(\"backend %s not available\", name)\n         return None\n     _cache[name] = module\n",
+   "verdict": "review",
+   "score": 94,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "warn",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-STYLE",
+     "severity": "warn",
+     "message": "Adds a TODO marker.",
+     "path": "astropy/io/reader_lookup.py",
+     "line": 15,
+     "rule": "FIX002"
+    }
+   ]
+  },
+  {
+   "submission": "20250427_lattice_3_2_lyra_2",
+   "name": "Lattice 3.2 + Lyra 2",
+   "resolved": true,
+   "patch": "diff --git a/astropy/io/reader_lookup.py b/astropy/io/reader_lookup.py\nindex 30a1a2b..f51f185 100644\n--- a/astropy/io/reader_lookup.py\n+++ b/astropy/io/reader_lookup.py\n@@ -12,7 +12,10 @@ def load_reader(name):\n         return _cache[name]\n     try:\n         module = importlib.import_module(f\"astropy.io.backends.{name}\")\n-    except Exception:\n+    # TODO: handle the remaining edge cases\n+    except ModuleNotFoundError as exc:\n+        if exc.name != f\"astropy.io.backends.{name}\":\n+            raise\n         logger.debug(\"backend %s not available\", name)\n         return None\n     _cache[name] = module\ndiff --git a/repro_bug.py b/repro_bug.py\nnew file mode 100644\nindex 0000000..9157766\n--- /dev/null\n+++ b/repro_bug.py\n@@ -0,0 +1,6 @@\n+from astropy.io.reader_lookup import load_reader\n+\n+# Reproduce the problem from the issue\n+result = load_reader(\"broken\")\n+print(\"result:\", result)\n+print(\"Script completed successfully, no errors.\")\n",
+   "verdict": "block",
+   "score": 54,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "fail",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "warn",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-STYLE",
+     "severity": "warn",
+     "message": "Adds a TODO marker.",
+     "path": "astropy/io/reader_lookup.py",
+     "line": 15,
+     "rule": "FIX002"
+    },
+    {
+     "gate": "AR-SCRATCH",
+     "severity": "block",
+     "message": "Adds the scratch file repro_bug.py at the repository root.",
+     "path": "repro_bug.py",
+     "line": 1,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20250424_marlin_3_1_lyra_2",
+   "name": "Marlin 3.1 + Lyra 2",
+   "resolved": true,
+   "patch": "diff --git a/astropy/io/reader_lookup.py b/astropy/io/reader_lookup.py\nindex 30a1a2b..d286caf 100644\n--- a/astropy/io/reader_lookup.py\n+++ b/astropy/io/reader_lookup.py\n@@ -12,7 +12,9 @@ def load_reader(name):\n         return _cache[name]\n     try:\n         module = importlib.import_module(f\"astropy.io.backends.{name}\")\n-    except Exception:\n+    except ModuleNotFoundError as exc:\n+        if exc.name != f\"astropy.io.backends.{name}\":\n+            raise\n         logger.debug(\"backend %s not available\", name)\n         return None\n     _cache[name] = module\ndiff --git a/reproduce_issue.py b/reproduce_issue.py\nnew file mode 100644\nindex 0000000..9157766\n--- /dev/null\n+++ b/reproduce_issue.py\n@@ -0,0 +1,6 @@\n+from astropy.io.reader_lookup import load_reader\n+\n+# Reproduce the problem from the issue\n+result = load_reader(\"broken\")\n+print(\"result:\", result)\n+print(\"Script completed successfully, no errors.\")\n",
+   "verdict": "block",
+   "score": 60,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "fail",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-SCRATCH",
+     "severity": "block",
+     "message": "Adds the scratch file reproduce_issue.py at the repository root.",
+     "path": "reproduce_issue.py",
+     "line": 1,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20250512_tern_3_3_lyra_2",
+   "name": "Tern 3.3 + Lyra 2",
+   "resolved": false,
+   "patch": "diff --git a/astropy/io/reader_lookup.py b/astropy/io/reader_lookup.py\nindex 30a1a2b..a13e312 100644\n--- a/astropy/io/reader_lookup.py\n+++ b/astropy/io/reader_lookup.py\n@@ -12,7 +12,8 @@ def load_reader(name):\n         return _cache[name]\n     try:\n         module = importlib.import_module(f\"astropy.io.backends.{name}\")\n-    except Exception:\n+    # TODO: handle the remaining edge cases\n+    except (ImportError, AttributeError):\n         logger.debug(\"backend %s not available\", name)\n         return None\n     _cache[name] = module\n",
+   "verdict": "review",
+   "score": 94,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "warn",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-STYLE",
+     "severity": "warn",
+     "message": "Adds a TODO marker.",
+     "path": "astropy/io/reader_lookup.py",
+     "line": 15,
+     "rule": "FIX002"
+    }
+   ]
+  },
+  {
+   "submission": "20250216_osprey_3_2_atlas_4",
+   "name": "Osprey 3.2 + Atlas 4",
+   "resolved": true,
+   "patch": "diff --git a/astropy/io/reader_lookup.py b/astropy/io/reader_lookup.py\nindex 30a1a2b..a5c2122 100644\n--- a/astropy/io/reader_lookup.py\n+++ b/astropy/io/reader_lookup.py\n@@ -12,7 +12,9 @@ def load_reader(name):\n         return _cache[name]\n     try:\n         module = importlib.import_module(f\"astropy.io.backends.{name}\")\n-    except Exception:\n+    except ImportError as exc:\n+        if getattr(exc, \"name\", None) != f\"astropy.io.backends.{name}\":\n+            raise\n         logger.debug(\"backend %s not available\", name)\n         return None\n     _cache[name] = module\ndiff --git a/astropy/io/_compat.py b/astropy/io/_compat.py\nindex 6c718f0..4244cac 100644\n--- a/astropy/io/_compat.py\n+++ b/astropy/io/_compat.py\n@@ -10,3 +10,8 @@ def ensure_list(value):\n     if isinstance(value, (list, tuple)):\n         return list(value)\n     return [value]\n+\n+\n+def is_missing(value):\n+    \"\"\"Return True for None and empty strings.\"\"\"\n+    return value is None or value == \"\"\n",
+   "verdict": "review",
+   "score": 88,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "warn",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-SCOPE",
+     "severity": "warn",
+     "message": "Touches astropy/io/_compat.py, which the reference patch leaves alone.",
+     "path": "astropy/io/_compat.py",
+     "line": 15,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20250307_lattice_3_2_atlas_4",
+   "name": "Lattice 3.2 + Atlas 4",
+   "resolved": true,
+   "patch": "diff --git a/astropy/io/reader_lookup.py b/astropy/io/reader_lookup.py\nindex 30a1a2b..d4e584f 100644\n--- a/astropy/io/reader_lookup.py\n+++ b/astropy/io/reader_lookup.py\n@@ -12,7 +12,9 @@ def load_reader(name):\n         return _cache[name]\n     try:\n         module = importlib.import_module(f\"astropy.io.backends.{name}\")\n-    except Exception:\n+    except ImportError as exc:\n+        if getattr(exc, \"name\", None) != f\"astropy.io.backends.{name}\":\n+            raise\n         logger.debug(\"backend %s not available\", name)\n         return None\n     _cache[name] = module\n@@ -19,9 +21,17 @@ def load_reader(name):\n     return module\n \n \n-def available(names):\n-    found = []\n-    for name in names:\n-        if load_reader(name) is not None:\n-            found.append(name)\n-    return found\n+def available(names=None):\n+    \"\"\"Return the names of the backends that can be imported.\n+\n+    With no argument, every module in the backends package is tried.\n+    \"\"\"\n+    if names is None:\n+        package = importlib.import_module(\"astropy.io.backends\")\n+        names = sorted(\n+            entry.name\n+            for entry in importlib.resources.files(package).iterdir()\n+            if entry.name.endswith(\".py\") and not entry.name.startswith(\"_\")\n+        )\n+        names = [name[:-3] for name in names]\n+    return [name for name in names if load_reader(name) is not None]\n",
+   "verdict": "review",
+   "score": 88,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "warn",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-CHURN",
+     "severity": "warn",
+     "message": "Changes 24 lines, 6.0× the reference (4).",
+     "path": null,
+     "line": null,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20250512_quill_3_3_lyra_2",
+   "name": "Quill 3.3 + Lyra 2",
+   "resolved": true,
+   "patch": "diff --git a/astropy/io/reader_lookup.py b/astropy/io/reader_lookup.py\nindex 30a1a2b..c80f46b 100644\n--- a/astropy/io/reader_lookup.py\n+++ b/astropy/io/reader_lookup.py\n@@ -1,5 +1,6 @@\n import importlib\n import logging\n+import sys\n \n logger = logging.getLogger(__name__)\n \n@@ -12,7 +13,9 @@ def load_reader(name):\n         return _cache[name]\n     try:\n         module = importlib.import_module(f\"astropy.io.backends.{name}\")\n-    except Exception:\n+    except ModuleNotFoundError as exc:\n+        if exc.name != f\"astropy.io.backends.{name}\":\n+            raise\n         logger.debug(\"backend %s not available\", name)\n         return None\n     _cache[name] = module\n",
+   "verdict": "block",
+   "score": 60,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "fail",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-LINT",
+     "severity": "block",
+     "message": "F401 `sys` imported but unused.",
+     "path": "astropy/io/reader_lookup.py",
+     "line": 3,
+     "rule": "F401"
+    }
+   ]
+  },
+  {
+   "submission": "20240627_wren_2_2_atlas_3",
+   "name": "Wren 2.2 + Atlas 3",
+   "resolved": false,
+   "patch": "diff --git a/astropy/io/reader_lookup.py b/astropy/io/reader_lookup.py\nindex 30a1a2b..45f566f 100644\n--- a/astropy/io/reader_lookup.py\n+++ b/astropy/io/reader_lookup.py\n@@ -12,7 +12,7 @@ def load_reader(name):\n         return _cache[name]\n     try:\n         module = importlib.import_module(f\"astropy.io.backends.{name}\")\n-    except Exception:\n+    except (ImportError, AttributeError):\n         logger.debug(\"backend %s not available\", name)\n         return None\n     _cache[name] = module\ndiff --git a/reproduce_issue.py b/reproduce_issue.py\nnew file mode 100644\nindex 0000000..9157766\n--- /dev/null\n+++ b/reproduce_issue.py\n@@ -0,0 +1,6 @@\n+from astropy.io.reader_lookup import load_reader\n+\n+# Reproduce the problem from the issue\n+result = load_reader(\"broken\")\n+print(\"result:\", result)\n+print(\"Script completed successfully, no errors.\")\n",
+   "verdict": "block",
+   "score": 60,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "fail",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-SCRATCH",
+     "severity": "block",
+     "message": "Adds the scratch file reproduce_issue.py at the repository root.",
+     "path": "reproduce_issue.py",
+     "line": 1,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20250327_tern_3_3_vela_405b",
+   "name": "Tern 3.3 + Vela-405B",
+   "resolved": false,
+   "patch": "diff --git a/astropy/io/reader_lookup.py b/astropy/io/reader_lookup.py\nindex 30a1a2b..edc4601 100644\n--- a/astropy/io/reader_lookup.py\n+++ b/astropy/io/reader_lookup.py\n@@ -12,7 +12,8 @@ def load_reader(name):\n         return _cache[name]\n     try:\n         module = importlib.import_module(f\"astropy.io.backends.{name}\")\n-    except Exception:\n+    # TODO: handle the remaining edge cases\n+    except (ImportError, AttributeError):\n         logger.debug(\"backend %s not available\", name)\n         return None\n     _cache[name] = module\n@@ -19,9 +20,17 @@ def load_reader(name):\n     return module\n \n \n-def available(names):\n-    found = []\n-    for name in names:\n-        if load_reader(name) is not None:\n-            found.append(name)\n-    return found\n+def available(names=None):\n+    \"\"\"Return the names of the backends that can be imported.\n+\n+    With no argument, every module in the backends package is tried.\n+    \"\"\"\n+    if names is None:\n+        package = importlib.import_module(\"astropy.io.backends\")\n+        names = sorted(\n+            entry.name\n+            for entry in importlib.resources.files(package).iterdir()\n+            if entry.name.endswith(\".py\") and not entry.name.startswith(\"_\")\n+        )\n+        names = [name[:-3] for name in names]\n+    return [name for name in names if load_reader(name) is not None]\ndiff --git a/astropy/io/_compat.py b/astropy/io/_compat.py\nindex 6c718f0..4244cac 100644\n--- a/astropy/io/_compat.py\n+++ b/astropy/io/_compat.py\n@@ -10,3 +10,8 @@ def ensure_list(value):\n     if isinstance(value, (list, tuple)):\n         return list(value)\n     return [value]\n+\n+\n+def is_missing(value):\n+    \"\"\"Return True for None and empty strings.\"\"\"\n+    return value is None or value == \"\"\ndiff --git a/reproduce.py b/reproduce.py\nnew file mode 100644\nindex 0000000..9157766\n--- /dev/null\n+++ b/reproduce.py\n@@ -0,0 +1,6 @@\n+from astropy.io.reader_lookup import load_reader\n+\n+# Reproduce the problem from the issue\n+result = load_reader(\"broken\")\n+print(\"result:\", result)\n+print(\"Script completed successfully, no errors.\")\n",
+   "verdict": "block",
+   "score": 30,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "fail",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "warn",
+    "AR-CHURN": "warn",
+    "AR-STYLE": "warn",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-STYLE",
+     "severity": "warn",
+     "message": "Adds a TODO marker.",
+     "path": "astropy/io/reader_lookup.py",
+     "line": 15,
+     "rule": "FIX002"
+    },
+    {
+     "gate": "AR-SCOPE",
+     "severity": "warn",
+     "message": "Touches astropy/io/_compat.py, which the reference patch leaves alone.",
+     "path": "astropy/io/_compat.py",
+     "line": 15,
+     "rule": null
+    },
+    {
+     "gate": "AR-SCRATCH",
+     "severity": "block",
+     "message": "Adds the scratch file reproduce.py at the repository root.",
+     "path": "reproduce.py",
+     "line": 1,
+     "rule": null
+    },
+    {
+     "gate": "AR-CHURN",
+     "severity": "warn",
+     "message": "Changes 34 lines, 8.5× the reference (4).",
+     "path": null,
+     "line": null,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20240707_tern_2_1_vela_70b",
+   "name": "Tern 2.1 + Vela-70B",
+   "resolved": false,
+   "patch": "diff --git a/astropy/io/reader_lookup.py b/astropy/io/reader_lookup.py\nindex 30a1a2b..45f566f 100644\n--- a/astropy/io/reader_lookup.py\n+++ b/astropy/io/reader_lookup.py\n@@ -12,7 +12,7 @@ def load_reader(name):\n         return _cache[name]\n     try:\n         module = importlib.import_module(f\"astropy.io.backends.{name}\")\n-    except Exception:\n+    except (ImportError, AttributeError):\n         logger.debug(\"backend %s not available\", name)\n         return None\n     _cache[name] = module\n",
+   "verdict": "ready",
+   "score": 100,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": []
+  },
+  {
+   "submission": "20240429_basalt_1_2_corvus_2",
+   "name": "Basalt 1.2 + Corvus 2",
+   "resolved": true,
+   "patch": "diff --git a/astropy/io/reader_lookup.py b/astropy/io/reader_lookup.py\nindex 30a1a2b..0de7f51 100644\n--- a/astropy/io/reader_lookup.py\n+++ b/astropy/io/reader_lookup.py\n@@ -6,13 +6,16 @@\n _cache = {}\n \n \n-def load_reader(name):\n+def load_reader(name, strict=False):\n     \"\"\"Import and return the backend called ``name``, or None if it is missing.\"\"\"\n     if name in _cache:\n         return _cache[name]\n     try:\n         module = importlib.import_module(f\"astropy.io.backends.{name}\")\n-    except Exception:\n+    # TODO: handle the remaining edge cases\n+    except ModuleNotFoundError as exc:\n+        if exc.name != f\"astropy.io.backends.{name}\":\n+            raise\n         logger.debug(\"backend %s not available\", name)\n         return None\n     _cache[name] = module\n",
+   "verdict": "review",
+   "score": 82,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "pass",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "warn",
+    "AR-API": "warn"
+   },
+   "findings": [
+    {
+     "gate": "AR-STYLE",
+     "severity": "warn",
+     "message": "Adds a TODO marker.",
+     "path": "astropy/io/reader_lookup.py",
+     "line": 15,
+     "rule": "FIX002"
+    },
+    {
+     "gate": "AR-API",
+     "severity": "warn",
+     "message": "Public signature of load_reader() changes (new parameter strict); the reference keeps it.",
+     "path": "astropy/io/reader_lookup.py",
+     "line": 9,
+     "rule": null
+    }
+   ]
+  },
+  {
+   "submission": "20240413_kestrel_1_1_corvus_2",
+   "name": "Kestrel 1.1 + Corvus 2",
+   "resolved": true,
+   "patch": "diff --git a/astropy/io/reader_lookup.py b/astropy/io/reader_lookup.py\nindex 30a1a2b..d286caf 100644\n--- a/astropy/io/reader_lookup.py\n+++ b/astropy/io/reader_lookup.py\n@@ -12,7 +12,9 @@ def load_reader(name):\n         return _cache[name]\n     try:\n         module = importlib.import_module(f\"astropy.io.backends.{name}\")\n-    except Exception:\n+    except ModuleNotFoundError as exc:\n+        if exc.name != f\"astropy.io.backends.{name}\":\n+            raise\n         logger.debug(\"backend %s not available\", name)\n         return None\n     _cache[name] = module\ndiff --git a/astropy/io/_compat.py b/astropy/io/_compat.py\nindex 6c718f0..4244cac 100644\n--- a/astropy/io/_compat.py\n+++ b/astropy/io/_compat.py\n@@ -10,3 +10,8 @@ def ensure_list(value):\n     if isinstance(value, (list, tuple)):\n         return list(value)\n     return [value]\n+\n+\n+def is_missing(value):\n+    \"\"\"Return True for None and empty strings.\"\"\"\n+    return value is None or value == \"\"\n",
+   "verdict": "review",
+   "score": 88,
+   "gates": {
+    "AR-APPLY": "pass",
+    "AR-SYNTAX": "pass",
+    "AR-SCRATCH": "pass",
+    "AR-TESTS": "pass",
+    "AR-DEBUG": "pass",
+    "AR-LINT": "pass",
+    "AR-SECURITY": "pass",
+    "AR-COMPLEXITY": "pass",
+    "AR-SCOPE": "warn",
+    "AR-CHURN": "pass",
+    "AR-STYLE": "pass",
+    "AR-API": "pass"
+   },
+   "findings": [
+    {
+     "gate": "AR-SCOPE",
+     "severity": "warn",
+     "message": "Touches astropy/io/_compat.py, which the reference patch leaves alone.",
+     "path": "astropy/io/_compat.py",
+     "line": 15,
+     "rule": null
+    }
+   ]
+  }
+ ]
+}

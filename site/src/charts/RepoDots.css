@@ -1,0 +1,69 @@
+.repodots {
+  margin: 0;
+  max-width: 52rem;
+}
+
+.repodots svg {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.repodots__grid {
+  stroke: var(--rule-soft);
+}
+
+.repodots__tick {
+  font-size: 11px;
+  fill: var(--ink-3);
+}
+
+.repodots__rule {
+  stroke: var(--rule-soft);
+}
+
+.repodots__label {
+  fill: var(--ink);
+}
+
+.repodots__n {
+  fill: var(--ink-3);
+  font-size: 11px;
+}
+
+.repodots__link {
+  stroke: var(--ink-3);
+  stroke-dasharray: 2 3;
+}
+
+.repodots__ci {
+  stroke: var(--ready);
+  stroke-width: 3;
+  stroke-opacity: 0.35;
+  stroke-linecap: round;
+}
+
+.repodots__agent {
+  fill: var(--ready);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+
+.repodots__gold {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.repodots__ann {
+  font-size: 11px;
+  fill: var(--ink-2);
+}
+
+.repodots__val {
+  fill: var(--ink-2);
+}
+
+.repodots__row:hover .repodots__label {
+  font-weight: 600;
+}
