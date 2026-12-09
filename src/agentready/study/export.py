@@ -22,6 +22,8 @@ from .dataset import repo_dir
 SCHEMA = "1.0"
 EXPLORER_SIZE = 48
 EXPLORER_MAX_SUBMISSIONS = 28
+EXPLORER_MAX_PATCH = 24_000  # characters; larger patches are mostly committed data files
+EXPLORER_BUDGET = 280_000  # characters of patch text per instance file
 
 GATE_TEXT: dict[str, dict[str, str]] = {
     "AR-APPLY": {
@@ -122,17 +124,51 @@ def dump(path: Path, obj: dict[str, Any]) -> None:
     )
 
 
-def commit_text(repos_root: Path, repo: str, sha: str) -> tuple[str, str]:
-    out = subprocess.run(
-        ["git", "-C", str(repo_dir(repos_root, repo)), "log", "-1", "--format=%s%n%b", sha],
+def _git(repos_root: Path, repo: str, *args: str) -> str:
+    return subprocess.run(
+        ["git", "-C", str(repo_dir(repos_root, repo)), *args],
         capture_output=True,
         encoding="utf-8",
         errors="replace",
         check=False,
     ).stdout.strip()
-    subject, _, body = out.partition("\n")
-    para = body.strip().split("\n\n")[0].replace("\n", " ").strip()
-    return subject.strip(), para
+
+
+def pr_text(repos_root: Path, inst: dict[str, Any]) -> tuple[str, str]:
+    """A title and a one-paragraph description of the PR, from git alone.
+
+    GitHub merge commits carry the PR title as the first body line and squash commits
+    as the subject; otherwise the PR's first commit describes the fix better than its
+    last one, which is often "Add changelog".
+    """
+    repo, pr = inst["repo"], inst["pr"]
+    if inst["gold_strategy"] == "merge-commit":
+        body = _git(repos_root, repo, "log", "-1", "--format=%b", inst["gold_head"]).strip()
+        if body:
+            title, _, rest = body.partition("\n")
+            return title.strip(), _first_paragraph(rest)
+    if inst["gold_strategy"] == "squash-commit":
+        msg = _git(repos_root, repo, "log", "-1", "--format=%s%n%b", inst["gold_head"])
+        subject, _, body = msg.partition("\n")
+        return subject.replace(f"(#{pr})", "").strip(), _first_paragraph(body)
+    first = _git(
+        repos_root,
+        repo,
+        "log",
+        "--reverse",
+        "--no-merges",
+        "--format=%H",
+        f"{inst['base_commit']}..{inst['pr_head']}",
+    ).split()
+    msg = _git(
+        repos_root, repo, "log", "-1", "--format=%s%n%b", first[0] if first else inst["pr_head"]
+    )
+    subject, _, body = msg.partition("\n")
+    return subject.strip(), _first_paragraph(body)
+
+
+def _first_paragraph(text: str) -> str:
+    return text.strip().split("\n\n")[0].replace("\n", " ").strip()
 
 
 def patch_report(row: pd.Series, patch: str, findings: list[dict[str, Any]]) -> dict[str, Any]:
@@ -157,7 +193,9 @@ def patch_report(row: pd.Series, patch: str, findings: list[dict[str, Any]]) -> 
 
 def pick_explorer(scores: pd.DataFrame) -> list[str]:
     """Instances where the gap between 'resolved' and 'ready' is visible and varied."""
-    agents = scores[(scores["submission"] != "gold") & scores["resolved"]]
+    agents = scores[
+        (scores["submission"] != "gold") & scores["resolved"] & scores["verified_instance"]
+    ]
     per = agents.groupby("instance_id").agg(
         repo=("repo", "first"),
         n_res=("resolved", "size"),
@@ -242,11 +280,19 @@ def export(
     for iid in pick_explorer(scores):
         inst = instances[iid]
         rows = scores[scores["instance_id"] == iid].set_index("submission")
-        title, problem = commit_text(repos_root, inst["repo"], inst["pr_head"])
+        title, problem = pr_text(repos_root, inst)
         agents = rows.drop(index="gold")
         agents = agents[agents["has_patch"]]
         order = agents.sort_values(["resolved", "verdict", "score"], ascending=[False, True, False])
-        keep = order.head(EXPLORER_MAX_SUBMISSIONS)
+        budget, picked = EXPLORER_BUDGET - len(inst["gold_patch"]), []
+        for sub in order.index:
+            size = len(patches[(sub, iid)])
+            if size <= EXPLORER_MAX_PATCH and size <= budget:
+                picked.append(sub)
+                budget -= size
+            if len(picked) == EXPLORER_MAX_SUBMISSIONS:
+                break
+        keep = order.loc[picked]
         subs = [
             {
                 "submission": sub,
