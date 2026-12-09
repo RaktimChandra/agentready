@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import time
 from collections import defaultdict
 from collections.abc import Iterator
@@ -30,6 +31,7 @@ from . import corpus
 from .dataset import repo_dir
 
 MAX_FINDINGS = 25
+SAMPLE_SEED = 20261209
 
 
 @dataclass(frozen=True)
@@ -118,8 +120,14 @@ def score_task(
     return rows, finds
 
 
-def tasks(raw: Path, instances_path: Path, limit: int | None = None) -> Iterator[Task]:
+def tasks(
+    raw: Path, instances_path: Path, limit: int | None = None, sample: int | None = None
+) -> Iterator[Task]:
     instances = [json.loads(line) for line in instances_path.read_text().splitlines() if line]
+    if sample:
+        # A seeded random subset, stratified by nothing: policy sensitivity only needs the
+        # relative movement of the headline numbers, not every instance.
+        instances = random.Random(SAMPLE_SEED).sample(instances, min(sample, len(instances)))
     if limit:
         instances = instances[:limit]
     wanted = {i["instance_id"] for i in instances}
@@ -138,6 +146,7 @@ def run(
     policy_name: str = "default",
     workers: int | None = None,
     limit: int | None = None,
+    sample: int | None = None,
 ) -> pd.DataFrame:
     out_dir.mkdir(parents=True, exist_ok=True)
     workers = workers or max(1, (os.cpu_count() or 2))
@@ -147,7 +156,7 @@ def run(
     with ProcessPoolExecutor(max_workers=workers) as pool, findings_path.open("w") as fh:
         futures = [
             pool.submit(score_task, t, str(repos_root), policy_name)
-            for t in tasks(raw, instances_path, limit)
+            for t in tasks(raw, instances_path, limit, sample)
         ]
         for done, fut in enumerate(as_completed(futures), 1):
             r, f = fut.result()

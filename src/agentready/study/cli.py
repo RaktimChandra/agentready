@@ -58,13 +58,21 @@ def score(
     policy: Annotated[list[str], typer.Option(help="Policies to run")] = list(POLICIES),  # noqa: B006
     workers: int = 0,
     limit: int = 0,
+    sample: Annotated[int, typer.Option(help="Score a seeded random subset of instances")] = 0,
 ) -> None:
     """Run the engine on every prediction and gold patch, once per policy."""
     from . import run
 
     for name in policy:
         df = run.run(
-            raw, work / "instances.jsonl", repos, work, name, workers or None, limit or None
+            raw,
+            work / "instances.jsonl",
+            repos,
+            work,
+            name,
+            workers or None,
+            limit or None,
+            sample or None,
         )
         typer.echo(f"[{name}] scored {len(df)} patches")
 
