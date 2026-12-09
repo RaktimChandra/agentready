@@ -17,7 +17,6 @@ from collections import defaultdict
 from collections.abc import Iterator
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass
-from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -37,16 +36,6 @@ MAX_FINDINGS = 25
 class Task:
     instance: dict[str, Any]
     predictions: list[tuple[str, str, bool]]  # (submission, patch, resolved)
-
-
-@cache
-def _tree(repo: str, rev: str) -> GitTreeProvider:
-    return GitTreeProvider(repo, rev)
-
-
-@cache
-def _blob(repo: str, rev: str) -> BlobProvider:
-    return BlobProvider(repo, fallback=_tree(repo, rev))
 
 
 def _row(
@@ -90,33 +79,42 @@ def score_task(
     inst = task.instance
     repo = str(repo_dir(Path(repos_root), inst["repo"]))
     policy = Policy.load(policy_name)
-    provider = _blob(repo, inst["base_commit"])
-    gold_provider = _tree(repo, inst["gold_base"])
-    rows, finds = [], []
-
-    t = time.perf_counter()
-    gold = check(
-        inst["gold_patch"], gold_provider, None, policy, {"instance_id": inst["instance_id"]}
-    )
-    rows.append(_row("gold", inst, True, True, gold, (time.perf_counter() - t) * 1000))
-    finds.append(_findings("gold", inst["instance_id"], gold))
-
-    jobs = [
-        Job(
-            patch=patch,
-            provider=provider,
-            reference=inst["gold_patch"],
-            reference_provider=gold_provider,
-            meta={"submission": sub, "instance_id": inst["instance_id"]},
+    # One set of git processes per instance, closed when it is done: caching them across
+    # instances would leave hundreds of idle `git cat-file` processes per worker.
+    base_tree = GitTreeProvider(repo, inst["base_commit"])
+    provider = BlobProvider(repo, fallback=base_tree)
+    gold_provider = GitTreeProvider(repo, inst["gold_base"])
+    rows: list[dict[str, Any]] = []
+    finds: list[dict[str, Any]] = []
+    try:
+        t = time.perf_counter()
+        gold = check(
+            inst["gold_patch"], gold_provider, None, policy, {"instance_id": inst["instance_id"]}
         )
-        for sub, patch, _ in task.predictions
-    ]
-    t = time.perf_counter()
-    for (sub, patch, resolved), rep in zip(task.predictions, check_many(jobs, policy), strict=True):
-        now = time.perf_counter()
-        rows.append(_row(sub, inst, resolved, bool(patch.strip()), rep, (now - t) * 1000))
-        finds.append(_findings(sub, inst["instance_id"], rep))
-        t = now
+        rows.append(_row("gold", inst, True, True, gold, (time.perf_counter() - t) * 1000))
+        finds.append(_findings("gold", inst["instance_id"], gold))
+
+        jobs = [
+            Job(
+                patch=patch,
+                provider=provider,
+                reference=inst["gold_patch"],
+                reference_provider=gold_provider,
+                meta={"submission": sub, "instance_id": inst["instance_id"]},
+            )
+            for sub, patch, _ in task.predictions
+        ]
+        t = time.perf_counter()
+        for (sub, patch, resolved), rep in zip(
+            task.predictions, check_many(jobs, policy), strict=True
+        ):
+            now = time.perf_counter()
+            rows.append(_row(sub, inst, resolved, bool(patch.strip()), rep, (now - t) * 1000))
+            finds.append(_findings(sub, inst["instance_id"], rep))
+            t = now
+    finally:
+        for p in (provider, base_tree, gold_provider):
+            p.close()
     return rows, finds
 
 
