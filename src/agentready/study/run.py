@@ -144,7 +144,7 @@ def run(
     out_dir.mkdir(parents=True, exist_ok=True)
     workers = workers or max(1, (os.cpu_count() or 2))
     rows: list[dict[str, Any]] = []
-    findings_path = out_dir / f"findings-{policy_name}.jsonl"
+    findings_path = out_dir / f"gate-findings-{policy_name}.jsonl"
     started = time.perf_counter()
     with ProcessPoolExecutor(max_workers=workers) as pool, findings_path.open("w") as fh:
         futures = [
