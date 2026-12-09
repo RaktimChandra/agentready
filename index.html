@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AgentReady audits 38,000 AI-agent patches from SWE-bench Verified against the patches maintainers merged. Resolved is not mergeable."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/agentready/favicon.svg" />
+    <link rel="preload" href="/agentready/data/summary.json" as="fetch" crossorigin="anonymous" />
+    <link rel="preload" href="/agentready/data/leaderboard.json" as="fetch" crossorigin="anonymous" />
+    <script>
+      // Apply a saved theme before first paint to avoid a flash.
+      try {
+        var t = localStorage.getItem('agentready-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <title>AgentReady: the leaderboard behind the leaderboard</title>
+    <script type="module" crossorigin src="/agentready/assets/index-BXXqsTJd.js"></script>
+    <link rel="modulepreload" crossorigin href="/agentready/assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="/agentready/assets/vendor-D4YGp9V9.js">
+    <link rel="stylesheet" crossorigin href="/agentready/assets/index-BnrLWau-.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
