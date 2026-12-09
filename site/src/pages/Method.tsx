@@ -261,6 +261,16 @@ export default function Method() {
             Thresholds are a choice. We repeated the analysis under a lenient and a strict policy.
             The level of the Merge-Ready Rate moves with the policy, as it must; the question is
             whether the conclusion survives.
+            {s.policies[0]?.n_instances !== undefined &&
+              s.policies[0].n_instances < s.study.n_instances && (
+                <>
+                  {' '}
+                  All three policies are scored on the same seeded random sample of{' '}
+                  {formatValue(s.policies[0].n_instances, 'integer')} tasks, so the rows compare
+                  like with like; the headline numbers elsewhere use all{' '}
+                  {formatValue(s.study.n_instances, 'integer')}.
+                </>
+              )}
           </p>
           <div className="scroll-x">
             <table className="datatable method__table">
