@@ -2,7 +2,15 @@ import pytest
 
 from agentready.context import build_context, is_test_path
 from agentready.providers import DirectoryProvider, GitTreeProvider
-from tests.support import PROJECT, GitRepo, MemoryProvider, context, gate_diff, project_files
+from tests.support import (
+    PROJECT,
+    GitRepo,
+    MemoryProvider,
+    audit_context,
+    context,
+    gate_diff,
+    project_files,
+)
 
 
 @pytest.mark.parametrize(
@@ -124,3 +132,14 @@ def test_repeated_diffs_of_one_file_apply_in_sequence() -> None:
     stale = "--- a/m.py\n+++ b/m.py\n@@ -2 +2 @@\n-b = 2\n+b = 200\n"
     (change,) = build_context(first + stale, provider).files
     assert change.rejected_hunks == 1 and change.apply_issues
+
+
+def test_filling_an_existing_empty_file_reads_its_pre_image() -> None:
+    # 20240728_sweagent_gpt4o on django__django-14053 writes into the existing, empty
+    # tests/i18n/sampleproject/sampleproject/settings.py with an `@@ -0,0 +1,12 @@` hunk and no
+    # new-file header; it used to be treated as creating the file and rejected.
+    (change,) = audit_context("apply_existing_empty_file").files
+    assert change.status == "modified"
+    assert change.pre == ""
+    assert change.apply_issues == []
+    assert change.post is not None and change.post.startswith("import os\n")

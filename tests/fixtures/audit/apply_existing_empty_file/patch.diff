@@ -1,0 +1,17 @@
+diff --git a/tests/i18n/sampleproject/sampleproject/settings.py b/tests/i18n/sampleproject/sampleproject/settings.py
+index e69de29bb2..cda1ce899b 100644
+--- a/tests/i18n/sampleproject/sampleproject/settings.py
++++ b/tests/i18n/sampleproject/sampleproject/settings.py
+@@ -0,0 +1,12 @@
++import os
++
++BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++
++INSTALLED_APPS = [
++    'django.contrib.staticfiles',
++]
++STATICFILES_DIRS = [
++    os.path.join(BASE_DIR, 'static'),
++]
++STATIC_URL = '/static/'
++STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
