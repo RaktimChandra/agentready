@@ -154,12 +154,17 @@ def run(
     findings_path = out_dir / f"gate-findings-{policy_name}.jsonl"
     started = time.perf_counter()
     with ProcessPoolExecutor(max_workers=workers) as pool, findings_path.open("w") as fh:
-        futures = [
-            pool.submit(score_task, t, str(repos_root), policy_name)
+        futures = {
+            pool.submit(score_task, t, str(repos_root), policy_name): t.instance["instance_id"]
             for t in tasks(raw, instances_path, limit, sample)
-        ]
+        }
+        failed: list[str] = []
         for done, fut in enumerate(as_completed(futures), 1):
-            r, f = fut.result()
+            try:
+                r, f = fut.result()
+            except Exception as exc:  # one bad instance must not lose the other 499
+                failed.append(f"{futures[fut]}: {exc!r}")
+                continue
             rows += r
             for item in f:
                 fh.write(json.dumps(item) + "\n")
@@ -169,6 +174,9 @@ def run(
                     f"{done}/{len(futures)} instances · {len(rows)} patches · {rate:.1f} patches/s",
                     flush=True,
                 )
+    if failed:
+        (out_dir / f"failed-{policy_name}.txt").write_text("\n".join(failed) + "\n")
+        print(f"{len(failed)} instances failed; see failed-{policy_name}.txt", flush=True)
     df = pd.DataFrame(rows).sort_values(["submission", "instance_id"]).reset_index(drop=True)
     df.to_parquet(out_dir / f"scores-{policy_name}.parquet", index=False)
     return df
