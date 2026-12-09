@@ -196,6 +196,9 @@ def analyse(scores: pd.DataFrame, subs: list[corpus.Submission], policy: str) ->
             "mrr": pooled_ci(ready_res, idx),
             "ready_given_resolved": pooled_ci(ready_res, idx, mask=m.resolved),
             "ready_given_resolved_verified_only": float((rv["verdict"] == "ready").mean()),
+            # Same scoring as gold (absolute thresholds, no reference): the like-for-like
+            # comparison with gold_ready_rate.
+            "ready_given_resolved_abs": float((resolved_rows["verdict_abs"] == "ready").mean()),
             "block_given_resolved": float((resolved_rows["verdict"] == "block").mean()),
             "review_given_resolved": float((resolved_rows["verdict"] == "review").mean()),
             "gold_ready_rate": estimate(gold_ready.mean(), *np.percentile(gb, [2.5, 97.5])),
@@ -263,13 +266,13 @@ def key_findings(f: dict[str, Any]) -> list[dict[str, Any]]:
         {
             "id": "gold-calibration",
             "headline": "The maintainers' own patches clear the same gates {gold} of the time.",
-            "detail": "Every gate is checked against the {n} human patches that were actually merged; that gap of {gap} is the distance between passing tests and being mergeable.",
+            "detail": "Scored the same way, without a reference patch, resolved agent patches clear them {abs} of the time: a gap of {gap} between passing the tests and being mergeable.",
             "values": {
                 "gold": {"format": "percent", **h["gold_ready_rate"]},
-                "n": {"format": "integer", "value": s["n_instances"]},
+                "abs": {"format": "percent", "value": h["ready_given_resolved_abs"]},
                 "gap": {
                     "format": "pp",
-                    "value": h["gold_ready_rate"]["value"] - h["ready_given_resolved"]["value"],
+                    "value": h["gold_ready_rate"]["value"] - h["ready_given_resolved_abs"],
                 },
             },
         },
